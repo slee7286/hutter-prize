@@ -1,0 +1,61 @@
+{
+  "checks": {
+    "cmix": {
+      "bytes": 3358588,
+      "sha256": "b939d4e7a09685b4ece522e1de3619429531d0ecf559d7b9ab3be1533fdc7833"
+    },
+    "archive9": {
+      "bytes": 96939482,
+      "sha256": "9be3266ab9da7fbd0094fc97fac10730ec99bff9fe7a74bfedddab2396fedf33"
+    },
+    "total": 100298070,
+    "embedded_dictionary": {
+      "bytes": 100096,
+      "sha256": "e2fc4bf0b0ad6bbb99c394a4d0b3386a121c53726718a71a080639d8910b59cc"
+    },
+    "both_recovered_dictionaries": {
+      "bytes": 411996,
+      "sha256": "4c8568cca9343b9a6212477880f56f8efd162f8784224a25edd043097d36215a"
+    },
+    "restored_order": {
+      "bytes": 1094862,
+      "sha256": "4d0fa5313c753c1ecf71e91a83e285894cdde20049711456e6514c07eb85c581"
+    },
+    "short_payload": {
+      "bytes": 203,
+      "sha256": "c3402919079c606402a829d9afc704b37e132492f4a9583757a5be5f3e08cc71"
+    },
+    "exact_short_bytes": 10240,
+    "archive_native_prefix": {
+      "bytes": 65536,
+      "sha256": "9fbddcfcb1973957b92e2d5d1fe3c0d3f59fa11d1fbcc788224b166a141b000d"
+    },
+    "native_vs_hosted": {
+      "status": "match"
+    },
+    "historical_explicit_control": {
+      "bytes": 65536,
+      "sha256": "8bcefdc7ed0c7e8ca4c011250fae13e79f89b68bc2d5b4aad84e3937f8fe4860"
+    },
+    "verdict": "baseline",
+    "archive_prefix_stop": "prefix_limit",
+    "unchanged_corpus_payload": {
+      "bytes": 93768588,
+      "sha256": "23790928a63e4a33c918176a09ff0f7b16a047c4f0d4a7bb491975930fd9d710"
+    }
+  },
+  "control_core_exact": true,
+  "control_core": {
+    "bytes": 167464,
+    "sha256": "3c8bd6690d8ec799333347289a451a2d3258cb8f9031e5d1d92f32fef719f8e7"
+  },
+  "candidate_core": {
+    "bytes": 167504,
+    "sha256": "33a460e3e29b5ef06f9d28bb03dcb15f9f7718b23696c90a2b9ca195f59386ae"
+  },
+  "packed_code_growth_both": 80,
+  "weight_saving_both": 1942,
+  "baseline": 100299932,
+  "pair_saving": 1862,
+  "verdict": "keep"
+}
