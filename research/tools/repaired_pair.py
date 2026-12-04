@@ -6,8 +6,7 @@ import tempfile
 from pathlib import Path
 
 from .dictionary_repair import receipt, record
-from .donor_prefix import LIMIT, WALL, capture
-from .order_controls import compare
+from .donor_prefix import LIMIT, WALL, capture, compare
 from .weight_integration import ROOT, W, assemble, box, meta, need, parts, sandbox
 
 
@@ -37,18 +36,30 @@ def run_tap(out, label, mounts, tapped, argv):
     raw, stop, _ = capture(fifo, cmd, out / (label + ".log"), WALL)
     need(
         stop == "prefix_limit" and len(raw) == LIMIT,
-        f"{label}: {stop}, {len(raw)} bytes",
+        f"inconclusive: {label}: {stop}, {len(raw)} bytes",
     )
     return raw, work
 
 
-def validate(pair, prefix):
+def native_gate(raw):
+    hosted = receipt("hosted-reference/receipt")
+    ref = (ROOT / "research/experiments/hosted-reference/prefix.bin").read_bytes()
+    need(
+        hosted["qualified"]
+        and hosted["stop"] == "prefix_limit"
+        and len(ref) == LIMIT
+        and meta(ref) == hosted["reference"],
+        "unverified native reference",
+    )
+    return compare(ref, raw)
+
+
+def validate(pair):
     out = Path(tempfile.mkdtemp(prefix="check-", dir=pair))
     target = ROOT / "build/weight-research-src"
     gold = receipt("transformer-donor-prefix-result")
     controls = receipt("order-controls-result")["reference"]
-    ref = prefix.read_bytes()
-    need(meta(ref) == gold["arms"]["t-fixed"]["prefix"], "unverified prefix")
+
     dic = (target / "dictionary/english.dic").read_bytes()
     order = (target / "src/readalike_prepr/data/new_article_order").read_bytes()
     need(
@@ -95,32 +106,7 @@ def validate(pair, prefix):
         "native extraction differs from reference assets",
     )
     (out / "prefix.bin").write_bytes(raw)
-    controls_by_name = {}
-    if raw != ref:
-        files = {
-            "archive9": archive,
-            "dictionary": dec / ".dict",
-            "weights": dec / ".tfweights",
-            "corpus.stream": dec / ".ready4cmix_decomp",
-        }
-        argv = [
-            "./archive9",
-            "-d",
-            "dictionary",
-            "corpus.stream",
-            "restored",
-            "--transformer",
-            "weights",
-        ]
-        for arm in ("explicit", "explicit-alias"):
-            if arm == "explicit-alias":
-                files[".dict"] = dec / ".dict"
-            captured, _ = run_tap(out, arm, files, "restored.cmix.temp", argv)
-            (out / (arm + ".bin")).write_bytes(captured)
-            controls_by_name[arm] = {
-                "vs_pinned": compare(captured, ref),
-                "vs_native": compare(captured, raw),
-            }
+    comparison = native_gate(raw)
     fixture = out / "fixture"
     sample = (bytes(range(205)) * 50)[:10240]
     fixture.write_bytes(sample)
@@ -153,9 +139,9 @@ def validate(pair, prefix):
         "short_payload": meta(stream.read_bytes()),
         "exact_short_bytes": len(sample),
         "archive_native_prefix": meta(raw),
-        "native_vs_pinned": compare(raw, ref),
-        "explicit_controls": controls_by_name,
-        "verdict": "baseline" if raw == ref else "blocked",
+        "native_vs_hosted": comparison,
+        "historical_explicit_control": gold["arms"]["t-fixed"]["prefix"],
+        "verdict": "baseline" if comparison["status"] == "match" else "blocked",
         "archive_prefix_stop": "prefix_limit",
         "unchanged_corpus_payload": meta(a[4]),
     }
@@ -163,7 +149,7 @@ def validate(pair, prefix):
     return r
 
 
-def main(old, fresh, prefix):
+def main(old, fresh):
     before = receipt("label-integration-result")
     newdict = fresh.read_bytes()
     verified = receipt("dictionary-fresh-result")["fresh_vs_shipped"]
@@ -178,7 +164,7 @@ def main(old, fresh, prefix):
     out = Path(tempfile.mkdtemp(prefix="repaired-pair-", dir=W))
     print(out, flush=True)
     replace_pair(old, out, dictionary=newdict)
-    r = validate(out, prefix)
+    r = validate(out)
     record(
         out,
         "baseline.json" if r["verdict"] == "baseline" else "blocked.json",
