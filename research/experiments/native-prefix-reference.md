@@ -1,5 +1,7 @@
 # Independent reference for the repaired native prefix
 
+**Follow-up:** the original search below was blocked. A [qualified second-host comparison](hosted-native-prefix.md) subsequently established an exact match for all 65,536 bytes.
+
 ## Protocol, before any reference comparison
 
 Question: are raw predictive bytes [0, 65536) from normal startup of the repaired archive the bytes the original donor encoder coded? This is not the ASCII prefix of enwik9, the article-reordered `.ready4cmix` prior to dictionary preprocessing, the dictionary extraction subprocess, or any final decoded output. In `astOwOlfo/fx2-cmix-transformer-v1` at `83f2603f3f7751da5f429fd32669807eb8510494`, `RunCompression` in `src/runner.cpp` reopens the output of `preprocessor::Encode` as `temp_in` and passes it to `Compress`; `Decompress` emits the corresponding bytes before reverse preprocessing. Compare from offset zero, including preprocessing framing; strip nothing.
