@@ -1,0 +1,22 @@
+{
+  "source": {
+    "bytes": 411996,
+    "sha256": "4c8568cca9343b9a6212477880f56f8efd162f8784224a25edd043097d36215a"
+  },
+  "framed": {
+    "bytes": 362452,
+    "sha256": "6fa68a52f2c5c5a42ff159940293db5c8bc6487e18238a81ec5643c7c13841c6"
+  },
+  "stream": {
+    "bytes": 114031,
+    "sha256": "001dd19935db5f90e75a83082b1e74663b1b854ddde9984625ccda1f8af14dfa"
+  },
+  "restored": {
+    "bytes": 411996,
+    "sha256": "4c8568cca9343b9a6212477880f56f8efd162f8784224a25edd043097d36215a"
+  },
+  "exact": true,
+  "asset_saving_per_copy": -13935,
+  "asset_saving_both": -27870,
+  "verdict": "reject"
+}
