@@ -1,0 +1,32 @@
+name: Qualify a published archive reference
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 13
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fetch public release and install sandbox
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y bubblewrap
+          curl --fail --location --max-time 90 -o "$RUNNER_TEMP/archive9" https://github.com/astOwOlfo/fx2-cmix-transformer-v1/releases/download/binaries/archive9
+          chmod 755 "$RUNNER_TEMP/archive9"
+      - name: Qualify then capture in separate offline sandboxes
+        run: |
+          cpu=$(python3 -c 'import os; print(min(os.sched_getaffinity(0)))')
+          sudo systemd-run --pipe --wait --collect --uid="$(id -u)" --working-directory="$PWD" -p MemoryMax=8500M -p MemorySwapMax=0 -p RuntimeMaxSec=500 taskset -c "$cpu" /usr/bin/python3 -m research.tools.hosted_reference "$RUNNER_TEMP/archive9" "$RUNNER_TEMP/reference"
+      - name: Retain evidence, never partial reference bytes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-reference
+          path: |
+            ${{ runner.temp }}/reference/receipt.json
+            ${{ runner.temp }}/reference/prefix.bin
+          if-no-files-found: warn
+          retention-days: 7
