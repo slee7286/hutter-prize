@@ -1,0 +1,21 @@
+{
+  "cpu": "model name\t: INTEL(R) XEON(R) PLATINUM 8573C",
+  "archive": {
+    "bytes": 96994188,
+    "sha256": "b5330c493ab2d2930469b9bc0d1d2de723ca9e1d660699bcf1be187edc087ae5"
+  },
+  "payload": {
+    "bytes": 93768588,
+    "sha256": "23790928a63e4a33c918176a09ff0f7b16a047c4f0d4a7bb491975930fd9d710"
+  },
+  "qualification": {
+    "bytes": 411996,
+    "sha256": "4c8568cca9343b9a6212477880f56f8efd162f8784224a25edd043097d36215a"
+  },
+  "qualified": true,
+  "reference": {
+    "bytes": 65536,
+    "sha256": "9fbddcfcb1973957b92e2d5d1fe3c0d3f59fa11d1fbcc788224b166a141b000d"
+  },
+  "stop": "prefix_limit"
+}
