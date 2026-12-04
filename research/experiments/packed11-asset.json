@@ -1,0 +1,33 @@
+{
+  "control": {
+    "bytes": 2904249,
+    "sha256": "0de34e42cdb028cce2dbf413d5c2068ebf1aca858971365ecc6801a714ab57fa"
+  },
+  "candidate": {
+    "bytes": 2903278,
+    "sha256": "9802a0e4e4deb00a761e435ba114e24dd284cd68b96ac6ad2281d92ab8b57877"
+  },
+  "probabilities": 1554,
+  "min": 420,
+  "max": 1758,
+  "table_bytes_old": 3108,
+  "table_bytes_new": 2137,
+  "tables_exact": true,
+  "range_stream": {
+    "bytes": 2901125,
+    "sha256": "c59eaf161ae9a49bcb9a3f72cc8e537414fad5752c7b6a78aa83504ea1d4a7f0"
+  },
+  "range_identical": true,
+  "control_dump": {
+    "bytes": 39617261,
+    "sha256": "91f65976c6bce8b9253b6940426a57d470c2077ab7bf02cccf11ed129ece27f5"
+  },
+  "candidate_dump": {
+    "bytes": 39617261,
+    "sha256": "91f65976c6bce8b9253b6940426a57d470c2077ab7bf02cccf11ed129ece27f5"
+  },
+  "tensors": 434,
+  "exact": true,
+  "model_saving_each": 971,
+  "verdict": "integrate"
+}
