@@ -1,0 +1,28 @@
+{
+  "control": {
+    "bytes": 2903278,
+    "sha256": "9802a0e4e4deb00a761e435ba114e24dd284cd68b96ac6ad2281d92ab8b57877"
+  },
+  "candidate": {
+    "bytes": 2905124,
+    "sha256": "fed4fb99a120f316c51fe4988099ffdb7ad0104647fb302d38df7c6d219f858d"
+  },
+  "tables": 222,
+  "side_bytes": 4274,
+  "framing_bytes": 16,
+  "range_bytes": 2900834,
+  "range_saving": 291,
+  "extra_side_bytes": 2137,
+  "control_dump": {
+    "bytes": 39617261,
+    "sha256": "91f65976c6bce8b9253b6940426a57d470c2077ab7bf02cccf11ed129ece27f5"
+  },
+  "candidate_dump": {
+    "bytes": 39617261,
+    "sha256": "91f65976c6bce8b9253b6940426a57d470c2077ab7bf02cccf11ed129ece27f5"
+  },
+  "tensors": 434,
+  "exact": true,
+  "model_saving_each": -1846,
+  "verdict": "reject"
+}
