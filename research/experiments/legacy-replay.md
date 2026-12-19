@@ -1,5 +1,20 @@
 # Replaying the four enwik8 winners
 
+## Full results recovered from the local runs (18 December 2026 audit)
+
+All four retained outputs were exactly 100,000,000 bytes. Each matched the first 100,000,000 bytes of the SHA-256-checked `data/enwik9` by direct comparison. [Run receipts](legacy-full-results.json) preserve the four local `result.json` objects keyed by their directory names. Both PAQ archive hashes and lengths were rechecked against the retained files. These are checks of existing output, not new runs.
+
+| Case | What finished | Archive evidence |
+|---|---|---|
+| `hp5port` | Linux port, encode and decode | 17,900,994 B; **1,002,592 B larger** than the award archive. The small fixture did not establish full-size equivalence. |
+| `hp12any` | Linux variant, encode and decode | 16,381,959 B; matches the archive **length**, not proof of identical bytes or an award-size program. |
+| `decomp8` | Original May 2009 archive decoded under Wine | No encoder tested. |
+| `phda` | Original 2017 archive decoded | No encoder tested. |
+
+The PAQ runner [unlinked the input](../tools/legacy_replay.py) but reused the working directory. That is a round trip, not independent fresh-directory verification. No result here measures enwik9 or establishes prize eligibility. To recheck an output, require `stat -c %s RUN/work/enwik8` to be exactly `100000000` **and** `cmp -n 100000000 RUN/work/enwik8 data/enwik9` to exit zero. `RUN` is `build/legacy-replay/` plus the corresponding receipt key.
+
+## Original probes and queue selection (before the full runs)
+
 All four original award-size executables were recovered. The two PAQ families passed an 8,192-byte round trip using native variants. The two decoder-only submissions started on their original archives; neither bounded startup test establishes a full decode.
 
 | Winner | Components verified against the [organizer’s results](https://www.hutter1.net/prize/) | Local execution result | Full queue selection |

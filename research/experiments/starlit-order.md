@@ -1,5 +1,13 @@
 # Does a cold article sample predict the benefit of STARLIT ordering?
 
+## Partial result — no full comparison (18 December 2026 audit)
+
+All ten retained slice decodes matched their respective inputs by `cmp`; payload and compressor lengths matched the saved [prediction](starlit-prediction.json). OFF minus ON in window order: **+140, +680, −287, +1,185, +966 B**. The pooled saving of 2,684 B over 5,170,491 input bytes, scaled as specified below and charged the extra 198,476 B of compressor, predicts about **320,624 B**. This is a forecast, not a package delta. The midpoint even reverses sign.
+
+`build/starlit-trial/active.json` last names `on-full-encode`; it is a phase marker, not a heartbeat. No completed full phase in `metrics.jsonl`, `verified.json` or `final.json` was available. Full saving, prediction error and sign agreement are **unknown**. Do not infer a cause or restart over the retained work. This comparison is separate from the fx2 transformer line.
+
+## Original preregistration
+
 Preregistered before measuring the two arms. Use [Margaritov’s published AMD package recipe](https://github.com/amargaritov/starlit/tree/14d68047e7b89f81c4504dc05f8e57a96247d880), unchanged executable and dictionary. ON embeds the published similarity order. OFF embeds one line `0`: upstream appends all unlisted page indices in original order, so this is the identity permutation. Charge each arm for its actual compressed order file. Published AMD comparison is compressor 390,308 + archive 114,904,928; the official Intel total is different. Reproducing the AMD port is not a new record. Earlier preflight with the fx2-cmix archive's unpacked engine exited with illegal instruction on this host; use the documented AMD-native winner rather than emulating that build.
 
 Select complete pages wholly within five fixed 1 MiB raw windows at offsets 0, 250000000, 500000000, 750000000 and 998951424. Compare exactly the same pages per window in original versus restricted global order. Compress cold with STARLIT's generic dictionary-assisted coding path; verify decoded streams. These proxies omit full PHDA9 preprocessing, have short contexts, and cannot place similar pages from different windows next to each other. They are deliberately fallible. Preregister predicted full saving = one billion times pooled (OFF−ON) payload bytes / pooled raw page bytes, plus measured OFF−ON compressor package size. Positive means ordering wins. Report signed error and whether the sign agrees; one ablation cannot establish general predictive reliability.

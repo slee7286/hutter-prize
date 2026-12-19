@@ -1,0 +1,44 @@
+{
+  "full-decomp8-_9r4goks": {
+    "case": "decomp8",
+    "full": true,
+    "decode_rc": 0,
+    "decoded_sha256": "2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8",
+    "decoded_bytes": 100000000,
+    "verified": true
+  },
+  "full-hp12any-533vh5gl": {
+    "case": "hp12any",
+    "full": true,
+    "encode_rc": 0,
+    "archive_bytes": 16381959,
+    "award_archive_bytes": 16381959,
+    "award_size_match": true,
+    "archive_sha256": "3cf4c91c9d264db0a62ee2eadefdb1e27c2f0f4dede24102e23fbe6e032e712d",
+    "decode_rc": 0,
+    "decoded_sha256": "2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8",
+    "decoded_bytes": 100000000,
+    "verified": true
+  },
+  "full-hp5port-00jv35n1": {
+    "case": "hp5port",
+    "full": true,
+    "encode_rc": 0,
+    "archive_bytes": 17900994,
+    "award_archive_bytes": 16898402,
+    "award_size_match": false,
+    "archive_sha256": "492d5e13f624f7399225a0c95eba92942b11e0c0c93ca089a7ffbda5d7d31d27",
+    "decode_rc": 0,
+    "decoded_sha256": "2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8",
+    "decoded_bytes": 100000000,
+    "verified": true
+  },
+  "full-phda-j1s3pxb8": {
+    "case": "phda",
+    "full": true,
+    "decode_rc": 0,
+    "decoded_sha256": "2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8",
+    "decoded_bytes": 100000000,
+    "verified": true
+  }
+}
