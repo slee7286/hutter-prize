@@ -1,0 +1,31 @@
+# Can a short encoder replay reproduce the real donor?
+
+## Before measurement · 19 December 2026
+
+Frozen study `encoder-control:fc9cfed99f603f068b12b105a3f299b091d786d51f3663b4c9caa8f28254f84c`. One correctness diagnostic, no savings forecast. The [packed11 release](packed11-release.json) encoded a synthetic fixture and decoded the native prefix; neither shows that a short encode reproduces the native stream. The [hosted capture](hosted-native-prefix.md) predates this test. Use its [qualified input and donor hashes](hosted-reference/receipt.json), not locally decoded candidate output.
+
+- Rebuild once from a fresh local clone of `83f2603f3f7751da5f429fd32669807eb8510494` plus the exact retained diff and profile. Use the [pinned tools and assets](../tools/encoder_control.py), the release's Clang 17 `make -j1 'CFLAGS_DEFINES=-DSEED=923 -DUPDATE_LIMIT=3000 -include stdint.h' prof_use` and a [runner-only diagnostic diff](../tools/encoder-control.patch). No UPX packaging or model edits.
+- The pinned `src/runner.cpp:358–382,692–746,836–852,904–922` separates header, options, pretraining and coding; `src/models/fxcmv1.cpp:420` also opens `.dict`. Feed the unmodified coder raw `[0,65536)` once MSB-first, cold except for native dictionary pretraining. Preserve the transformer, dictionary flag, full 205-symbol bitmap (not the prefix's 196 symbols) and 586,459,020-byte initialization. Count actual calls and read `OutputSize()` before `Flush()`; `src/coder/encoder.cpp:25–41` implies one extra termination byte.
+- Two fresh encodes, then one fresh raw inverse. Outside the boxes, rehash the complete published donor and its payload. Require 524,288 bits each, positive settled span, two exact donor matches excluding the 37-byte header and termination, identical complete bodies and counts. Flip the last settled reference octet on a copy; require its precise mismatch. Separately remove the final capture byte and require incomplete. Decode a standalone stream with only the header length changed to 65,536, preserving full predictor initialization. Compare every raw byte outside the box. A stable discrepancy fails; incomplete, unstable, nonzero exit, missing isolation or budget cutoff blocks. No retries, tuning, outer preprocessing or full replay.
+- Local scratch `build/wt-integration/encoder-control-TMRpgb0U/` contains `preflight.json` saved after `make check` and the keyed preflight. One logical CPU (0, Ryzen 7 5700X3D), user scope, 8,500 MiB, no swap, offline Bubblewrap, no home, serialized, 240 seconds per phase, 30 minutes total, 5 GB additional scratch. Run [the driver](../tools/encoder_replay.py) in that scope. Only the grader has the donor; the inverse gets just the diagnostic program, model, `.dict` and standalone stream.
+
+## Result: blocked on the first exit, not the bytes
+
+Both encodes logged 524,288 calls and 5,830 settled bytes before flush. Both [complete bodies](encoder-control-stream.bin) were identical, including the one termination byte. The [receipt](encoder-control-result.json) records two matches against the fully rehashed 93,768,588-byte donor payload. Flipping the final settled reference byte gave the expected first mismatch at offset 5,829 (184 vs 185); dropping the terminator gave `incomplete`. No actual mismatch. The 37-byte diagnostic header plus 5,831-byte body made a 5,868-byte stream. Its isolated inverse recovered all 65,536 raw intermediate bytes. This is not a package saving or full replay.
+
+| Phase | Exit | Wall seconds | Evidence |
+|---|---:|---:|---|
+| One diagnostic build | 0 | 23.39 | Release compiler commands matched after normalizing profile path. PGO warned about changed control flow in `selfextract_comp`, `Compress` and `main`. |
+| First encode | unknown | unknown | Counts, body and log retained. Driver exited 1; no child exit receipt. |
+| Repeat | 0 | 25.751 | Fresh workspace, same binary, assets and counts; Bubblewrap child and wrapper exits recorded. |
+| Inverse | 0 | 25.657 | Fresh workspace, no prefix, donor or encoder workspace; both exits recorded. |
+
+The original supervisor measured logical length with `du -sb`. PPMd seeks to 14,000 MiB and writes one byte for a sparse mapping (`src/predictor.cpp:302`, `src/models/ppmd.cpp:140–161,1375–1379`). `ppm.temp` had length 14,680,064,001 B but only 1,359,872 B allocated at one observation. The alarm killed the timer, **not** the separately grouped timeout and codec. Those finished before the repeat. Empty `first.time`, cleanup, a complete body and aggregate scope accounting cannot prove a zero exit.
+
+Only the two unstarted phases ran after the supervisor repair. No extra encode or rebuild. The driver now samples allocated bytes with `du -sB1`, supervises Bubblewrap directly and retains `--json-status-fd` events. Largest observed allocation was 342,007,808 B; first-phase sampling was interrupted, so the exact peak is unknown. Largest cgroup memory peak was 5,709,877,248 B. Timing is diagnostic, not a speed comparison. A separately authorized confirmation needs explicit successful exits for both encodes. Do not infer a pass from matching output.
+
+## Recheck without executing a codec
+
+The stream above retains the full flushed body after its header. The local trial retains the two original captures, phase argv, logs, profile, patches, preflight and `measurement.json`. From the repository root, with `T=build/wt-integration/encoder-control-TMRpgb0U`, `cmp "$T/first/body" "$T/repeat/body"`, `cmp -i 37:0 "$T/stream" "$T/first/body"` and `cmp "$T/inverse/restored" research/experiments/hosted-reference/prefix.bin` all returned zero. After verifying the original archive and payload hashes, `cmp -n 5830 -i 3225621:0 build/late/t-fixed/archive9 "$T/first/body"` and the same command for `repeat/body` separately confirmed the comparator. Never compare the short terminator to the continued donor.
+
+The original commands and driver identities are in the receipt. The keyed entry point rejects a rotated plan and a nonempty trial. For independently authorized replication, use the pinned clone procedure in `prepare`, identical `MAKE`, two `encode` boxes and one `decode` box as in `run`, each supervised with the corrected `phase`. Keep the original plan and evidence immutable.

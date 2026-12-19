@@ -1,0 +1,69 @@
+--- a/src/runner.cpp
++++ b/src/runner.cpp
+@@ -693,4 +693,5 @@
+     std::ofstream* os, unsigned long long* output_bytes, Predictor* p) {
+   Encoder e(os, p);
++  unsigned long long bits = 0;
+ 
+   FILE* progress = fopen("./progress.log", "w");
+@@ -704,8 +705,10 @@
+   is->read(buffer, std::min(bytes_remaining, buffer_size));
+   bytes_remaining -= std::min(bytes_remaining, buffer_size);
++  if (!*is) Fail("prefix read failed");
+   for (unsigned long long pos = 0; pos < input_bytes; ++pos) {
+     unsigned char c = buffer[pos % buffer_size];
+     for (int j = 7; j >= 0; --j) {
+       e.Encode((c>>j)&1);
++      ++bits;
+     }
+     if (pos % buffer_size == buffer_size - 1) {
+@@ -721,4 +724,7 @@
+     }
+   }
++  FILE* counts = fopen("counts", "w");
++  if (!counts || fprintf(counts, "%llu %zu\n", bits, e.OutputSize()) < 0 ||
++      fclose(counts)) Fail("cannot log settled count");
+   e.Flush();
+   *output_bytes = os->tellp();
+@@ -938,5 +944,41 @@
+ }
+ 
++// Diagnostic only: retain the donor state but stop at the fixture bound.
++static int ReplayPrefix(bool encode) {
++  constexpr unsigned long long full = 586459020, limit = 65536;
++  srand(SEED);
++  std::ifstream input(encode ? "header" : "stream", std::ios::binary);
++  std::vector<bool> vocab(256, false);
++  bool dictionary_used = false;
++  unsigned long long length = 0;
++  ReadHeader(&input, &length, &dictionary_used, &vocab);
++  if (!input || !dictionary_used || input.tellg() != 37 ||
++      length != (encode ? full : limit)) Fail("wrong prefix header");
++  FILE* dictionary = fopen(".dict", "rb");
++  if (!dictionary) Fail("missing .dict");
++  PredictorOptions options;
++  options.num_input_bytes = encode ? length : full;
++  options.transformer_weights = ".tfweights";
++  Predictor predictor(vocab, options);
++  preprocessor::Pretrain(&predictor, dictionary);
++  fclose(dictionary);
++  std::ofstream output(encode ? "body" : "restored", std::ios::binary);
++  if (!output) Fail("output open failed");
++  if (encode) {
++    std::ifstream raw("prefix", std::ios::binary);
++    unsigned long long size = 0;
++    Compress(limit, &raw, &output, &size, &predictor);
++    if (!raw || raw.peek() != EOF) Fail("wrong prefix size");
++  } else {
++    Decompress(length, &input, &output, &predictor);
++  }
++  output.close();
++  if (!output) Fail("output write failed");
++  return 0;
++}
++
+ int main(int argc, char** argv) {
++  if (argc == 2 && !strcmp(argv[1], "encode")) return ReplayPrefix(true);
++  if (argc == 2 && !strcmp(argv[1], "decode")) return ReplayPrefix(false);
+   ExtractionOptions extraction = ParseExtractionOptions(&argc, argv);
+ 
