@@ -1,0 +1,315 @@
+{
+  "study": "packed-eleven-donor-boundary-audit",
+  "plan_sha256": "47187ff68409a6c13896a02dfd60c564e401629a458278558a1dcdca080802c6",
+  "inputs": {
+    "bytes": 10234,
+    "sha256": "25188c7b26a87e5bef0019eab4513aaa577e25aaa06e0643717ef9183ad1c1f6"
+  },
+  "implementation": {
+    "bytes": 6436,
+    "sha256": "be5146f58414a99a3184ae0b50841e05f64d1bf39d305554c834b2c4de95c97b"
+  },
+  "unit": "absolute file bytes, half-open; inside_payload subdivides payload, not an extra charge",
+  "footer_order": [
+    "dictionary",
+    "order_in_compressor_only",
+    "payload",
+    "weights"
+  ],
+  "phase": "map",
+  "start": 1797687635.1899862,
+  "wall_s": 0.2634,
+  "memory_max": 8912896000,
+  "swap_max": 0,
+  "memory_peak": 17215488,
+  "memory_events": [
+    "low 0",
+    "high 0",
+    "max 0",
+    "oom 0",
+    "oom_kill 0",
+    "oom_group_kill 0",
+    "sock_throttled 0"
+  ],
+  "wrapper_exit": 0,
+  "status": [
+    {
+      "child-pid": 2482678,
+      "cgroup-namespace": 4026534613,
+      "ipc-namespace": 4026534611,
+      "mnt-namespace": 4026533191,
+      "net-namespace": 4026534889,
+      "pid-namespace": 4026534612,
+      "uts-namespace": 4026533195
+    },
+    {
+      "exit-code": 0
+    }
+  ],
+  "isolation": {
+    "cpu": [
+      0
+    ],
+    "uid": 1000,
+    "network": "net:[4026534889]",
+    "interfaces": [
+      "lo"
+    ],
+    "home": false,
+    "tmpfs_bytes": 268435456
+  },
+  "result": {
+    "maps": {
+      "donor": {
+        "cmix": {
+          "bytes": 3426642,
+          "spans": {
+            "code": [
+              0,
+              194836
+            ],
+            "dictionary": [
+              194836,
+              294932
+            ],
+            "order": [
+              294932,
+              495974
+            ],
+            "weights": [
+              495974,
+              3426626
+            ],
+            "footer": [
+              3426626,
+              3426642
+            ]
+          },
+          "footer_fields": [
+            100096,
+            201042,
+            0,
+            2930652
+          ]
+        },
+        "archive9": {
+          "bytes": 96994188,
+          "spans": {
+            "code": [
+              0,
+              194836
+            ],
+            "dictionary": [
+              194836,
+              294932
+            ],
+            "weights": [
+              294932,
+              3225584
+            ],
+            "payload": [
+              3225584,
+              96994172
+            ],
+            "footer": [
+              96994172,
+              96994188
+            ]
+          },
+          "footer_fields": [
+            100096,
+            201042,
+            93768588,
+            2930652
+          ],
+          "inside_payload": {
+            "length_and_flag": [
+              3225584,
+              3225589
+            ],
+            "vocabulary": [
+              3225589,
+              3225621
+            ],
+            "settled": [
+              3225621,
+              3231451
+            ],
+            "remaining_body": [
+              3231451,
+              96994172
+            ]
+          }
+        }
+      },
+      "repaired": {
+        "cmix": {
+          "bytes": 3359519,
+          "spans": {
+            "code": [
+              0,
+              167464
+            ],
+            "dictionary": [
+              167464,
+              267560
+            ],
+            "order": [
+              267560,
+              455254
+            ],
+            "weights": [
+              455254,
+              3359503
+            ],
+            "footer": [
+              3359503,
+              3359519
+            ]
+          },
+          "footer_fields": [
+            100096,
+            187694,
+            0,
+            2904249
+          ]
+        },
+        "archive9": {
+          "bytes": 96940413,
+          "spans": {
+            "code": [
+              0,
+              167464
+            ],
+            "dictionary": [
+              167464,
+              267560
+            ],
+            "weights": [
+              267560,
+              3171809
+            ],
+            "payload": [
+              3171809,
+              96940397
+            ],
+            "footer": [
+              96940397,
+              96940413
+            ]
+          },
+          "footer_fields": [
+            100096,
+            187694,
+            93768588,
+            2904249
+          ],
+          "inside_payload": {
+            "length_and_flag": [
+              3171809,
+              3171814
+            ],
+            "vocabulary": [
+              3171814,
+              3171846
+            ],
+            "settled": [
+              3171846,
+              3177676
+            ],
+            "remaining_body": [
+              3177676,
+              96940397
+            ]
+          }
+        }
+      },
+      "packed11": {
+        "cmix": {
+          "bytes": 3358588,
+          "spans": {
+            "code": [
+              0,
+              167504
+            ],
+            "dictionary": [
+              167504,
+              267600
+            ],
+            "order": [
+              267600,
+              455294
+            ],
+            "weights": [
+              455294,
+              3358572
+            ],
+            "footer": [
+              3358572,
+              3358588
+            ]
+          },
+          "footer_fields": [
+            100096,
+            187694,
+            0,
+            2903278
+          ]
+        },
+        "archive9": {
+          "bytes": 96939482,
+          "spans": {
+            "code": [
+              0,
+              167504
+            ],
+            "dictionary": [
+              167504,
+              267600
+            ],
+            "weights": [
+              267600,
+              3170878
+            ],
+            "payload": [
+              3170878,
+              96939466
+            ],
+            "footer": [
+              96939466,
+              96939482
+            ]
+          },
+          "footer_fields": [
+            100096,
+            187694,
+            93768588,
+            2903278
+          ],
+          "inside_payload": {
+            "length_and_flag": [
+              3170878,
+              3170883
+            ],
+            "vocabulary": [
+              3170883,
+              3170915
+            ],
+            "settled": [
+              3170915,
+              3176745
+            ],
+            "remaining_body": [
+              3176745,
+              96939466
+            ]
+          }
+        }
+      }
+    },
+    "methods_agree": true,
+    "header_hex": "8022f4a78ce8160400ffffff0301fc0ff9feffff07ffffffffffffffffffffffffffffffff",
+    "transformed_length": 586459020,
+    "symbols": 205
+  }
+}

@@ -14,3 +14,16 @@ Frozen key: `packed-eleven-donor-boundary-audit:47187ff68409a6c13896a02dfd60c564
 ## Input authentication
 
 The [input pins and isolation receipt](packed-eleven-donor-boundary-audit-inputs.json) cover six distinct program files, original and rechecked repair receipts, packed11 core files, source, component manifests, qualified repeat and inverse, and independent fixture. Both repaired files match the repair and recheck hashes, not their equal-length predecessors. The independent `t-fixed` files match the portable release manifest. The source revision agrees in both local trees. The full release diff matches the previously recorded pin; the change in `self_extract.h` restores order labels without changing the archive layout. No codec ran.
+
+## Ranges frozen before comparison
+
+[Half-open maps for all six files](packed-eleven-donor-boundary-audit-ranges.json) · [independent parser](../tools/donor_layout.py). Both derivations agree. Offsets are absolute, zero-based bytes.
+
+1. From EOF: at the pinned revision, `src/readalike_prepr/self_extract.h:99–110,126–174,191–226` reads four little-endian 32-bit integers on x86-64: dictionary, compressor order, payload and weights. The archive stores **no order bytes** despite its nonzero order field. `build_and_construct_comp.sh` places order before weights in the compressor. `src/runner.cpp:1082–1097` appends the archive payload after the weights, then the 16-byte footer. The [repair](../tools/repaired_pair.py) and [packed11 assembly](../tools/packed11_release.py) preserve this layout. `runner.cpp:32,358–382,728–731,873–922,1001–1013` and `src/coder/decoder.cpp:3–8` put the first coded byte after a five-byte dictionary flag and big-endian length, then a 32-byte vocabulary. Here the flag is set, the length is 586,459,020 and the mask has 205 symbols.
+2. From the front: sum code, dictionary, order (compressor only), weights, payload (archive only), footer. Use the [label core and order](label-integration-result.json), [model lengths](packed11-asset.json), original repair and [release](packed11-release.json). For the donor, subtract the [shipped dictionary and order](transformer-integration-packages.json), [shipped weights](transformer-donor-prefix-result.json) and 16-byte footer from its separately pinned compressor length. This gives 194,836 B of donor code, not the rebuilt baseline. Use the hosted payload length and [previous framing evidence](encoder-control-result.json) without reading any footer or locating matching bytes.
+
+| Archive | Payload including framing | Settled coding span |
+|---|---:|---:|
+| Portable donor | [3,225,584, 96,994,172) | [3,225,621, 3,231,451) |
+| Repaired | [3,171,809, 96,940,397) | [3,171,846, 3,177,676) |
+| Packed11 | [3,170,878, 96,939,466) | [3,170,915, 3,176,745) |
