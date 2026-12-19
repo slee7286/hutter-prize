@@ -25,6 +25,8 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Encoder control](encoder-control.md) · [receipt](encoder-control-result.json) — **blocked**. Both fresh encodes matched 5,830 settled donor bytes, both negative controls behaved as expected and the inverse was exact. The first encoder's exit was not recorded. Do not qualify the fixture or tune on this evidence alone.
 
+[Exit requalification](packed-eleven-exit-requalification.md) tests one new encode against the retained successful repeat.
+
 ## What not to repeat without new evidence
 
 | Hypothesis | Outcome | What would change the decision? |
