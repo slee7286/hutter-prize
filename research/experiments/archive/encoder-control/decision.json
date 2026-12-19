@@ -1,0 +1,59 @@
+{
+  "model": "gpt-6.3-astra",
+  "usage": {
+    "input": 11735,
+    "output": 1293,
+    "total": 13028,
+    "cache_read": 7488,
+    "cache_write": 0
+  },
+  "queries": [
+    {
+      "query": "bubblewrap bwrap --json-status-fd exit-code child command man page",
+      "urls": [
+        "https://manpages.debian.org/testing/bubblewrap/bwrap.1.en.html",
+        "https://manpages.opensuse.org/Tumbleweed/bubblewrap/bwrap.1.en.html"
+      ]
+    },
+    {
+      "query": "Linux stat st_blocks sparse files allocated blocks versus st_size man pages",
+      "urls": [
+        "https://linux.die.net/man/2/stat",
+        "https://stackoverflow.com/questions/43311852/different-number-of-blocks-allocated-using-stat-and-ls-s"
+      ]
+    }
+  ],
+  "proposal": {
+    "study": "packed-eleven-exit-requalification",
+    "ranked": [
+      {
+        "title": "Recover the missing encoder qualification with one independently supervised replay",
+        "why": "Highest decision value per cost. One additional confirmed successful encode can complement the retained successful repeat without rebuilding or repeating the entire study. Existing byte comparisons and independent inverse evidence are strong, but cannot establish the missing exit. Direct charged saving is zero; this removes the immediate prerequisite for investigating the 877,646-byte gap. False qualification risk is low if both exit receipts and fixture identities are independently verified."
+      },
+      {
+        "title": "Audit the corrected supervisor using synthetic sparse-file and abnormal-exit fixtures",
+        "why": "Cheaper and independent of codec execution. Resolves whether the original false scratch alarm or lost termination evidence can recur. Direct charged saving is zero. Lower priority because the corrected supervisor reportedly already captured successful exits, and synthetic checks alone cannot supply the missing encoder qualification. Becomes first choice if supervisor capabilities cannot be established."
+      },
+      {
+        "title": "Audit predictor measurement boundaries and charged-byte accounting from retained source",
+        "why": "Could identify whether future settled-byte comparisons predict net release savings after model, executable, framing and option costs. Direct saving is zero and downstream savings are unknown. Lower immediate value because source inspection cannot qualify execution or demonstrate compression gains. The retained 1,862-byte improvement is far below the gap; rejected order deltas, front coding, split tables and static partitions provide no new reason to revisit those mechanisms."
+      }
+    ],
+    "lead": "https://manpages.debian.org/testing/bubblewrap/bwrap.1.en.html",
+    "relevance": "The search snippet suggests that Bubblewrap can emit a final child exit-code object through --json-status-fd. Check the documented semantics against the installed version and corrected supervisor, especially missing terminal records and abnormal termination. This is an implementation lead, not verified local behavior. If the supervisor cannot distinguish confirmed codec success from wrapper completion, prioritize the supervisor audit instead.",
+    "control": "Use the retained packed11 diagnostic binary without rebuilding, the original pinned invocation and inputs, and the retained repeat with confirmed zero exit as the first qualifying encode. Verify identities against retained receipts, including source and diagnostic diff, profile, model, dictionary, header and independent hosted-reference/prefix.bin. The fixture is exactly 65,536 raw intermediate bytes, not Wikipedia text. Preserve the declared 586,459,020-byte transformed length, dictionary flag, 205-symbol vocabulary, .dict lookup, pretraining, transformer and most-significant-bit-first input without an extra block header. Compare against the independent t-fixed donor's 5,830 settled bytes and separately against the retained 5,831-byte flushed body. Preserve the existing independent inverse and negative-control receipts. The 100,298,070-byte packed11 pair remains the ledger baseline, not a newly verified corpus score.",
+    "test": "1. Allocate five minutes to authenticate the retained successful repeat, exact diagnostic binary, invocation, fixture, independent donor and inverse receipts against the frozen manifest. Require a fresh empty sandbox and available resource enforcement. 2. Within five more minutes, inspect the corrected supervisor's terminal child-status handling and allocated-block accounting; confirm it rejects missing or nonzero child status and does not charge sparse logical length as allocated disk. Require an independently recorded wrapper wait result and terminal codec exit evidence. 3. Perform exactly one additional unchanged encode in a fresh offline isolated sandbox, consuming the fixture once. Enforce one CPU, 8500 MiB RAM, no swap, 5 GB scratch with allocated-block monitoring and a hard storage limit, and 240 seconds for the encoder phase. Preserve raw status records, resource observations and output independently of codec-reported success. 4. Use an external byte comparator to verify the consumed 524,288-bit count from the diagnostic receipt, exact settled length and donor equality, then exact flushed-body length and equality with the retained successful repeat. Check that the prior independent inverse receipt is bound to that identical body and the original prefix, and that its flip and truncation controls passed. 5. Record both qualifying execution identities, comparison lengths, first differing offset if any, termination evidence and decision. Do not infer the lost original exit, rebuild, tune, run another codec phase or perform a full replay.",
+    "budget": 20,
+    "pass": "Two distinct, authenticated encodes of the identical pinned fixture, consisting of the retained successful repeat and the new replay, have explicit zero codec exits and successful wrapper completion. Both consumed exactly 524,288 bits, match all 5,830 independent settled donor bytes and have identical 5,831-byte flushed bodies bound to the successful independent 65,536-byte inverse and negative controls. Qualify this bounded encoder measurement only. Predictor experiments become eligible for separate consideration; the charged-byte ledger and full-corpus verification remain unchanged.",
+    "fail": "A confirmed codec failure under valid matched conditions, incorrect consumption, a settled donor mismatch, a different flushed body or a demonstrated failure of the bound inverse or negative controls falsifies qualification. Preserve the failing receipt and first discrepancy, keep predictor work blocked and prioritize diagnosis of the specific execution or determinism failure rather than compression tuning. Do not interpret failure as a measured byte loss.",
+    "stop": "Block as inconclusive before execution if the prior successful exit cannot be authenticated, fixture or binary identity differs, independent references are unavailable, the corrected supervisor cannot establish terminal child status, or isolation and resource limits cannot be enforced. During execution stop on missing or ambiguous status, supervisor failure, timeout, resource enforcement event or the 20-minute total deadline. Do not count an interrupted run as a codec mismatch, accept matching output as exit evidence, substitute candidate-generated expectations or attempt another encode. If supervision is the blocker, the second-ranked audit becomes the next prerequisite."
+  },
+  "closed": "2026-12-19T12:11:44.695166+00:00",
+  "workers": [],
+  "planner_attempts": 1,
+  "evidence_bytes": 5738,
+  "result_sha256": "d6eed8782eab71e6048632ec1b962fa5881e0e528e98abf7fed929ba89c9f762",
+  "plan_sha256": "fc9cfed99f603f068b12b105a3f299b091d786d51f3663b4c9caa8f28254f84c",
+  "context_sha256": "5aae5927d14179504aba127da3f96eb86a239e1b1699874e43621039cc048d39",
+  "sources_sha256": "0406a8c7a828c9709ae33da7442ca81c883a400c000fecdaff123335d79514da"
+}

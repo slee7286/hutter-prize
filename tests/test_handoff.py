@@ -1,0 +1,528 @@
+"""Run the experiment lifecycle in a disposable research tree, never the lab."""
+
+import hashlib
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import Mock, patch
+
+from research.tools import handoff
+
+if __package__:
+    from .test_checkpoint import git, repository
+else:
+    from test_checkpoint import git, repository
+
+
+class Handoff(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.lab = Path(tmp.name).resolve() / "research"
+        self.studies = self.lab / "experiments"
+        self.archive = self.studies / "archive"
+        self.archive.mkdir(parents=True)
+        (self.archive / "README.md").write_text("# History\n\n")
+        (self.studies / "README.md").write_text("Rejected: midpoint tables.")
+        (self.lab / "README.md").write_text("Budget for the pair, not a score.")
+        self.plan = self.lab / "next.md"
+        self.plan.write_bytes(b"# Compare bytes\r\n\r\n<!-- study: control -->\r\n")
+        self.original = self.plan.read_bytes()
+        self.result = {
+            "plan_sha256": hashlib.sha256(self.original).hexdigest(),
+            "verdict": "reject",
+            "finding": "The control diverged before the last byte.",
+            "offset": 17,
+        }
+        self.proposal: dict = {
+            "study": "trace-state",
+            "ranked": [
+                {"title": "Trace the first divergence", "why": "Isolate state drift."},
+                {"title": "Audit the input", "why": "The inputs already match."},
+                {"title": "Tune weights", "why": "Needs a working control."},
+            ],
+            "lead": "https://example.org/encoder",
+            "relevance": "Check the initialization order against the pinned source.",
+            "control": "Unmodified encoder and decoder.",
+            "test": "Record both states immediately before byte 17.",
+            "budget": 5,
+            "pass": "A first differing state is isolated.",
+            "fail": "Identical states exclude this boundary.",
+            "stop": "Missing inputs or timeout block interpretation.",
+        }
+        self.search = Mock(
+            return_value={
+                "proposal": self.proposal,
+                "queries": [
+                    {"query": "encoder state drift", "urls": [self.proposal["lead"]]}
+                ],
+                "usage": None,
+            }
+        )
+        self.receipt = self.studies / "control-result.json"
+
+    def test_grade_searches_and_publishes_one_successor(self):
+        handoff.complete(self.result, lab=self.lab, search=self.search)
+        self.search.assert_called_once()
+        context = self.search.call_args.args[0]
+        self.assertIn(self.result["finding"], context)
+        self.assertIn("Rejected: midpoint", context)
+        self.assertIn("Compare bytes", context)
+        self.assertEqual((self.archive / "control/next.md").read_bytes(), self.original)
+        self.assertEqual(json.loads(self.receipt.read_text()), self.result)
+        index = (self.archive / "README.md").read_text()
+        for link in (
+            "control/next.md",
+            "control/decision.json",
+            "../control-result.json",
+        ):
+            self.assertIn(f"]({link})", index)
+        new = self.plan.read_text()
+        self.assertIn("<!-- study: trace-state -->", new)
+        self.assertIn("5 min total, one CPU, 8,500 MiB RAM", new)
+        for field in ("control", "test", "pass", "fail", "stop", "lead"):
+            self.assertIn(self.proposal[field], new)
+        self.assertIn(self.result["finding"], new)
+        for choice in self.proposal["ranked"]:
+            self.assertIn(choice["why"], new)
+        handoff.check(self.lab)
+
+    def git_lab(self):
+        self.enterContext(patch.object(handoff, "LAB", self.lab))
+        return repository(self, self.lab.parent)
+
+    def test_preregistration_code_and_closeout_are_separate_checked_pushes(self):
+        from research.tools import checkpoint, study
+
+        remote = self.git_lab()
+        token = study.active(lab=self.lab)
+        trial = self.studies / "control.md"
+        trial.write_text(f"Freeze {token}\n")
+        ledger = self.studies / "README.md"
+        ledger.write_text("[Control](control.md)\n")
+        checkpoint.register(token, lab=self.lab)
+        first = git(remote, "rev-parse", "main")
+        self.assertIn(token, git(remote, "show", "main:research/experiments/control.md"))
+        tool = self.lab / "probe.py"
+        tool.write_text("# probe\n")
+        with self.assertRaisesRegex(ValueError, "authorized"):
+            checkpoint.save("control:" + "0" * 64, "Wrong plan", ["research/probe.py"], lab=self.lab)
+        checkpoint.save(token, "Test input equality", ["research/probe.py"], lab=self.lab)
+        second = git(remote, "rev-parse", "main")
+        self.assertEqual(git(remote, "rev-parse", "main^"), first)
+        self.assertEqual(git(remote, "diff", "--name-only", first, second), "research/probe.py")
+        (self.lab / "other.md").write_text("not part of the study")
+        trial.write_text(trial.read_text() + "Reject at byte 17.\n")
+        (self.lab / "README.md").write_text("Rejected the control.\n")
+        ledger.write_text("[Control](control.md): rejected.\n")
+        self.assertEqual(handoff.complete(self.result, lab=self.lab, search=self.search), "trace-state")
+        self.assertEqual(git(remote, "rev-parse", "main^"), second)
+        self.assertEqual(git(remote, "rev-parse", "main"), git(self.lab.parent, "rev-parse", "HEAD"))
+        self.assertEqual(set(git(remote, "diff", "--name-only", second, "main").splitlines()), {
+            "research/next.md", "research/README.md", "research/experiments/README.md",
+            "research/experiments/control.md", "research/experiments/control-result.json",
+            "research/experiments/archive/README.md", "research/experiments/archive/control/next.md",
+            "research/experiments/archive/control/decision.json",
+        })
+        self.assertIn("trace-state", git(remote, "show", "main:research/next.md"))
+        self.assertIn("reject", git(remote, "log", "-1", "--format=%s"))
+        self.search.assert_called_once()
+
+    def test_hand_grade_git_failure_does_not_require_repeating_search(self):
+        from research.tools import checkpoint, study
+
+        remote = self.git_lab()
+        token = study.active(lab=self.lab)
+        base = git(remote, "rev-parse", "main")
+        self.receipt.write_text(json.dumps(self.result))
+        with (
+            patch.object(checkpoint, "check_candidate", side_effect=ValueError("failed check")),
+            self.assertRaisesRegex(ValueError, "checkpoint close"),
+        ):
+            handoff.complete(lab=self.lab, search=self.search)
+        self.assertEqual(git(remote, "rev-parse", "main"), base)
+        self.assertIn("reject", study.verify(token, lab=self.lab))
+        checkpoint.close(token, lab=self.lab)
+        checkpoint.close(token, lab=self.lab)
+        self.assertEqual(git(remote, "rev-parse", "main^"), base)
+        self.search.assert_called_once()
+
+    def test_uncommitted_lab_baseline_cannot_be_swept_into_an_experiment(self):
+        from research.tools import checkpoint, study
+
+        token = study.active(lab=self.lab)
+        self.plan.unlink()
+        remote = self.git_lab()
+        self.plan.write_bytes(self.original)
+        with self.assertRaisesRegex(ValueError, "baseline"):
+            checkpoint.save(token, "Review control", ["research/README.md"], lab=self.lab)
+        self.assertEqual(git(remote, "rev-list", "--count", "main"), "1")
+
+    def test_only_an_explicit_grade_for_this_plan_can_advance(self):
+        for changes in [
+            {"verdict": "running"},
+            {"verdict": "interrupted"},
+            {"plan_sha256": "0" * 64},
+            {"finding": ""},
+        ]:
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                handoff.complete(
+                    self.result | changes, lab=self.lab, search=self.search
+                )
+            self.assertFalse(self.receipt.exists())
+            self.assertEqual(self.original, self.plan.read_bytes())
+        self.search.assert_not_called()
+
+    def test_pending_result_blocks_offline_check_and_retries_without_regrading(self):
+        (self.studies / "unrelated-result.json").write_text("{}")
+        self.assertEqual(handoff.check(self.lab), "control")
+        with self.assertRaisesRegex(ValueError, "result"):
+            handoff.complete(lab=self.lab, search=self.search)
+        self.search.assert_not_called()
+        self.receipt.write_text(json.dumps(self.result))
+        before = self.receipt.read_bytes()
+        with self.assertRaisesRegex(ValueError, "make finish"):
+            handoff.check(self.lab)
+        with self.assertRaisesRegex(ValueError, "different"):
+            handoff.complete(
+                dict(self.result, verdict="pass"), lab=self.lab, search=self.search
+            )
+        self.search.side_effect = ValueError("no search")
+        with self.assertRaisesRegex(ValueError, "no search"):
+            handoff.complete(lab=self.lab, search=self.search)
+        self.assertEqual(self.receipt.read_bytes(), before)
+        self.assertEqual(self.original, self.plan.read_bytes())
+        self.assertFalse((self.archive / "control").exists())
+        self.search.side_effect = None
+        handoff.complete(lab=self.lab, search=self.search)
+        with self.assertRaises(ValueError):
+            handoff.complete(self.result, lab=self.lab, search=self.search)
+        self.assertEqual(self.search.call_count, 2)
+        self.assertEqual(handoff.check(self.lab), "trace-state")
+
+    def test_unsafe_or_missing_study_is_not_a_filename(self):
+        for slug in ("../outside", "A", "", "a -->\n<!-- study: b"):
+            self.plan.write_text(f"<!-- study: {slug} -->\n")
+            with self.subTest(slug=slug), self.assertRaises(ValueError):
+                handoff.check(self.lab)
+
+    def test_no_plan_without_a_real_search_and_a_bounded_new_choice(self):
+        (self.studies / "old-result.json").write_text("{}")
+        for change in (
+            {"study": "control"},
+            {"study": "old"},
+            {"study": "../outside"},
+            {"lead": "https://example.org/invented"},
+            {"ranked": self.proposal["ranked"][:2]},
+            {"ranked": self.proposal["ranked"][:1] * 3},
+            {"budget": ""},
+            {"budget": 31},
+            {"budget": True},
+            {"stop": "missing\n<!-- study: injected -->"},
+        ):
+            self.search.return_value["proposal"] = self.proposal | change
+            with (
+                self.subTest(change=change),
+                patch.object(handoff, "reserve_planner", return_value=1),
+                self.assertRaises(ValueError),
+            ):
+                handoff.complete(self.result, lab=self.lab, search=self.search)
+            self.search.assert_called_once()
+            self.search.reset_mock()
+            self.assertEqual(self.original, self.plan.read_bytes())
+            self.assertFalse((self.archive / "control").exists())
+
+    def test_worker_requires_observed_hits_not_just_a_model_claim(self):
+        from research.tools import next_search
+
+        search = {"type": "tool_use", "name": "web_search", "tool_call_id": "q"}
+        search["input"] = {"query": "encoder state drift"}
+        body = {"success": True, "data": {"web": [{"url": self.proposal["lead"]}]}}
+        response = dict(search, type="tool_result", output=json.dumps(body))
+        start = {"type": "system", "subtype": "init", "model": next_search.MODEL}
+        end = {"type": "result", "exit_code": 0, "text": json.dumps(self.proposal)}
+        parsed = next_search.parse([start, search, response, end])
+        self.assertEqual(parsed["queries"], self.search.return_value["queries"])
+        self.assertEqual(parsed["proposal"], self.proposal)
+        for events in (
+            [start, end],
+            [start, search, dict(response, is_error=True), end],
+            [start, search, dict(response, tool_call_id="wrong"), end],
+            [start, search, dict(response, output="{}"), end],
+            [start, search, response, dict(end, exit_code=1)],
+        ):
+            with self.subTest(events=events), self.assertRaises(ValueError):
+                next_search.parse(events)
+
+    def test_default_grader_uses_search_and_the_prior_decisions(self):
+        with patch("research.tools.next_search.search", self.search):
+            handoff.complete(self.result, lab=self.lab)
+            first = self.plan.read_bytes()
+            self.search.return_value["proposal"] = self.proposal | {
+                "study": "check-order"
+            }
+            handoff.complete(
+                dict(
+                    self.result,
+                    verdict="blocked",
+                    plan_sha256=hashlib.sha256(first).hexdigest(),
+                ),
+                lab=self.lab,
+            )
+        self.assertEqual(self.search.call_count, 2)
+        self.assertIn("control: reject", self.search.call_args.args[0])
+        self.assertEqual((self.archive / "trace-state/next.md").read_bytes(), first)
+        self.assertEqual((self.archive / "control/next.md").read_bytes(), self.original)
+        self.assertEqual(handoff.check(self.lab), "check-order")
+
+    def interrupt_archive_rename(self):
+        with (
+            patch.object(Path, "rename", side_effect=OSError("archive interrupted")),
+            self.assertRaisesRegex(OSError, "archive interrupted"),
+        ):
+            handoff.complete(self.result, lab=self.lab, search=self.search)
+        self.assertFalse((self.archive / "control").exists())
+        self.assertEqual(self.plan.read_bytes(), self.original)
+
+    def test_archive_rename_retry_reuses_search_and_cleans_up(self):
+        initial = set(self.lab.iterdir())
+        self.interrupt_archive_rename()
+        handoff.complete(lab=self.lab, search=self.search)
+        self.search.assert_called_once()
+        self.assertEqual(set(self.lab.iterdir()), initial)
+        self.assertEqual(handoff.check(self.lab), "trace-state")
+
+    def test_archive_rename_retry_rejects_changed_inputs(self):
+        self.interrupt_archive_rename()
+        for path in (self.receipt, self.lab / "README.md", self.plan):
+            original = path.read_bytes()
+            path.write_bytes(original + b"\n")
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                handoff.complete(lab=self.lab, search=self.search)
+            path.write_bytes(original)
+        self.search.assert_called_once()
+        self.assertFalse((self.archive / "control").exists())
+
+    def test_partial_publish_resumes_once_without_another_search(self):
+        replace = Path.replace
+
+        def interrupted(path, target):
+            if target == self.plan:
+                raise OSError("interrupted")
+            return replace(path, target)
+
+        with patch.object(Path, "replace", interrupted), self.assertRaises(OSError):
+            handoff.complete(self.result, lab=self.lab, search=self.search)
+        self.assertEqual(self.plan.read_bytes(), self.original)
+        handoff.complete(lab=self.lab, search=self.search)
+        self.search.assert_called_once()
+        index = (self.archive / "README.md").read_text()
+        self.assertEqual(index.count("(control/next.md)"), 1)
+        self.assertEqual(handoff.check(self.lab), "trace-state")
+
+    def test_archive_drift_or_detached_result_invalidates_the_chain(self):
+        handoff.complete(self.result, lab=self.lab, search=self.search)
+        for path in (
+            self.archive / "control/next.md",
+            self.archive / "README.md",
+            self.receipt,
+        ):
+            original = path.read_bytes()
+            path.write_bytes(original.replace(b"control", b"skipped") + b" ")
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                handoff.check(self.lab)
+            path.write_bytes(original)
+        self.plan.write_bytes(b"<!-- study: skipped -->\n")
+        with self.assertRaises(ValueError):
+            handoff.check(self.lab)
+
+    def test_concurrent_edits_during_search_are_not_clobbered(self):
+        def edit(_):
+            self.plan.write_text("Replacement by another editor.")
+            return self.search.return_value
+
+        with self.assertRaises(ValueError):
+            handoff.complete(self.result, lab=self.lab, search=edit)
+        self.assertEqual(self.plan.read_text(), "Replacement by another editor.")
+        self.assertFalse((self.archive / "control").exists())
+
+    def edit_after_index_replace(self, path):
+        self.receipt.write_text(json.dumps(self.result))
+        replace = Path.replace
+        amended = path.read_bytes() + b"\n"
+
+        def edit(source, target):
+            published = replace(source, target)
+            if target == self.archive / "README.md":
+                path.write_bytes(amended)
+            return published
+
+        with patch.object(Path, "replace", edit), self.assertRaises(ValueError):
+            handoff.complete(lab=self.lab, search=self.search)
+        self.assertEqual(path.read_bytes(), amended)
+
+    def test_plan_edit_after_index_replace_is_not_overwritten(self):
+        self.edit_after_index_replace(self.plan)
+
+    def test_grade_edit_after_index_replace_blocks_plan_publication(self):
+        self.edit_after_index_replace(self.receipt)
+        self.assertEqual(self.plan.read_bytes(), self.original)
+
+    def test_index_edit_after_archive_rename_is_not_overwritten(self):
+        rename = Path.rename
+        index = self.archive / "README.md"
+        amended = index.read_bytes() + b"New notes\n"
+
+        def edit(source, target):
+            published = rename(source, target)
+            if target == self.archive / "control":
+                index.write_bytes(amended)
+            return published
+
+        with patch.object(Path, "rename", edit), self.assertRaises(ValueError):
+            handoff.complete(self.result, lab=self.lab, search=self.search)
+        self.assertEqual(index.read_bytes(), amended)
+        self.assertEqual(self.plan.read_bytes(), self.original)
+
+    def test_existing_archive_or_symlink_is_never_overwritten(self):
+        folder = self.archive / "control"
+        folder.mkdir()
+        record = folder / "next.md"
+        record.write_bytes(b"prior trial")
+        with self.assertRaises((ValueError, OSError)):
+            handoff.complete(self.result, lab=self.lab, search=self.search)
+        self.assertEqual(record.read_bytes(), b"prior trial")
+        self.search.assert_not_called()
+        record.unlink()
+        folder.rmdir()
+        self.plan.unlink()
+        self.plan.symlink_to(self.studies / "README.md")
+        with self.assertRaisesRegex(ValueError, "symlink"):
+            handoff.check(self.lab)
+
+    def test_grading_command_does_not_close_a_proposal(self):
+        import subprocess
+        import sys
+
+        result = subprocess.run(
+            [sys.executable, "-m", "research.tools.handoff", "check"],
+            cwd=handoff.ROOT,
+            check=False,
+            text=True,
+            capture_output=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn(handoff.check(), result.stdout)
+
+    def test_one_study_contract_is_not_satisfied_by_a_green_checkout(self):
+        from research.tools import study
+
+        token = f"control:{self.result['plan_sha256']}"
+        self.plan.write_bytes(self.original + b"\n/goal Run a full replay\n")
+        with self.assertRaises(ValueError):
+            study.active(token, lab=self.lab)
+        self.plan.write_bytes(self.original)
+        prompt = study.goal(self.lab)
+        self.assertIn("preflight " + token, prompt)
+        self.assertIn("checkpoint register " + token, prompt)
+        self.assertIn("checkpoint save", prompt)
+        self.assertIn("verify " + token, prompt)
+        self.assertEqual(study.active(token, lab=self.lab), token)
+        self.assertFalse(self.receipt.exists())
+        self.assertEqual(handoff.check(self.lab), "control")
+        with self.assertRaisesRegex(ValueError, "not closed"):
+            study.verify(token, lab=self.lab)
+        handoff.complete(self.result, lab=self.lab, search=self.search)
+        self.assertIn("reject", study.verify(token, lab=self.lab))
+        with self.assertRaises(ValueError):
+            study.active(token, lab=self.lab)
+        for invalid in ("control:" + "0" * 64, "../control", "trace-state"):
+            with self.subTest(token=invalid), self.assertRaises(ValueError):
+                study.verify(invalid, lab=self.lab)
+        self.plan.write_bytes(self.plan.read_bytes() + b"Edited under same marker")
+        with self.assertRaisesRegex(ValueError, "successor"):
+            study.verify(token, lab=self.lab)
+        self.search.assert_called_once()
+
+    def test_planner_cannot_raise_the_lab_budget(self):
+        self.proposal["budget"] = "32 GiB, three hours"
+        with self.assertRaisesRegex(ValueError, "budget"):
+            handoff.complete(self.result, lab=self.lab, search=self.search)
+        self.assertEqual(self.original, self.plan.read_bytes())
+        self.assertFalse((self.archive / "control").exists())
+
+    def test_renaming_the_plan_cannot_hide_a_pending_result(self):
+        self.receipt.write_text(json.dumps(self.result))
+        self.plan.write_bytes(self.original.replace(b"control", b"silent-skip"))
+        with self.assertRaisesRegex(ValueError, "unarchived"):
+            handoff.check(self.lab)
+
+    def test_early_crash_reuses_the_saved_decision(self):
+        index = self.archive / "README.md"
+        original = index.read_bytes()
+        with (
+            patch.object(Path, "replace", side_effect=OSError),
+            self.assertRaises(OSError),
+        ):
+            handoff.complete(self.result, lab=self.lab, search=self.search)
+        self.assertEqual(index.read_bytes(), original)
+        self.assertEqual(self.plan.read_bytes(), self.original)
+        handoff.complete(lab=self.lab, search=self.search)
+        self.search.assert_called_once()
+        self.assertEqual(handoff.check(self.lab), "trace-state")
+
+    def test_planner_input_stays_bounded_as_history_grows(self):
+        (self.lab / "README.md").write_text(
+            "Measured budget.\n" + "Long notes. " * 3000
+        )
+        for i in range(6):
+            self.proposal["study"] = f"decision-{i}"
+            grade = dict(
+                self.result,
+                plan_sha256=hashlib.sha256(self.plan.read_bytes()).hexdigest(),
+                finding=f"Result {i}. " + "Exact input. " * 90,
+            )
+            handoff.complete(grade, lab=self.lab, search=self.search)
+            packet = self.search.call_args.args[0]
+            self.assertLessEqual(len(packet.encode()), 10000)
+            self.assertIn(grade["finding"], packet)
+            self.assertIn("Rejected: midpoint", packet)
+        self.assertNotIn("Result 0.", packet)
+        self.assertIn("Result 4.", packet)
+        self.assertEqual(len(list(self.archive.glob("*/next.md"))), 6)
+
+    def test_planner_cannot_delegate_or_make_unlimited_attempts(self):
+        with patch.object(handoff.subprocess, "run", side_effect=OSError) as run:
+            for _ in range(2):
+                with self.assertRaises(OSError):
+                    handoff.complete(self.result, lab=self.lab)
+            argv = run.call_args.args[0]
+            self.assertEqual(argv[argv.index("-t") + 1], "search")
+            self.assertEqual(argv[argv.index("--max-turns") + 1], "3")
+            with self.assertRaisesRegex(ValueError, "attempt cap"):
+                handoff.complete(self.result, lab=self.lab)
+            self.assertEqual(run.call_count, 2)
+            self.assertEqual(self.plan.read_bytes(), self.original)
+
+    def test_decision_records_only_new_workers_for_the_active_plan(self):
+        from research.tools import dispatch
+
+        ticket = {
+            "kind": "extract",
+            "question": "Which result?",
+            "source": "note",
+            "excerpt": "Only startup.",
+        }
+        store = self.lab.parent / "build/dispatch"
+        worker = Mock(return_value={"answer": "Only startup.", "usage": {"input": 9}})
+        for _ in range(2):
+            dispatch.dispatch(ticket, True, store, worker, plan=self.plan)
+        worker.assert_called_once()
+        handoff.complete(self.result, lab=self.lab, search=self.search)
+        saved = json.loads((self.archive / "control/decision.json").read_bytes())
+        self.assertEqual(len(saved["workers"]), 1)
+        self.assertEqual(saved["workers"][0]["usage"], {"input": 9})
+        self.assertEqual(saved["workers"][0]["route"], "economy")
+        self.assertNotIn("answer", saved["workers"][0])
+        self.assertEqual(saved["planner_attempts"], 1)

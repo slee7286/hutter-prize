@@ -1,5 +1,22 @@
 .DELETE_ON_ERROR:
-.PHONY: baseline corpus
+.PHONY: status check preflight goal finish baseline corpus
+status:
+	@python3 -m research.tools.research_status
+	@python3 -m research.tools.handoff check
+
+check: status
+	@python3 -m unittest discover -s tests
+
+preflight: check
+	@python3 -m research.tools.study preflight
+
+goal:
+	@python3 -m research.tools.study goal
+
+finish:
+	@python3 -m research.tools.handoff finish
+	@$(MAKE) --no-print-directory check
+
 baseline: data/sample
 	@mkdir -p build
 	@gzip -n -6 -c $< > build/sample.gz
