@@ -29,6 +29,8 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Confidence screen](packed-eleven-confidence-screen.md) · [grade](packed-eleven-confidence-screen-result.json) — **reject this sharpening**. Both byte controls passed. Signed ideal savings were +0.132 B then −0.842 B, or −0.710 B overall, not the required +52 B. No changed stream or charged saving.
 
+[Donor boundary audit](packed-eleven-donor-boundary-audit.md) — preregistered whole-payload comparison and independent accounting of the repaired and packed11 pairs. No codec runs.
+
 ## What not to repeat without new evidence
 
 | Hypothesis | Outcome | What would change the decision? |
