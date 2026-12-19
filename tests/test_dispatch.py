@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from research.tools import dispatch as d
 
@@ -11,6 +11,8 @@ class DispatchTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.store = Path(self.tmp.name)
+        self.plan = self.store / "next.md"
+        self.plan.write_text("Frozen plan")
         self.t = {
             "kind": "extract",
             "question": "Which build was tested?",
@@ -29,7 +31,9 @@ class DispatchTests(unittest.TestCase):
         )
 
     def go(self, t=None, live=True):
-        return d.dispatch(self.t if t is None else t, live, self.store, self.worker)
+        return d.dispatch(
+            self.t if t is None else t, live, self.store, self.worker, plan=self.plan
+        )
 
     def test_no_spend_routes(self):
         self.assertEqual(
@@ -46,6 +50,18 @@ class DispatchTests(unittest.TestCase):
         )
         self.go(live=False)
         self.worker.assert_not_called()
+
+    def test_one_turn_worker_uses_gateway_compatible_timeout(self):
+        with (
+            patch.object(d.subprocess, "run", side_effect=OSError) as run,
+            self.assertRaises(OSError),
+        ):
+            d.worker(d.ROUTES["extract"][1], "excerpt")
+        argv = run.call_args.args[0]
+        self.assertNotIn("--run-budget", argv)
+        self.assertEqual(run.call_args.kwargs["timeout"], 90)
+        self.assertEqual(argv[argv.index("--max-turns") + 1], "1")
+        self.assertEqual(argv[argv.index("-t") + 1], "todo")
 
     def test_reuse_instead_of_second_dispatch(self):
         a = self.go()
@@ -69,7 +85,9 @@ class DispatchTests(unittest.TestCase):
 
     def test_reserve_premium_separately(self):
         for i in range(3):
+            self.plan.write_text(f"Plan {i}")
             self.go(dict(self.t, question=str(i)))
+        self.plan.write_text("Fourth plan")
         with self.assertRaises(ValueError):
             self.go()
         premium = dict(
@@ -80,6 +98,26 @@ class DispatchTests(unittest.TestCase):
         self.assertEqual(self.go(premium)["route"], "premium-review")
         with self.assertRaises(ValueError):
             self.go(dict(premium, question="Another?"))
+
+    def test_each_plan_has_its_own_smaller_allowance(self):
+        first = self.go()
+        self.assertEqual(first["plan_sha256"], d.plan_key(self.plan))
+        with self.assertRaisesRegex(ValueError, "plan"):
+            self.go(dict(self.t, question="Yet another reader?"))
+        self.assertTrue(self.go()["reused"])
+        self.plan.write_text("Next frozen plan")
+        self.assertTrue(self.go()["reused"])
+        later = self.go(dict(self.t, question="Which version?"))
+        self.assertNotEqual(first["plan_sha256"], later["plan_sha256"])
+        self.assertEqual(self.worker.call_count, 2)
+
+    def test_failure_also_consumes_the_plan_allowance(self):
+        self.worker.side_effect = ValueError("failed")
+        with self.assertRaisesRegex(ValueError, "failed"):
+            self.go()
+        with self.assertRaisesRegex(ValueError, "plan"):
+            self.go(dict(self.t, question="Different wording"))
+        self.worker.assert_called_once()
 
     def test_context_bound(self):
         with self.assertRaises(ValueError):

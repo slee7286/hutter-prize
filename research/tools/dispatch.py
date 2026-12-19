@@ -1,13 +1,13 @@
 """Project-local research dispatch. Dry-run by default. No background agents."""
 
 import argparse
-from datetime import datetime, timezone
 import fcntl
 import hashlib
 import json
-from pathlib import Path
 import subprocess
 import tempfile
+from datetime import UTC, datetime
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 STORE = ROOT / "build" / "dispatch"
@@ -46,8 +46,6 @@ def worker(model, prompt):
             "low" if model == ROUTES["extract"][1] else "high",
             "--max-turns",
             "1",
-            "--run-budget",
-            "90",
             "-t",
             "todo",
             "--format",
@@ -56,7 +54,13 @@ def worker(model, prompt):
             "-",
         ]
         result = subprocess.run(
-            argv, cwd=tmp, text=True, input=prompt, capture_output=True, timeout=180
+            argv,
+            cwd=tmp,
+            text=True,
+            input=prompt,
+            capture_output=True,
+            timeout=90,
+            check=False,
         )
         events = [
             json.loads(l) for l in result.stdout.splitlines() if l.startswith("{")
@@ -87,7 +91,13 @@ def worker(model, prompt):
         }
 
 
-def dispatch(ticket, live=False, store=STORE, run=worker):
+def plan_key(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def dispatch(
+    ticket, live=False, store=STORE, run=worker, *, plan=ROOT / "research/next.md"
+):
     if not isinstance(ticket, dict) or set(ticket) - {
         "kind",
         "question",
@@ -110,9 +120,9 @@ def dispatch(ticket, live=False, store=STORE, run=worker):
         if not isinstance(value, str) or len(value.encode()) > limit:
             raise ValueError(f"invalid/oversized {k} (max {limit} bytes)")
     route, model, cap = ROUTES[kind]
-    plan = {"route": route, "requested_model": model, "new_child": False}
+    request = {"route": route, "requested_model": model, "new_child": False}
     if not model:
-        return plan
+        return request
     if not all(ticket.get(k, "").strip() for k in ("excerpt", "source")):
         raise ValueError("source and excerpt required")
     if kind == "challenge" and not ticket.get("stakes", "").strip():
@@ -121,12 +131,12 @@ def dispatch(ticket, live=False, store=STORE, run=worker):
     key = hashlib.sha256(
         ("hermes-one-turn-v1\n" + model + "\n" + prompt).encode()
     ).hexdigest()
-    plan["key"] = key
+    request["key"] = key
     if not live:
-        return plan
+        return request
     store.mkdir(parents=True, exist_ok=True, mode=0o700)
     dest = store / (key + ".json")
-    day = datetime.now(timezone.utc).date().isoformat()
+    day = datetime.now(UTC).date().isoformat()
 
     def save(data):
         temp = dest.with_suffix(".tmp")
@@ -148,7 +158,19 @@ def dispatch(ticket, live=False, store=STORE, run=worker):
         receipts = [json.loads(f.read_text()) for f in store.glob("*.json")]
         if sum(r["route"] == route and r["day"] == day for r in receipts) >= cap:
             raise ValueError("UTC daily attempt cap reached")
-        row = dict(plan, day=day, state="reserved", usage=None, new_child=True)
+        frozen = plan_key(plan)
+        if any(
+            r["route"] == route and r.get("plan_sha256") == frozen for r in receipts
+        ):
+            raise ValueError(f"{route} attempt already reserved for this plan")
+        row = dict(
+            request,
+            day=day,
+            state="reserved",
+            usage=None,
+            new_child=True,
+            plan_sha256=frozen,
+        )
         save(row)
         try:
             result = run(model, prompt)
