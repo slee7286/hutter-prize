@@ -1,0 +1,49 @@
+# Experiment ledger
+
+[Current decision and gap](../README.md) · [Next test](../next.md) · [Completed plans and search decisions](archive/README.md) · [Start a trial](../examples/trial.md)
+
+Positive savings mean fewer bytes. **Asset** means a complete object before integration. **Pair** means two weighed programs with the same borrowed compressed corpus stream. **Replay** requires actual execution on the named corpus. These columns are not interchangeable.
+
+## How the current pair was assembled
+
+| Change and evidence | Measured pair (B) | Saving vs preceding row (B) | What passed |
+|---|---:|---:|---|
+| [Initial matched rebuild](transformer-integration-packages.json) | 100,402,174 | — | Control, not the July award binary or the August portable release |
+| [Static weights](transformer-weight-tables-result.md) → [integrated loader](transformer-weight-integration-result.md) | 100,350,152 | 52,022 | Whole model and synthetic predictor; includes both copies of the loader |
+| [LZMA executable packing](packing-and-order.md) | 100,312,800 | 37,352 | Same unpacked core; short round trip |
+| [Descending-run order labels](label-integration-result.json) | 100,299,932 | 12,868 | Order exact; native startup **blocked** on dictionary |
+| [Fresh dictionary](dictionary-repair.md) → [native recheck](native-gate-baseline.json) | 100,299,932 | 0 | Different bytes at equal length; compatibility repair, not savings |
+| [11-bit side tables](packed11.md) | **100,298,070** | **1,862** | Matched control, whole-model equivalence and bounded native checks |
+
+The on-disk difference from the first row is 104,104 B. This is not a saving against a fully verified codec. Do not add the 52,806 B raw model saving to the 52,022 B integrated saving or count the difference from the published award as another experiment.
+
+**Which 100,299,932 B pair?** The label-only pair and the repaired pair have identical file lengths but different contents in both programs. Identify the repaired files by `cmix` and `archive9` in the [original repair receipt](dictionary-repaired-pair-result.json). Use the [later verification](native-gate-baseline.json) for their native verdict. Neither a matching total nor the packed core alone identifies the repaired programs.
+
+**Why the native reference changed.** [Explicit-mode comparisons](transformer-donor-prefix.md) agreed with each other. [Adding a `.dict` alias](dictionary-repair.md) changed the result at offset 6. The [initial search](native-prefix-reference.md) did not resolve which was right. An [independently qualified host](hosted-native-prefix.md) then captured the unmodified donor's normal startup before local comparison. Its bytes matched native, not the explicit control. Keep both histories; only the qualified reference grades normal startup.
+
+## Predictor diagnostics
+
+[Encoder control](encoder-control.md) · [receipt](encoder-control-result.json) — **blocked**. Both fresh encodes matched 5,830 settled donor bytes, both negative controls behaved as expected and the inverse was exact. The first encoder's exit was not recorded. Do not qualify the fixture or tune on this evidence alone.
+
+## What not to repeat without new evidence
+
+| Hypothesis | Outcome | What would change the decision? |
+|---|---|---|
+| [Adjacent order deltas](order-deltas-result.json) | Reject: 8,329 B larger, one order copy | A lower **compressed** cost, not a shorter intermediate representation |
+| [Dictionary front coding](dictionary-front-coding.md) | Reject: 13,935 B larger per copy | A different mechanism with evidence after dictionary compression |
+| [Midpoint split](split11.md) | Reject: extra tables cost 2,137 B to save 291 B per copy | Show gain after pricing both tables and framing; no split-point fishing |
+| [More static partitions](weight-headroom.md) | Park as the main route: optimistic log-loss screen still misses the gap | A different source of predictability or an explicit smaller margin objective |
+
+None of these rows produced a new measured release pair. For failures retain the losing receipt; for a blocked result name the missing prerequisite rather than claiming zero improvement.
+
+## Winner replays are a different question
+
+[All eleven awards and replay definitions](all-winner-replays.md) · [enwik8 results](legacy-replay.md) · [STARLIT ordering](starlit-order.md) · [awards 6–8](mid-replay.md) · [awards 9–11](late-replay.md).
+
+The four retained enwik8 outputs matched. Only two included encoding, both with variants. STARLIT's slices are not a full result. Stored-stream smoke tests do not exercise the predictor. Keep historical work off the main compute path unless it can change a named decision.
+
+## Adding evidence
+
+Keep one stable study name. Link the plan, result, receipts and controls here or from the linked study. Preserve prior outcomes, including superseded gates. Put large raw files and run logs in a new `build/` directory; retain small result JSON and rerun instructions here. On promotion change the [handoff](../README.md), control-specific checks and tests together. `make check` checks local links and discovery of experiment notes, receipts and the binary fixture; it does not check the truth of prose or remote links.
+
+For the active plan, [finish the study](../agent-lab.md#finish-the-active-study-not-just-its-last-command) before reporting completion. The result starts the next search; don't overwrite `next.md` manually or replace it with a list of ideas.

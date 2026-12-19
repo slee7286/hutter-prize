@@ -1,17 +1,29 @@
-# Hutter Prize research dossier
+# Research handoff · 19 December 2026
 
-**22 November 2026.** The objective is the smallest eligible *whole package* that recreates a fixed billion bytes, not the smallest payload, lowest perplexity, or fastest compressor. The [organizer's current table](https://www.hutter1.net/prize/#prev) lists Vladimir Ivanov's `fx2-cmix-T` at **100,424,672 bytes**. A conservative target satisfying both the table and the [formal minimum](https://www.hutter1.net/prize/hrules.htm#award) is **99,420,424 bytes or fewer**. Verify the live record again before submitting.
+**[Current proposal](next.md)** · [Completed plans and search decisions](experiments/archive/README.md) · [How to finish a study](agent-lab.md#finish-the-active-study-not-just-its-last-command)
 
-## Read in this order
+The [encoder control](experiments/encoder-control.md) is **blocked on exit evidence**, not a byte mismatch. Both encodes matched all 5,830 settled donor bytes and the isolated inverse recovered all 65,536 intermediate bytes. A false scratch alarm lost the first encoder's exit status. Require two confirmed successful exits before predictor work. No verified new enwik9 score.
 
-1. [The contest protocol](protocol.md): corpus identity, what is counted, exact threshold, machine budget, conflicting historical language, licensing and the submission checklist.
-2. [How lossless compression works](compression.md): the technical background, algorithms, standards and their relevance to enwik9.
-3. [Winning submissions](winners.md): the two competition eras, baselines versus actual awards, byte accounting and documented techniques.
-4. [Public discussions](discussions.md): discussion evidence, disputes and access limits. Commentary is not a ruling.
-5. [Agent-assisted lab](agent-lab.md): a measured full-corpus baseline, slice-selection experiment, deterministic grading, ablations and independent verification.
-6. [Organizer site guide and inventory](site-guide.md): text of the substantive pages, link and resource manifests, reading routes, and scope limits.
-7. [Transformer weight recoding](experiments/transformer-weight-tables-result.md) and [release integration](experiments/transformer-weight-integration-result.md): 52,022 B saved across matched rebuilt packages after counting code. The short predictive payload and isolated decode matched; the full corpus was not run.
-8. [Release packing and article-order coding](experiments/packing-and-order.md): the smallest rebuilt pair is another 50,220 B smaller on disk. It restores the order exactly but cannot pass its native dictionary check on this host. The published portable control also returns incorrect dictionary bytes here. Do not treat either weigh-in as an eligible score.
-9. [Embedded dictionary repair](experiments/dictionary-repair.md): replacing both dictionary streams cost zero bytes and fixed startup dictionary recovery. The repaired archive's native prefix differs from the old explicit-mode reference at byte 6. No working baseline or subsequent optimization is claimed.
+## What we have
 
-**First useful engineering step:** reproduce the current winner's package calculation and a clean decode before modifying its prediction model. Until then, a smaller experimental stream does not establish progress toward the prize. The full GNU gzip run in this dossier is a reproducible sanity reference; it is not a reproduction of a winning submission.
+| Comparison | Bytes | Meaning |
+|---|---:|---|
+| [Award 11 in the 22 November snapshot](site/index.htm.txt) | 100,424,672 | Historical reference, not our control build |
+| [Conservative target](protocol.md) | 99,420,424 | Satisfies both the integer award calculation and strict table row |
+| [Repaired control](experiments/native-gate-baseline.json) | 100,299,932 | Revalidated on the independent native prefix |
+| [Kept packed11 pair](experiments/packed11-release.json) | **100,298,070** | Compressor 3,358,588 + self-extractor 96,939,482; 1,862 B smaller than that control |
+| **Remaining gap** | **877,646** | Before required option bytes and any change to the reused payload |
+
+Both files and their components were rehashed locally. [Packed11](experiments/packed11.md) preserved all 434 tensors, both dictionaries, the complete order, the short predictive round trip and the [65,536-byte native reference](experiments/hosted-native-prefix.md). The old byte-6 discrepancy was a different invocation, not a remaining blocker. The prefix is **intermediate data**, not the first bytes of Wikipedia. The release copies the portable donor's stream. We have neither generated that stream from enwik9 with this pair nor restored the whole corpus with it. Resource, option and licensing checks are still open.
+
+## Where the bytes are
+
+Run `make status` at the repo root. The donor payload is 93,768,588 B. The two model copies cost 5,806,556 B. Everything else together is 722,926 B. Even deleting all other bytes would leave **154,720 B** to save. Packaging is useful for margin, but cannot finish the job by itself with these models and payload fixed.
+
+With all other charges held fixed, the payload alone must shrink by about **0.936%** or the two model copies by **15.115%**. The [whole-model screen](experiments/weight-headroom.md) found that even a free choice of four static groupings falls well short on its idealized assumptions. Focus on the much larger stream. This is a research priority, not a prediction of success.
+
+## Where to look
+
+- [Experiment ledger](experiments/README.md): what changed, which ideas failed, how the native check was resolved, and which of the eleven winner replays have full outputs.
+- [Next task](next.md) · [lab procedure and milestones](agent-lab.md) · [trial template](examples/trial.md) · [delegation and spend](delegation.md).
+- [Prize protocol](protocol.md) · [organizer site inventory](site-guide.md) · [compression methods](compression.md) · [award history](winners.md) · [public discussions](discussions.md). These chapters are dated background, not a live leaderboard or execution log. Recheck the [live table](https://www.hutter1.net/prize/#prev) and [rules](https://www.hutter1.net/prize/hrules.htm) before committing major compute or making a claim.
