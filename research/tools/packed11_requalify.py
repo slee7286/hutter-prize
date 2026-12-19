@@ -10,12 +10,45 @@ from .donor_prefix import published_assets
 from .encoder_control import HEADER, inputs
 from .encoder_replay import GATE, HARNESS, check_captures, diagnostic_stream
 from .repaired_pair import native_reference
-from .weight_integration import ROOT, meta, need, parts, sandbox
+from .weight_integration import ROOT, W, meta, need, parts, sandbox
 
 NAME = "packed-eleven-exit-requalification"
 PRIOR = ROOT / "research/experiments/encoder-control-result.json"
 PRIOR_SHA = "d6eed8782eab71e6048632ec1b962fa5881e0e528e98abf7fed929ba89c9f762"
 ENCODE = ["./codec", "encode"]
+LIMITS = (512 << 20, 16 << 20)
+TRIAL = W / f"{NAME}-oE246baj"
+
+
+def bounded_box(mounts):
+    cmd = sandbox(TRIAL, mounts)
+    pos = cmd.index("--tmpfs")
+    need(cmd[pos:pos+5] == ["--tmpfs", "/tmp", "--bind", str(TRIAL), "/w"], "sandbox drift")
+    cmd[pos:pos+5] = [
+        "--size", str(LIMITS[1]), "--tmpfs", "/tmp",
+        "--size", str(LIMITS[0]), "--tmpfs", "/w",
+        "--remount-ro", "/dev", "--remount-ro", "/",
+    ]
+    return cmd
+
+
+def compare_replay(donor, old, body, counts):
+    def difference(expected, actual):
+        for i, (x, y) in enumerate(zip(expected, actual, strict=False)):
+            if x != y:
+                return i
+        return None if len(expected) == len(actual) else min(len(expected), len(actual))
+
+    need(donor.startswith(HEADER) and len(old) == 5831, "invalid control")
+    settled = donor[len(HEADER):len(HEADER)+5830]
+    mismatch = difference(settled, body[:5830])
+    full = difference(old, body)
+    return {
+        "pass": counts == b"524288 5830\n" and mismatch is None and full is None,
+        "counts": counts.decode("ascii"), "body": meta(body),
+        "settled_compared": min(len(body), 5830), "settled_first_difference": mismatch,
+        "body_compared": min(len(body), len(old)), "body_first_difference": full,
+    }
 
 
 def allocated(fd):
