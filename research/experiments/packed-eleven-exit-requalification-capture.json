@@ -1,0 +1,337 @@
+{
+  "study": "packed-eleven-exit-requalification",
+  "plan_sha256": "20af9ea4e96a5066bb21c67c063232e9977b2619c38b55993fe3296a5f363567",
+  "trial": "build/wt-integration/packed-eleven-exit-requalification-oE246baj/single-encode",
+  "host": "AMD Ryzen 7 5700X3D, Linux 7.0.0-44-generic x86_64",
+  "measurement_started_utc": "2026-12-19T13:03:03.393521+00:00",
+  "prior_manifest": "research/experiments/encoder-control-result.json",
+  "pins": {
+    "research/experiments/encoder-control-result.json": {
+      "bytes": 10492,
+      "sha256": "d6eed8782eab71e6048632ec1b962fa5881e0e528e98abf7fed929ba89c9f762"
+    },
+    "research/tools/packed11_requalify.py": {
+      "bytes": 6816,
+      "sha256": "2d79410ea1062997561573821264c1523b83a96403f17b82f4bb14c4b77254b7"
+    },
+    "research/tools/supervised_encode.py": {
+      "bytes": 7566,
+      "sha256": "39d755e5a0834232023d2ee2724262236d663f312b783704b65330bdd9a3edd8"
+    },
+    "build/wt-integration/packed-eleven-exit-requalification-oE246baj/preflight.json": {
+      "bytes": 137,
+      "sha256": "7a2adde02dcc1d0330c6e49217e51ffbd33dcc20c65d416c3bf2c3b1ff01837d"
+    },
+    "build/wt-integration/packed-eleven-exit-requalification-oE246baj/supervision-probes.log": {
+      "bytes": 1038,
+      "sha256": "aa7e9745e92ba89c30f0b831d4bf0f069469888bc65b02745d033998cd6f2eb8"
+    },
+    "build/wt-integration/packed-eleven-exit-requalification-oE246baj/single-encode/measurement.json": {
+      "bytes": 2216,
+      "sha256": "0f456d00bc8fe8c142580924edf22b1eeeb5bb3d971b12206f1b2116172512bc"
+    },
+    "build/wt-integration/encoder-control-TMRpgb0U/repeat.json": {
+      "bytes": 458,
+      "sha256": "57e4430127c214c5e17615ec379b291653176523a995e3a9be06836e10ad991f"
+    },
+    "build/wt-integration/encoder-control-TMRpgb0U/inverse.json": {
+      "bytes": 444,
+      "sha256": "9e9bf9816bf830bdfd52f30f447797ebe2999a27dcdf8baa151261c86688552d"
+    }
+  },
+  "program": {
+    "bytes": 454952,
+    "sha256": "ed25802833313efc660c693b145676c696dc43118204cad4e9ed836f4294cbc9"
+  },
+  "inputs": {
+    "weights": {
+      "bytes": 2903278,
+      "sha256": "9802a0e4e4deb00a761e435ba114e24dd284cd68b96ac6ad2281d92ab8b57877"
+    },
+    "dictionary": {
+      "bytes": 411996,
+      "sha256": "4c8568cca9343b9a6212477880f56f8efd162f8784224a25edd043097d36215a"
+    },
+    "header_hex": "8022f4a78ce8160400ffffff0301fc0ff9feffff07ffffffffffffffffffffffffffffffff",
+    "predictive_length": 586459020,
+    "vocabulary": 205,
+    "prefix": {
+      "bytes": 65536,
+      "sha256": "9fbddcfcb1973957b92e2d5d1fe3c0d3f59fa11d1fbcc788224b166a141b000d"
+    },
+    "bits": 524288
+  },
+  "donor_archive": {
+    "bytes": 96994188,
+    "sha256": "b5330c493ab2d2930469b9bc0d1d2de723ca9e1d660699bcf1be187edc087ae5"
+  },
+  "donor_payload": {
+    "bytes": 93768588,
+    "sha256": "23790928a63e4a33c918176a09ff0f7b16a047c4f0d4a7bb491975930fd9d710"
+  },
+  "retained_repeat": {
+    "trial": "build/wt-integration/encoder-control-TMRpgb0U/repeat",
+    "status": [
+      {
+        "child-pid": 2295767,
+        "cgroup-namespace": 4026532968,
+        "ipc-namespace": 4026532965,
+        "mnt-namespace": 4026532963,
+        "net-namespace": 4026532969,
+        "pid-namespace": 4026532967,
+        "uts-namespace": 4026532964
+      },
+      {
+        "exit-code": 0
+      }
+    ],
+    "receipt": {
+      "argv": [
+        "./codec",
+        "encode"
+      ],
+      "inputs": [
+        ".dict",
+        ".tfweights",
+        "codec",
+        "header",
+        "prefix"
+      ],
+      "exit": 0,
+      "wrapper_exit": 0,
+      "wall_s": 25.751,
+      "scope_peak": 5516836864,
+      "scratch_sample_max": 341155840,
+      "isolation": {
+        "cpu": [
+          0
+        ],
+        "uid": 1000,
+        "network": "net:[4026532969]",
+        "interfaces": [
+          "lo"
+        ],
+        "home": false
+      },
+      "memory_max": 8912896000,
+      "swap_max": 0,
+      "bits": 524288,
+      "settled": 5830,
+      "body": {
+        "bytes": 5831,
+        "sha256": "117f71e8a20ae6974092581c9c84fb8c6cf4c9ef2ba9bf781bef29b364414bfd"
+      },
+      "termination": 1
+    }
+  },
+  "replay": {
+    "command": "systemd-run --quiet --user --scope -p MemoryMax=8500M -p MemorySwapMax=0 taskset -c 0 python3 -m research.tools.supervised_encode packed-eleven-exit-requalification:20af9ea4e96a5066bb21c67c063232e9977b2619c38b55993fe3296a5f363567 1797685085",
+    "codec_argv": [
+      "./codec",
+      "encode"
+    ],
+    "mounts": [
+      ".dict",
+      ".tfweights",
+      "codec",
+      "header",
+      "prefix"
+    ],
+    "bubblewrap": "0.11.1",
+    "status": [
+      {
+        "child-pid": 2408743,
+        "cgroup-namespace": 4026535585,
+        "ipc-namespace": 4026535583,
+        "mnt-namespace": 4026535526,
+        "net-namespace": 4026535586,
+        "pid-namespace": 4026535584,
+        "uts-namespace": 4026535529
+      },
+      {
+        "exit-code": 0
+      }
+    ],
+    "wait": {
+      "pid": 2408742,
+      "exit": 0,
+      "wall_s": 25.534555074060336
+    },
+    "measurement": {
+      "child_pid": 2408743,
+      "child_exit": 0,
+      "wrapper_pid": 2408742,
+      "wrapper_exit": 0,
+      "wall_s": 25.535,
+      "isolation": {
+        "cpu": [
+          0
+        ],
+        "uid": 1000,
+        "network": "net:[4026535586]",
+        "interfaces": [
+          "lo"
+        ],
+        "home": false
+      },
+      "memory_max": 8912896000,
+      "swap_max": 0,
+      "scope_peak": 5608226816,
+      "memory_events": [
+        "low 0",
+        "high 0",
+        "max 0",
+        "oom 0",
+        "oom_kill 0",
+        "oom_group_kill 0",
+        "sock_throttled 0"
+      ],
+      "scratch_caps": [
+        536870912,
+        16777216
+      ],
+      "samples": 992,
+      "scratch_sample_max": 1527808,
+      "comparison": {
+        "pass": true,
+        "counts": "524288 5830\n",
+        "body": {
+          "bytes": 5831,
+          "sha256": "117f71e8a20ae6974092581c9c84fb8c6cf4c9ef2ba9bf781bef29b364414bfd"
+        },
+        "settled_compared": 5830,
+        "settled_first_difference": null,
+        "body_compared": 5831,
+        "body_first_difference": null
+      },
+      "gnu_cmp": {
+        "offset": 3225621,
+        "settled": 5830,
+        "flushed": 5831,
+        "inverse": 65536
+      },
+      "files": {
+        "allocations.json": {
+          "bytes": 20949,
+          "sha256": "68757236b3be4faa430d350353e10bc0cb5d24e0918f323059b52352fd60540e"
+        },
+        "body": {
+          "bytes": 5831,
+          "sha256": "117f71e8a20ae6974092581c9c84fb8c6cf4c9ef2ba9bf781bef29b364414bfd"
+        },
+        "child.status": {
+          "bytes": 221,
+          "sha256": "b80fc6b76201162f513575e787b337168d536c27a4657d9095894f5a87207629"
+        },
+        "command.json": {
+          "bytes": 1956,
+          "sha256": "b348ebdde54e8ab4e913d6edd3cb6274422ce4a5bb91242e372e0a14a8f3c418"
+        },
+        "counts": {
+          "bytes": 12,
+          "sha256": "13decf3885f2256e34f49b76ffafe957abae0a686f5878859d6ec8ab9c11a936"
+        },
+        "memory.events": {
+          "bytes": 70,
+          "sha256": "0a2d4e7982066cc7dc914627e7b195ccba88b82a5a996201809e529142d2f380"
+        },
+        "phase.log": {
+          "bytes": 737518,
+          "sha256": "b84c4c189f6d0d109f72d252f9cf74c50530fa66324c0605aacfce9dad98242e"
+        },
+        "start.json": {
+          "bytes": 168,
+          "sha256": "7e974e0532b9e927fd8422ce61a492e1702dcc5c74350989c70a51e9ba96999a"
+        },
+        "wait.json": {
+          "bytes": 57,
+          "sha256": "196c1d1a288dfd6a54fbb6993e16567ec471e133d7f9e7c432ed00933e184f47"
+        }
+      }
+    },
+    "scratch_cap_order": [
+      "/w",
+      "/tmp"
+    ],
+    "phase_limit_s": 240,
+    "scratch_budget_bytes": 5000000000,
+    "local_trial_allocated_bytes_after_measurement": 823296
+  },
+  "inverse_recheck": {
+    "new_decode": false,
+    "status": [
+      {
+        "child-pid": 2296412,
+        "cgroup-namespace": 4026535532,
+        "ipc-namespace": 4026532967,
+        "mnt-namespace": 4026532963,
+        "net-namespace": 4026535533,
+        "pid-namespace": 4026535531,
+        "uts-namespace": 4026532964
+      },
+      {
+        "exit-code": 0
+      }
+    ],
+    "receipt": {
+      "argv": [
+        "./codec",
+        "decode"
+      ],
+      "inputs": [
+        ".dict",
+        ".tfweights",
+        "codec",
+        "stream"
+      ],
+      "exit": 0,
+      "wrapper_exit": 0,
+      "wall_s": 25.657,
+      "scope_peak": 5709877248,
+      "scratch_sample_max": 342007808,
+      "isolation": {
+        "cpu": [
+          0
+        ],
+        "uid": 1000,
+        "network": "net:[4026535533]",
+        "interfaces": [
+          "lo"
+        ],
+        "home": false
+      },
+      "memory_max": 8912896000,
+      "swap_max": 0,
+      "restored": {
+        "bytes": 65536,
+        "sha256": "9fbddcfcb1973957b92e2d5d1fe3c0d3f59fa11d1fbcc788224b166a141b000d"
+      },
+      "compared": 65536
+    },
+    "stream": {
+      "bytes": 5868,
+      "sha256": "6819cc3e832527cd49ea93f4e5fb61fbb28c3a28b04aa4c60d4a3051b65519b6",
+      "file": "research/experiments/encoder-control-stream.bin",
+      "header_bytes": 37,
+      "header_hex": "8000010000e8160400ffffff0301fc0ff9feffff07ffffffffffffffffffffffffffffffff",
+      "decode_bound": 65536,
+      "predictor_initialization": 586459020
+    },
+    "reference": "research/experiments/hosted-reference/prefix.bin",
+    "controls": {
+      "flipped": {
+        "status": "differ",
+        "offset": 5829,
+        "donor": 184,
+        "actual": 185
+      },
+      "truncated": {
+        "status": "incomplete"
+      }
+    }
+  },
+  "new_encodes": 1,
+  "new_builds": 0,
+  "lost_first_exit": null,
+  "pair_saving_bytes": null
+}
