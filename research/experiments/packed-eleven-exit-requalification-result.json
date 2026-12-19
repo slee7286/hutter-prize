@@ -1,0 +1,45 @@
+{
+  "study": "packed-eleven-exit-requalification",
+  "plan_sha256": "20af9ea4e96a5066bb21c67c063232e9977b2619c38b55993fe3296a5f363567",
+  "verdict": "pass",
+  "finding": "The packed11 prefix control qualifies. The authenticated prior repeat and exactly one new unchanged encode both had zero wrapper and child exits. Each consumed 524,288 bits, matched every one of 5,830 settled independent donor bytes and produced the same 5,831-byte flushed body. The retained isolated inverse of that exact diagnostic stream matched 65,536 intermediate bytes. Flip and truncation controls passed. The lost first exit remains unknown and excluded. The new encode took 25.535 s on one CPU, no swap or memory events, with hard scratch caps. No full replay, new compression result or change to the 100,298,070-byte pair. A bounded predictor comparison is now possible; any changed stream requires its own isolated inverse.",
+  "evidence": {
+    "path": "research/experiments/packed-eleven-exit-requalification-capture.json",
+    "bytes": 9669,
+    "sha256": "cc5fb2cdd1e1da1a2256dfe0e25cd98ee37f0f310ceda841420395418e79bd8f"
+  },
+  "prior_manifest": {
+    "path": "research/experiments/encoder-control-result.json",
+    "bytes": 10492,
+    "sha256": "d6eed8782eab71e6048632ec1b962fa5881e0e528e98abf7fed929ba89c9f762"
+  },
+  "qualified_pairs_of_exits": [
+    {
+      "source": "build/wt-integration/encoder-control-TMRpgb0U/repeat",
+      "child_pid": 2295767,
+      "child_exit": 0,
+      "wrapper_exit": 0
+    },
+    {
+      "source": "build/wt-integration/packed-eleven-exit-requalification-oE246baj/single-encode",
+      "child_pid": 2408743,
+      "child_exit": 0,
+      "wrapper_exit": 0
+    }
+  ],
+  "new_encodes": 1,
+  "new_decodes": 0,
+  "rebuilds": 0,
+  "unconfirmed_first_exit": null,
+  "bits_per_encode": 524288,
+  "settled_bytes_per_encode": 5830,
+  "identical_body_bytes": 5831,
+  "inverse_bytes_rechecked": 65536,
+  "first_difference": null,
+  "retained_pair_bytes_before_options": 100298070,
+  "pair_saving_bytes": null,
+  "new_encode_wall_s": 25.535,
+  "scope_peak_bytes": 5608226816,
+  "optional_workers": 0,
+  "parent_usage": null
+}

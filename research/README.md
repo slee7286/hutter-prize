@@ -2,7 +2,7 @@
 
 **[Current proposal](next.md)** · [Completed plans and search decisions](experiments/archive/README.md) · [How to finish a study](agent-lab.md#finish-the-active-study-not-just-its-last-command)
 
-The [encoder control](experiments/encoder-control.md) is **blocked on exit evidence**, not a byte mismatch. Both encodes matched all 5,830 settled donor bytes and the isolated inverse recovered all 65,536 intermediate bytes. A false scratch alarm lost the first encoder's exit status. Require two confirmed successful exits before predictor work. No verified new enwik9 score.
+The [packed11 encoder control](experiments/packed-eleven-exit-requalification.md) **passed on the 65,536-byte intermediate prefix**. The retained repeat and one new unchanged encode both exited successfully, matched all 5,830 settled donor bytes and produced identical 5,831-byte flushed bodies. The previous isolated inverse is bound to that exact body. The [lost first exit](experiments/encoder-control.md) remains unknown and was not counted. This qualifies the fixture for a bounded predictor comparison, not a new enwik9 score or a measured saving.
 
 ## What we have
 

@@ -5,3 +5,4 @@
 One entry per graded plan, oldest first. Each `next.md` is the exact proposal as it stood before the result, **not** a claim that it passed. Read the result for the verdict and the decision for the search, ranking and successor. Earlier experiments without a saved `next.md` remain in the ledger; do not reconstruct plans after the fact.
 
 - 2026-12-19 · [encoder-control](encoder-control/next.md) · [blocked](../encoder-control-result.json) · [search](encoder-control/decision.json) → packed-eleven-exit-requalification
+- 2026-12-19 · [packed-eleven-exit-requalification](packed-eleven-exit-requalification/next.md) · [pass](../packed-eleven-exit-requalification-result.json) · [search](packed-eleven-exit-requalification/decision.json) → packed-eleven-confidence-screen
