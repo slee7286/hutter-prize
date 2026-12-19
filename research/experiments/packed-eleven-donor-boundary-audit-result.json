@@ -1,0 +1,154 @@
+{
+  "study": "packed-eleven-donor-boundary-audit",
+  "plan_sha256": "47187ff68409a6c13896a02dfd60c564e401629a458278558a1dcdca080802c6",
+  "verdict": "pass",
+  "finding": "Both independent boundary derivations agreed for all six files. The repaired and packed11 archives each matched all 93,768,588 bytes of the independently retained portable donor payload, including its 37-byte header. All three settled 5,830-byte spans and both mutation controls passed. The 100,299,932 and 100,298,070 byte pairs reconcile exactly: packed11 saves 1,942 bytes across two model copies but adds 80 code bytes, confirming the prior 1,862-byte advantage, not a new saving. Packed11 has 6,529,482 nonpayload bytes, including 5,806,556 model bytes. The gap is still 877,646 before option charges or stream regeneration. No codec ran. A bounded release-data inventory can now use these maps; duplicate bytes alone do not imply removability.",
+  "evidence": [
+    {
+      "path": "research/experiments/packed-eleven-donor-boundary-audit-inputs.json",
+      "bytes": 10234,
+      "sha256": "25188c7b26a87e5bef0019eab4513aaa577e25aaa06e0643717ef9183ad1c1f6"
+    },
+    {
+      "path": "research/experiments/packed-eleven-donor-boundary-audit-ranges.json",
+      "bytes": 6642,
+      "sha256": "ad3f285629800083014808a4de7a7e76c45d5abc2990bcd03d439dd888a118ff"
+    },
+    {
+      "path": "research/experiments/packed-eleven-donor-boundary-audit-comparison.json",
+      "bytes": 6113,
+      "sha256": "e2f9075173f588bd00f4c9f2cb8f54b9d253430c7cfb0e8f6706009f640a1933"
+    }
+  ],
+  "accounting_script": {
+    "path": "research/tools/donor_accounting.py",
+    "bytes": 2145,
+    "sha256": "7ded3822dea3ce392347be401451c971d41e0d351e4efc435f46b9f8bf774b48"
+  },
+  "accounting": {
+    "phase": "accounting",
+    "start": 1797687856.9422405,
+    "wall_s": 0.0689,
+    "memory_max": 8912896000,
+    "swap_max": 0,
+    "memory_peak": 17526784,
+    "memory_events": [
+      "low 0",
+      "high 0",
+      "max 0",
+      "oom 0",
+      "oom_kill 0",
+      "oom_group_kill 0",
+      "sock_throttled 0"
+    ],
+    "wrapper_exit": 0,
+    "status": [
+      {
+        "child-pid": 2493136,
+        "cgroup-namespace": 4026535481,
+        "ipc-namespace": 4026535424,
+        "mnt-namespace": 4026535248,
+        "net-namespace": 4026535482,
+        "pid-namespace": 4026535426,
+        "uts-namespace": 4026535251
+      },
+      {
+        "exit-code": 0
+      }
+    ],
+    "isolation": {
+      "cpu": [
+        0
+      ],
+      "uid": 1000,
+      "network": "net:[4026535482]",
+      "interfaces": [
+        "lo"
+      ],
+      "home": false,
+      "tmpfs_bytes": 268435456
+    },
+    "result": {
+      "repaired": {
+        "cmix": 3359519,
+        "archive9": 96940413,
+        "roles": {
+          "code": 334928,
+          "dictionary": 200192,
+          "order": 187694,
+          "weights": 5808498,
+          "footer": 32,
+          "payload": 93768588
+        },
+        "machinery": 6531344,
+        "total": 100299932
+      },
+      "packed11": {
+        "cmix": 3358588,
+        "archive9": 96939482,
+        "roles": {
+          "code": 335008,
+          "dictionary": 200192,
+          "order": 187694,
+          "weights": 5806556,
+          "footer": 32,
+          "payload": 93768588
+        },
+        "machinery": 6529482,
+        "total": 100298070
+      },
+      "saving_by_role": {
+        "code": -80,
+        "dictionary": 0,
+        "order": 0,
+        "weights": 1942,
+        "footer": 0,
+        "payload": 0
+      },
+      "pair_saving": 1862,
+      "target": 99420424,
+      "gap_before_options": 877646,
+      "option_bytes": null,
+      "regenerated_payload_change": null,
+      "portable_reference": {
+        "cmix": 3426642,
+        "archive9": 96994188,
+        "roles": {
+          "code": 389672,
+          "dictionary": 200192,
+          "order": 201042,
+          "weights": 5861304,
+          "footer": 32,
+          "payload": 93768588
+        },
+        "machinery": 6652242,
+        "total": 100420830
+      },
+      "pass": true
+    }
+  },
+  "local_commands": {
+    "path": "build/wt-integration/packed-eleven-donor-boundary-audit-gmLQYnFI/commands.json",
+    "bytes": 56986,
+    "sha256": "b2cb9ff0090a0abbafedf20a2092b978cbda0575512eb4fdd7d7f65d9e4e2588"
+  },
+  "host": {
+    "os": "Linux 7.0.0-44-generic x86_64 GNU/Linux",
+    "cpu": "AMD Ryzen 7 5700X3D 8-Core Processor"
+  },
+  "phase_limits_s": [
+    300,
+    480,
+    420,
+    300
+  ],
+  "elapsed_through_measurements_s": 552.011,
+  "phase_wall_sum_s": 1.3509,
+  "inherited_bytes_compared_per_archive": 93768588,
+  "settled_compared_each": 5830,
+  "first_real_difference": null,
+  "new_saving_bytes": null,
+  "codec_runs": 0,
+  "optional_workers": 0,
+  "parent_usage": null
+}

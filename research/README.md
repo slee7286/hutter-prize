@@ -2,7 +2,7 @@
 
 **[Current proposal](next.md)** · [Completed plans and search decisions](experiments/archive/README.md) · [How to finish a study](agent-lab.md#finish-the-active-study-not-just-its-last-command)
 
-The [fixed confidence correction](experiments/packed-eleven-confidence-screen.md) **failed the screen** on the 65,536-byte intermediate prefix. It saved 0.132 ideal bytes in the first half but cost 0.842 in the second, a net cost of 0.710 against a required saving of 52. All 524,288 predictions passed identity and the unchanged encoder matched both [qualified controls](experiments/packed-eleven-exit-requalification.md). No changed stream or new pair was produced. Prefer a release-data audit over tuning this coefficient on the same fixture.
+The [donor boundary audit](experiments/packed-eleven-donor-boundary-audit.md) **passed**. Both research archives match the portable donor across all 93,768,588 payload bytes. The existing 1,862 B improvement is entirely packaging: 1,942 B less model data across both copies, offset by 80 B more code. This confirms the ledger, not regeneration or restoration. A release-data inventory can now use the verified boundaries. The [fixed confidence correction](experiments/packed-eleven-confidence-screen.md) remains rejected on the tested prefix.
 
 ## What we have
 

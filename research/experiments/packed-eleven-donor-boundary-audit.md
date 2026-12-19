@@ -33,3 +33,23 @@ The [input pins and isolation receipt](packed-eleven-donor-boundary-audit-inputs
 The [comparator](../tools/donor_compare.py) used 1 MiB reads, not hash equality as a substitute for comparing the inherited stream. On two separate scratch copies, the flipped bit first differed at payload offset 5,866 (185 → 184), and the final-byte deletion first differed at 93,768,587 (248 → EOF). Each copy occupied 93,769,728 allocated bytes; only one was live at a time.
 
 The [comparison receipt](packed-eleven-donor-boundary-audit-comparison.json) records 93,768,588 matching bytes in **each** research archive versus the donor, without a first difference. All three settled spans matched the same 5,830-byte prefix of the qualified repeat. Its short flush byte was excluded. Code, dictionary and model matched between the two programs within each pair, and all available component hashes matched their receipts. The donor core lacks a separate published digest; its evidence is the two authenticated files, their agreeing maps and direct comparison of that span.
+
+## Accounting and decision
+
+[Pass](packed-eleven-donor-boundary-audit-result.json). The [accounting script](../tools/donor_accounting.py) counted each physical span once. The 37-byte header and settled prefix are part of the payload, not extra components. The two 16-byte footers are outside it.
+
+| Bytes across both programs | Repaired | Packed11 | Saving |
+|---|---:|---:|---:|
+| Inherited framed stream | 93,768,588 | 93,768,588 | 0 |
+| Packed code | 334,928 | 335,008 | −80 |
+| Compressed dictionaries | 200,192 | 200,192 | 0 |
+| Order (compressor only) | 187,694 | 187,694 | 0 |
+| Compressed weights | 5,808,498 | 5,806,556 | 1,942 |
+| Footers | 32 | 32 | 0 |
+| Total before options | 100,299,932 | 100,298,070 | 1,862 |
+
+This confirms the previous advantage; it adds no new saving. Packed11 consists of 3,358,588 B for the compressor and 96,939,482 B for the self-extractor. Excluding the inherited payload leaves 6,529,482 B of machinery, versus 6,531,344 B in the repaired control. The provisional gap remains 877,646 B. Option charges and any change from regenerating the stream remain unknown. The comparison supports a release-data inventory, not regeneration, restoration, generalization or eligibility.
+
+## Execution record
+
+`commands.json` in the trial directory retains the exact scope command, phase inputs, deadlines, gate and raw results. The measured Python entry points were `research.tools.donor_layout.ranges()`, `research.tools.donor_compare.audit()` and `research.tools.donor_accounting.reconcile()` in that order, after verifying the input pins. The originals were mounted read-only under `/r` with no home and loopback only. The supervisor used `systemd-run --quiet --user --scope -p MemoryMax=8500M -p MemorySwapMax=0 taskset -c 0 python3` to launch each unprivileged Bubblewrap phase; the only scratch volume was a fresh 256 MiB tmpfs. Both exits were zero in every phase; no memory events. Scope peak was 116,793,344 B. All four measured invocations together took 1.3509 s including sandbox setup, excluding development, tests and planning. Trial allocation was 77,824 B after saving commands. No optional workers; parent model usage unknown. Check the archived decision separately for planner usage.
