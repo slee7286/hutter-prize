@@ -1,4 +1,4 @@
-"""A single, externally supervised packed11 replay. Never rebuild or decode."""
+"""Bounded packed11 phases. The requalification entry point only encodes."""
 
 import json
 import os
@@ -25,7 +25,7 @@ from .packed11_requalify import (
     compare_replay,
     confirm_exit,
 )
-from .weight_integration import ROOT, T, meta, need
+from .weight_integration import ROOT, T, W, meta, need
 
 # Send private directory handles out, not a writable host path in. The grader
 # checks the mounts before allowing exec. Restore stdin and inherit no handles.
@@ -51,7 +51,18 @@ def copy_output(directory, name, dest, limit):
     (dest / name).write_bytes(data)
 
 
-def supervise(dest, mounts, argv, timeout):
+def outputs(phase):
+    if phase == "build":
+        return {"cmix": 1 << 20}
+    need(phase in ("encode", "trace"), "unknown phase")
+    limits = {"counts": 128, "body": 65536}
+    if phase == "trace":
+        limits["trace"] = 524288 * 2
+    return limits
+
+
+def supervise(dest, mounts, argv, timeout, *, phase="encode"):
+    limits = outputs(phase)
     info = probe()
     need(info["cpu"] == [0] and 0 < timeout <= WALL, "phase limits")
     group = Path("/proc/self/cgroup").read_text().strip().removeprefix("0::/")
@@ -59,7 +70,18 @@ def supervise(dest, mounts, argv, timeout):
     events_before = (scope / "memory.events").read_text()
     gate = GATE.replace("os.execvp(", TRANSFER + "\nos.execvp(")
     need(TRANSFER in gate, "gate changed")
-    cmd = bounded_box(mounts) + [
+    cmd = bounded_box(mounts)
+    if phase == "build":
+        # Keep the qualified toolchain but put objects and linker scratch on
+        # the larger capped volume. Source and profile are read-only binds.
+        pos = cmd.index("--remount-ro")
+        cmd[pos:pos] = [
+            "--ro-bind", str(W / "sysroot/usr"), "/llvm",
+            "--setenv", "PATH", "/llvm/bin:/usr/bin",
+            "--setenv", "LD_LIBRARY_PATH", "/llvm/lib/x86_64-linux-gnu:/llvm/lib/llvm-17/lib",
+            "--setenv", "TMPDIR", "/w",
+        ]
+    cmd += [
         "/usr/bin/python3", "-I", "-c", gate, "0", os.readlink("/proc/self/ns/net"), *argv,
     ]
     status = dest / "child.status"
@@ -120,7 +142,7 @@ def supervise(dest, mounts, argv, timeout):
         state = json.loads(log.splitlines()[0])
         net = json.loads(raw.splitlines()[0])["net-namespace"]
         need(state["network"] == f"net:[{net}]", "wrong network namespace")
-        for name, limit in [("counts", 128), ("body", 65536)]:
+        for name, limit in limits.items():
             copy_output(fds[0], name, dest, limit)
         return {
             "child_pid": pid, "child_exit": 0, "wrapper_pid": proc.pid, "wrapper_exit": wrapper,

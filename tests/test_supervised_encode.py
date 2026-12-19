@@ -7,6 +7,15 @@ from pathlib import Path
 
 
 class Extraction(unittest.TestCase):
+    def test_phase_specific_output_contracts(self):
+        from research.tools.supervised_encode import outputs
+
+        self.assertEqual(outputs("encode"), {"counts": 128, "body": 65536})
+        self.assertEqual(outputs("trace"), dict(outputs("encode"), trace=1048576))
+        self.assertEqual(outputs("build"), {"cmix": 1048576})
+        with self.assertRaises(ValueError):
+            outputs("other")
+
     def test_retain_only_regular_bounded_outputs(self):
         from research.tools.supervised_encode import copy_output
 
