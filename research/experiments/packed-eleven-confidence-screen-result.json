@@ -1,0 +1,66 @@
+{
+  "study": "packed-eleven-confidence-screen",
+  "plan_sha256": "167b978ee59e64c80c055736f39a3d664665a3941ce3b3917e591ba1c20573d7",
+  "verdict": "reject",
+  "finding": "Reject the fixed 1/32 confidence sharpening on the qualified packed11 intermediate prefix. Signed ideal savings were +0.132197 and -0.841778 bytes in the two consecutive 262,144-bit halves, -0.709580 overall versus a required +52 and a win in each half. One trace-only build and one unchanged encode exited cleanly, matched all 5,830 settled donor and 5,831 flushed control bytes, and retained the authenticated inverse. All 524,288 identity and scorer checks passed. No changed stream, full run or measured saving on the 100,298,070-byte pair. Prefer a bounded release-data audit over tuning this rule on the same fixture.",
+  "evidence": {
+    "path": "research/experiments/packed-eleven-confidence-screen-capture.json",
+    "bytes": 11536,
+    "sha256": "6a90a1d703969aec149dcc01c805f336b519cc96cfbba522d7d0f6df3a4786ad"
+  },
+  "new_builds": 1,
+  "new_encodes": 1,
+  "new_decodes": 0,
+  "unconfirmed_first_exit": null,
+  "comparison": {
+    "pass": true,
+    "counts": "524288 5830\n",
+    "body": {
+      "bytes": 5831,
+      "sha256": "117f71e8a20ae6974092581c9c84fb8c6cf4c9ef2ba9bf781bef29b364414bfd"
+    },
+    "settled_compared": 5830,
+    "settled_first_difference": null,
+    "body_compared": 5831,
+    "body_first_difference": null
+  },
+  "inverse_bytes_rechecked": 65536,
+  "score": {
+    "identity_checked": 524288,
+    "hand_checks": [
+      "half",
+      "complement",
+      "MSB first"
+    ],
+    "grid_min": 1,
+    "grid_max": 65535,
+    "halves": [
+      {
+        "bits": 262144,
+        "identity_bits": 25049.97513111111,
+        "sharpened_bits": 25048.91755269623,
+        "saving_ideal_bytes": 0.1321973018598328
+      },
+      {
+        "bits": 262144,
+        "identity_bits": 21595.804562010617,
+        "sharpened_bits": 21602.538782470332,
+        "saving_ideal_bytes": -0.8417775574644111
+      }
+    ],
+    "overall": {
+      "bits": 524288,
+      "identity_bits": 46645.77969312173,
+      "sharpened_bits": 46651.456335166564,
+      "saving_ideal_bytes": -0.7095802556041235
+    },
+    "pass": false
+  },
+  "required_ideal_bytes": 52,
+  "require_positive_each_half": true,
+  "retained_pair_bytes_before_options": 100298070,
+  "pair_saving_bytes": null,
+  "candidate_payload_bytes": null,
+  "optional_workers": 0,
+  "parent_usage": null
+}

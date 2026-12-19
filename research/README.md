@@ -2,7 +2,7 @@
 
 **[Current proposal](next.md)** · [Completed plans and search decisions](experiments/archive/README.md) · [How to finish a study](agent-lab.md#finish-the-active-study-not-just-its-last-command)
 
-The [packed11 encoder control](experiments/packed-eleven-exit-requalification.md) **passed on the 65,536-byte intermediate prefix**. The retained repeat and one new unchanged encode both exited successfully, matched all 5,830 settled donor bytes and produced identical 5,831-byte flushed bodies. The previous isolated inverse is bound to that exact body. The [lost first exit](experiments/encoder-control.md) remains unknown and was not counted. This qualifies the fixture for a bounded predictor comparison, not a new enwik9 score or a measured saving.
+The [fixed confidence correction](experiments/packed-eleven-confidence-screen.md) **failed the screen** on the 65,536-byte intermediate prefix. It saved 0.132 ideal bytes in the first half but cost 0.842 in the second, a net cost of 0.710 against a required saving of 52. All 524,288 predictions passed identity and the unchanged encoder matched both [qualified controls](experiments/packed-eleven-exit-requalification.md). No changed stream or new pair was produced. Prefer a release-data audit over tuning this coefficient on the same fixture.
 
 ## What we have
 

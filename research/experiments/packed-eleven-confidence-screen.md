@@ -23,3 +23,7 @@ All 5,830 settled bytes matched the donor; all 5,831 flushed bytes matched the q
 | [0, 262144) | 25,049.975131 | 25,048.917553 | +0.132197 |
 | [262144, 524288) | 21,595.804562 | 21,602.538782 | −0.841778 |
 | Overall | 46,645.779693 | 46,651.456335 | −0.709580 |
+
+## Decision
+
+[Reject this correction](packed-eleven-confidence-screen-result.json). The small first-half gain reversed in the second half. Both the overall hurdle and the requirement to win each half failed. Do not tune on this prefix or implement the changed coder on this evidence. Prefer a release-data audit; reopen only with independent evidence of miscalibration on a different region. The result says nothing conclusive about another predictor or the corpus. No candidate stream, new inverse, changed package or measured charged saving.
