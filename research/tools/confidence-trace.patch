@@ -1,0 +1,16 @@
+--- a/src/coder/encoder.cpp
++++ b/src/coder/encoder.cpp
+@@ -1,1 +1,2 @@
++#include <cstdlib>
+ #include "encoder.h"
+@@ -14,4 +15,10 @@
+ void Encoder::Encode(int bit) {
+   const unsigned int p = Discretize(p_->Predict());
++  static std::ofstream trace("trace", std::ios::binary);
++  if (p == 0 || p >= 65536) std::abort();
++  const unsigned char grid[2] = {static_cast<unsigned char>(p),
++                                 static_cast<unsigned char>(p >> 8)};
++  trace.write(reinterpret_cast<const char*>(grid), sizeof(grid));
++  if (!trace) std::abort();
+   const unsigned int xmid = x1_ + ((x2_ - x1_) >> 16) * p +
+       (((x2_ - x1_) & 0xffff) * p >> 16);
