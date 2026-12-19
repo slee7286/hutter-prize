@@ -1,0 +1,36 @@
+{
+  "dump": {
+    "bytes": 39617261,
+    "sha256": "91f65976c6bce8b9253b6940426a57d470c2077ab7bf02cccf11ed129ece27f5"
+  },
+  "tensors": 434,
+  "matrices": 111,
+  "symbols": 5868864,
+  "partitions": {
+    "tensor": {
+      "groups": 111,
+      "ideal_bits": 22190165.191,
+      "table_bytes": 2137
+    },
+    "halves": {
+      "groups": 222,
+      "ideal_bits": 22187836.955,
+      "table_bytes": 4274
+    },
+    "rows": {
+      "groups": 25946,
+      "ideal_bits": 21875726.565,
+      "table_bytes": 499461
+    },
+    "columns": {
+      "groups": 25933,
+      "ideal_bits": 21867621.922,
+      "table_bytes": 499211
+    }
+  },
+  "free_choice_bits": 21763764.745,
+  "gap_before_options": 877646,
+  "model_bytes_both": 5806556,
+  "optimistic_saving_both": 365614.814,
+  "verdict": "park"
+}
