@@ -10,13 +10,14 @@ from pathlib import Path
 from .core_packing import UPX
 from .dictionary_repair import receipt, record
 from .packed11 import loader11
-from .repaired_pair import validate
+from .repaired_pair import check_repaired_control, validate
 from .weight_integration import W, assemble, meta, need, parts
 from .weight_tables import SRC_PIN, sub
 
 
 def run(old, prepared, asset):
     baseline = receipt("native-gate-baseline")
+    check_repaired_control(baseline)
     obj = receipt("packed11-asset")
     weights = asset.read_bytes()
     need(

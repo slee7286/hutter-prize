@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 from research.tools import repaired_pair as pair
 from research.tools.dictionary_repair import receipt
@@ -30,3 +31,20 @@ class NativeGate(unittest.TestCase):
         self.assertEqual(
             pair.native_gate(self.ref.read_bytes()[:-1]), {"status": "incomplete"}
         )
+
+    def test_qualification_must_belong_to_the_pinned_donor(self):
+        for field in ("archive", "payload", "qualification", "qualified"):
+            with self.subTest(field=field):
+                hosted = receipt("hosted-reference/receipt")
+                if field == "qualified":
+                    hosted[field] = "false"
+                else:
+                    hosted[field]["sha256"] = "0" * 64
+
+                def load(name, hosted=hosted):
+                    if name == "hosted-reference/receipt":
+                        return hosted
+                    return receipt(name)
+
+                with patch.object(pair, "receipt", load), self.assertRaises(ValueError):
+                    pair.native_gate(self.ref.read_bytes())

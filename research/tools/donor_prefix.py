@@ -130,19 +130,22 @@ def box(work, fifo, files):
     return cmd
 
 
+def published_assets():
+    assets = {}
+    for line in (ROOT / "research/tools/late-artifacts.tsv").read_text().splitlines():
+        name, size, digest, _ = line.split("\t")
+        need(name not in assets, f"duplicate artifact: {name}")
+        assets[name] = {"bytes": int(size), "sha256": digest}
+    return assets
+
+
 def main():
     ref = json.loads(
         (
             ROOT / "research/experiments/transformer-integration-packages.json"
         ).read_text()
     )
-    manifest = {
-        r[0]: {"bytes": int(r[1]), "sha256": r[2]}
-        for line in (ROOT / "research/tools/late-artifacts.tsv")
-        .read_text()
-        .splitlines()
-        for r in [line.split("\t")]
-    }
+    manifest = published_assets()
     dictionary = ROOT / "build/weight-research-src/dictionary/english.dic"
     need(
         meta(dictionary.read_bytes()) == manifest["lex/english.dic"],

@@ -6,8 +6,9 @@ import sys
 from pathlib import Path
 
 from .dictionary_repair import receipt
+from .donor_prefix import published_assets
 from .repaired_pair import run_tap
-from .weight_integration import ROOT, box, meta, need, parts
+from .weight_integration import box, meta, need, parts
 
 
 def collect(archive, out):
@@ -18,15 +19,7 @@ def collect(archive, out):
         if x.startswith("model name")
     )
     need(len(os.sched_getaffinity(0)) == 1, "one CPU required")
-    manifest = {
-        r[0]: {"bytes": int(r[1]), "sha256": r[2]}
-        for r in (
-            s.split("\t")
-            for s in (ROOT / "research/tools/late-artifacts.tsv")
-            .read_text()
-            .splitlines()
-        )
-    }
+    manifest = published_assets()
     blob = archive.read_bytes()
     need(meta(blob) == manifest["t-fixed/archive9"], "wrong release")
     _, compressed, _, weights, payload, _ = parts(blob, True)

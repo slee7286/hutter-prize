@@ -6,7 +6,7 @@ import tempfile
 from pathlib import Path
 
 from .dictionary_repair import receipt, record
-from .donor_prefix import LIMIT, WALL, capture, compare
+from .donor_prefix import LIMIT, WALL, capture, compare, published_assets
 from .weight_integration import ROOT, W, assemble, box, meta, need, parts, sandbox
 
 
@@ -41,17 +41,33 @@ def run_tap(out, label, mounts, tapped, argv):
     return raw, work
 
 
-def native_gate(raw):
+def check_repaired_control(baseline):
+    """The native recheck superseded the repair verdict, not the program identities."""
+    repaired = receipt("dictionary-repaired-pair-result")
+    for name in ("cmix", "archive9"):
+        need(baseline[name] == repaired[name], f"{name}: not the repaired control")
+
+
+def native_reference():
+    pins = published_assets()
     hosted = receipt("hosted-reference/receipt")
     ref = (ROOT / "research/experiments/hosted-reference/prefix.bin").read_bytes()
     need(
-        hosted["qualified"]
+        hosted["qualified"] is True
+        and hosted["archive"] == pins["t-fixed/archive9"]
+        and hosted["qualification"] == pins["lex/english.dic"]
+        and hosted["payload"]
+        == receipt("transformer-donor-prefix-result")["corpus_payload"]
         and hosted["stop"] == "prefix_limit"
         and len(ref) == LIMIT
         and meta(ref) == hosted["reference"],
         "unverified native reference",
     )
-    return compare(ref, raw)
+    return ref
+
+
+def native_gate(raw):
+    return compare(native_reference(), raw)
 
 
 def validate(pair):

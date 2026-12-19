@@ -1,5 +1,7 @@
 # Dictionary repair and native prefix gate
 
+**Resolved after this experiment.** The [qualified second host](hosted-native-prefix.md) matched the native bytes. The historical blocked result below is retained for provenance; the [revalidated control](native-gate-baseline.json) supersedes its gate, not its measurements.
+
 The unchanged `t-fixed/cmix -c` produced a 100,096 B stream, equal in length to the embedded stream but first differing at compressed offset 181. In separate empty sandboxes the published program and the label candidate recovered all 411,996 reference bytes from the fresh stream. [Receipt](dictionary-fresh-result.json). Replace only the dictionary in the 100,299,932 B pair, charging both copies. This is a compatibility repair, not an optimization.
 
 Native startup of the repaired pair recovered the correct dictionary in both programs and the pinned complete order in the compressor. The argument-less archive reached the raw 65,536-byte stop but failed the old prefix comparison; the extracted complete corpus payload and weights are unchanged. No size experiments before all gates pass.
@@ -22,4 +24,4 @@ All three stopped at the byte limit, not a timeout. The alias alone switched the
 
 **Stop decision:** no pair passed every requested check. Zero new size experiments ran; savings against a working baseline are undefined. Before optimizing, an independent reference is needed for the encoder-side predictive input or for a known-good native donor decode. No full enwik9 encode or decode was launched.
 
-**Reproduce:** start from the hash-pinned label pair and retained published 65,536-byte prefix from the preceding experiments. Under `systemd-run --quiet --user --scope -p MemoryMax=8500M -p MemorySwapMax=0 taskset -c 2`, run `python3 -m research.tools.dictionary_repair "$LABEL_PAIR"`, then `python3 -m research.tools.repaired_pair "$LABEL_PAIR" "$FRESH/encode/stream" "$PUBLISHED_PREFIX"`, where `$FRESH` is the first script's printed output directory. Use a free CPU. The harness runs serialized offline sandboxes with per-process wall limits and retains `blocked.json` rather than emitting `baseline.json` when the native prefix differs.
+**Reproduce the current gate:** start from the hash-pinned label pair. Under `systemd-run --quiet --user --scope -p MemoryMax=8500M -p MemorySwapMax=0 taskset -c 2`, run `python3 -m research.tools.dictionary_repair "$LABEL_PAIR"`, then `python3 -m research.tools.repaired_pair "$LABEL_PAIR" "$FRESH/encode/stream"`, where `$FRESH` is the first script's printed output directory. Use a free CPU. The current harness loads the qualified reference itself, does not rerun the historical alias diagnostic and retains `blocked.json` rather than emitting `baseline.json` when the native prefix differs.
