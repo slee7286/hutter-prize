@@ -27,3 +27,9 @@ The [input pins and isolation receipt](packed-eleven-donor-boundary-audit-inputs
 | Portable donor | [3,225,584, 96,994,172) | [3,225,621, 3,231,451) |
 | Repaired | [3,171,809, 96,940,397) | [3,171,846, 3,177,676) |
 | Packed11 | [3,170,878, 96,939,466) | [3,170,915, 3,176,745) |
+
+## Streaming comparison
+
+The [comparator](../tools/donor_compare.py) used 1 MiB reads, not hash equality as a substitute for comparing the inherited stream. On two separate scratch copies, the flipped bit first differed at payload offset 5,866 (185 → 184), and the final-byte deletion first differed at 93,768,587 (248 → EOF). Each copy occupied 93,769,728 allocated bytes; only one was live at a time.
+
+The [comparison receipt](packed-eleven-donor-boundary-audit-comparison.json) records 93,768,588 matching bytes in **each** research archive versus the donor, without a first difference. All three settled spans matched the same 5,830-byte prefix of the qualified repeat. Its short flush byte was excluded. Code, dictionary and model matched between the two programs within each pair, and all available component hashes matched their receipts. The donor core lacks a separate published digest; its evidence is the two authenticated files, their agreeing maps and direct comparison of that span.

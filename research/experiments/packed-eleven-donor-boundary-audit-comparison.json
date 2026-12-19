@@ -1,0 +1,187 @@
+{
+  "study": "packed-eleven-donor-boundary-audit",
+  "plan_sha256": "47187ff68409a6c13896a02dfd60c564e401629a458278558a1dcdca080802c6",
+  "implementation": {
+    "bytes": 5862,
+    "sha256": "feaec3365c75aa3ef9545b2269cf7153c3eeaae7ed64074dde94c81efebf43f0"
+  },
+  "ranges": {
+    "bytes": 6642,
+    "sha256": "ad3f285629800083014808a4de7a7e76c45d5abc2990bcd03d439dd888a118ff"
+  },
+  "phase": "compare",
+  "start": 1797687766.9762332,
+  "wall_s": 0.7489,
+  "memory_max": 8912896000,
+  "swap_max": 0,
+  "memory_peak": 116793344,
+  "memory_events": [
+    "low 0",
+    "high 0",
+    "max 0",
+    "oom 0",
+    "oom_kill 0",
+    "oom_group_kill 0",
+    "sock_throttled 0"
+  ],
+  "wrapper_exit": 0,
+  "status": [
+    {
+      "child-pid": 2488436,
+      "cgroup-namespace": 4026535259,
+      "ipc-namespace": 4026535253,
+      "mnt-namespace": 4026535177,
+      "net-namespace": 4026535260,
+      "pid-namespace": 4026535257,
+      "uts-namespace": 4026535180
+    },
+    {
+      "exit-code": 0
+    }
+  ],
+  "isolation": {
+    "cpu": [
+      0
+    ],
+    "uid": 1000,
+    "network": "net:[4026535260]",
+    "interfaces": [
+      "lo"
+    ],
+    "home": false,
+    "tmpfs_bytes": 268435456
+  },
+  "result": {
+    "controls": {
+      "flip": {
+        "matched": 5866,
+        "first_difference": {
+          "relative": 5866,
+          "left_offset": 3231450,
+          "right_offset": 5866,
+          "left": 185,
+          "right": 184
+        },
+        "copy_bytes": 93768588,
+        "allocated": 93769728
+      },
+      "truncate": {
+        "matched": 93768587,
+        "first_difference": {
+          "relative": 93768587,
+          "left_offset": 96994171,
+          "right_offset": 93768587,
+          "left": 248,
+          "right": null
+        },
+        "copy_bytes": 93768587,
+        "allocated": 93769728
+      }
+    },
+    "comparisons": {
+      "donor/settled": {
+        "matched": 5830,
+        "first_difference": null
+      },
+      "repaired/settled": {
+        "matched": 5830,
+        "first_difference": null
+      },
+      "repaired/payload": {
+        "matched": 93768588,
+        "first_difference": null
+      },
+      "packed11/settled": {
+        "matched": 5830,
+        "first_difference": null
+      },
+      "packed11/payload": {
+        "matched": 93768588,
+        "first_difference": null
+      },
+      "donor/code": {
+        "matched": 194836,
+        "first_difference": null
+      },
+      "donor/dictionary": {
+        "matched": 100096,
+        "first_difference": null
+      },
+      "donor/weights": {
+        "matched": 2930652,
+        "first_difference": null
+      },
+      "repaired/code": {
+        "matched": 167464,
+        "first_difference": null
+      },
+      "repaired/dictionary": {
+        "matched": 100096,
+        "first_difference": null
+      },
+      "repaired/weights": {
+        "matched": 2904249,
+        "first_difference": null
+      },
+      "packed11/code": {
+        "matched": 167504,
+        "first_difference": null
+      },
+      "packed11/dictionary": {
+        "matched": 100096,
+        "first_difference": null
+      },
+      "packed11/weights": {
+        "matched": 2903278,
+        "first_difference": null
+      }
+    },
+    "component_sha256": {
+      "donor/cmix": {
+        "code": "2249e05f18e4c89e2766cc7bc2610899b963b4f27452ad8d80ca9ea69a1b4940",
+        "dictionary": "8317d54a4641f88e76e337a04f1a3b17215760519aeca1accc0450054f004f2f",
+        "order": "e540898ca86cd5f41a08d2d80442139074964df1f1ef98c6130262f40e403474",
+        "weights": "7f4db6c8c843a7e6264b6a48ed4805e9e431f543df7a9a0ecb37a35a5e4b8860",
+        "footer": "3ae40879fab9b84fab6889c27bd9085fe3ae3db69d230d273911e0a58ae4e0e9"
+      },
+      "donor/archive9": {
+        "code": "2249e05f18e4c89e2766cc7bc2610899b963b4f27452ad8d80ca9ea69a1b4940",
+        "dictionary": "8317d54a4641f88e76e337a04f1a3b17215760519aeca1accc0450054f004f2f",
+        "weights": "7f4db6c8c843a7e6264b6a48ed4805e9e431f543df7a9a0ecb37a35a5e4b8860",
+        "payload": "23790928a63e4a33c918176a09ff0f7b16a047c4f0d4a7bb491975930fd9d710",
+        "footer": "d9fb8b31aea8274cf98a5d4194b2726640dfe795920a03a296ee7a8a3a28d3e9"
+      },
+      "repaired/cmix": {
+        "code": "3c8bd6690d8ec799333347289a451a2d3258cb8f9031e5d1d92f32fef719f8e7",
+        "dictionary": "e2fc4bf0b0ad6bbb99c394a4d0b3386a121c53726718a71a080639d8910b59cc",
+        "order": "a42016bf957d395a15e9a6516570cdb886b7813defbf863b528050289e47caba",
+        "weights": "0de34e42cdb028cce2dbf413d5c2068ebf1aca858971365ecc6801a714ab57fa",
+        "footer": "9850621adbbcd2a1f3232e0563f6b431e6bb13c8584b82bae0f2e66e1792c1b2"
+      },
+      "repaired/archive9": {
+        "code": "3c8bd6690d8ec799333347289a451a2d3258cb8f9031e5d1d92f32fef719f8e7",
+        "dictionary": "e2fc4bf0b0ad6bbb99c394a4d0b3386a121c53726718a71a080639d8910b59cc",
+        "weights": "0de34e42cdb028cce2dbf413d5c2068ebf1aca858971365ecc6801a714ab57fa",
+        "payload": "23790928a63e4a33c918176a09ff0f7b16a047c4f0d4a7bb491975930fd9d710",
+        "footer": "d117e762f4a8cd99469fec95471eb2cb4f78039b633a20fc1ec800dec7727dce"
+      },
+      "packed11/cmix": {
+        "code": "33a460e3e29b5ef06f9d28bb03dcb15f9f7718b23696c90a2b9ca195f59386ae",
+        "dictionary": "e2fc4bf0b0ad6bbb99c394a4d0b3386a121c53726718a71a080639d8910b59cc",
+        "order": "a42016bf957d395a15e9a6516570cdb886b7813defbf863b528050289e47caba",
+        "weights": "9802a0e4e4deb00a761e435ba114e24dd284cd68b96ac6ad2281d92ab8b57877",
+        "footer": "4926904f99e2619c271c095a5b1576e8a5c38f2d5f0692e9298fde16a474c134"
+      },
+      "packed11/archive9": {
+        "code": "33a460e3e29b5ef06f9d28bb03dcb15f9f7718b23696c90a2b9ca195f59386ae",
+        "dictionary": "e2fc4bf0b0ad6bbb99c394a4d0b3386a121c53726718a71a080639d8910b59cc",
+        "weights": "9802a0e4e4deb00a761e435ba114e24dd284cd68b96ac6ad2281d92ab8b57877",
+        "payload": "23790928a63e4a33c918176a09ff0f7b16a047c4f0d4a7bb491975930fd9d710",
+        "footer": "6205d268b3e9189b4862ad489574efa767b3aa17ba2a18708ee61d8a04b6424e"
+      }
+    },
+    "pin_mismatches": [],
+    "pass": true,
+    "chunk_bytes": 1048576
+  }
+}
