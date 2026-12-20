@@ -24,3 +24,18 @@ The lab reader rejects missing input instead of synthesizing zeroes at EOF and r
 ## Frozen comparison
 
 [Configuration and four isolated builds](packed-eleven-causal-weight-context-screen-configuration.json) · [adapter](../tools/weight_adaptive.py) · [count model](../tools/weight_tables/weight_context.hpp). The two encoders read the same v2 input. They reuse its non-weight bit probabilities and replace only INT4 events. Each reader needs just its own model. The fixed counter array occupies 256 B at most, including unused slots at index zero. Compile-time tests exercise the first previous-zero transition, both extreme rescalings and the original offset mapping. File tags identify B and C; neither carries a learned table. The four standalone research builds are not release-size measurements.
+
+## Measured objects and inverses
+
+[Process receipts](packed-eleven-causal-weight-context-screen-runs.json) · [all tensor costs in wire order](packed-eleven-causal-weight-context-screen-tensors.tsv). One setup command passed the static writer's `tables` argument to B. The frozen argument guard returned 2 before opening the model. The recorded `main.cpp` identity confirms the guard precedes `load_compressed`. No model was emitted. The corrected invocations used B and C respectively, with no rebuild or retuning. Each arm encoded once and decoded once. Both readers recovered the exact original dump, matched the writer's boundaries and original order, consumed the complete stream and passed the single-symbol mutation check.
+
+| Bytes per complete object | Packed11 | B: no previous weight | C: previous zero |
+|---|---:|---:|---:|
+| Header and tables | 2,153 | 12 | 12 |
+| Normalization | 2,901,120 | 2,902,456 | 2,903,250 |
+| Final shifts | 5 | 5 | 5 |
+| **Total** | **2,903,278** | **2,902,473** | **2,903,267** |
+
+C cost more than B on 110 of the 111 INT4 tensors. Those intervals grew by 795 B in total. The other 323 intervals shrank by 1 B in aggregate. The arithmetic range carries across tensor boundaries; a byte assigned to the next interval is not evidence that its values changed.
+
+For reproduction, see the trial's `commands.json` for the exact sandbox invocations, input checks and exit evidence. Starting with the [original model preparation](transformer-weight-tables-result.md), use `weight_tables.variant(src, "recode")` for each writer. For B and C apply `writer_main` to `main.cpp`, `writer_header` to `transcode.hpp` and `reader` to the untouched upstream decoder. Use `instrument` on each translation unit before compiling with the recorded flags. Keep the context header beside the generated units. Run the writer on `v2.bin` with its arm letter and the corresponding standalone reader on only the resulting object, each in a fresh sandbox. Compare their stderr counters via `trace` (excluding the writer's last summary line), then compare the reader's stdout via `compare_dump` against `original.dump`.
