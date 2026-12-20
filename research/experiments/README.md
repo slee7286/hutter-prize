@@ -33,6 +33,8 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Release-data ownership](packed-eleven-release-data-ownership.md) · [grade](packed-eleven-release-data-ownership-result.json) — **pass**. Independent readers and assembly agree. Both programs require their own model and dictionary; the compressor alone needs the order stream. Reject simple deletion. No new saving.
 
+[Causal weight context](packed-eleven-causal-weight-context-screen.md) — preregistered whole-model comparison with and without the previous-zero flag.
+
 ## What not to repeat without new evidence
 
 | Hypothesis | Outcome | What would change the decision? |
