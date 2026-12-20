@@ -35,7 +35,7 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Causal weight context](packed-eleven-causal-weight-context-screen.md) · [grade](packed-eleven-causal-weight-context-screen-result.json) — **reject**. Both models restored all 434 tensors. Conditioning on a previous zero added 794 B per copy versus the simpler adaptive control. The control saved 805 B per copy versus packed11 before integration, far below the target.
 
-[Checkpoint replay](packed-eleven-checkpoint-replay-gate.md) — preregistered static audit of the final checkpoint, export lineage and independent startup costs.
+[Checkpoint replay](packed-eleven-checkpoint-replay-gate.md) · [grade](packed-eleven-checkpoint-replay-gate-result.json) — **reject**. The extractor needs the model before it can recover the training data. All 434 export entries match structurally, but the documented update needs GPUs and the two literal starting files cost 47,698,302 B against a 4,928,910 B budget.
 
 ## What not to repeat without new evidence
 

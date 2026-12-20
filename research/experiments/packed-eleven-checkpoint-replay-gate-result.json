@@ -1,0 +1,149 @@
+{
+  "study": "packed-eleven-checkpoint-replay-gate",
+  "plan_sha256": "a0a6af7c8350269f8a5f63e8cae72f2bad289d82b7b8b529590f2b1b9227cbc8",
+  "verdict": "reject",
+  "finding": "Reject the documented final checkpoint replay. The archive needs the model to decode the training examples needed for the final 16-epoch update; the cycle remains even granting the starting state and compressor order. Incumbent and both negative controls passed. The pinned v1 source, not the T2 search lead, uses CUDA and NCCL. Its literal pre-update states cost 47,698,302 bytes across both programs versus 4,928,910 available, and the file-based training inputs exceed 241 GB. All 434 export entries matched structurally; no new training, exact replay or release saving was measured. The retained pair stays 877,646 bytes above target before options. Prioritize a static census of exact repeated and constant tensors within each model, using the pinned original dump, authenticated wire order and packed11 per-tensor costs, excluding regenerated rotary values and any cross-program sharing. Do not conflate raw duplicates or normalization byte counts with guaranteed savings.",
+  "evidence": [
+    {
+      "path": "research/experiments/packed-eleven-checkpoint-replay-gate-inputs.json",
+      "bytes": 20140,
+      "sha256": "dc3ebfe3e4c64fb435bc60c40baca2ab2b53b4141a0ccff7e7f835b19ad6e687"
+    },
+    {
+      "path": "research/experiments/packed-eleven-checkpoint-replay-gate-dependencies.json",
+      "bytes": 5740,
+      "sha256": "64f3fb68194837aea7dec2a4d1b0567923153e85b2ceee2ff6a77396f04eef1c"
+    },
+    {
+      "path": "research/experiments/packed-eleven-checkpoint-replay-gate-export.json",
+      "bytes": 4459,
+      "sha256": "e680e74dda95787841ec1c36fc9ef4b43a724c55ee9e0910ef2155ad80de68f1"
+    },
+    {
+      "path": "research/experiments/packed-eleven-checkpoint-replay-gate-costs.json",
+      "bytes": 4609,
+      "sha256": "6781a5cab769ce9c9a323bee16786ead77fec22eb9647111de018163f874ca71"
+    }
+  ],
+  "local_receipts": [
+    {
+      "path": "build/wt-integration/packed-eleven-checkpoint-replay-gate-MXpPfgnb/commands.json",
+      "bytes": 44617,
+      "sha256": "273baea8d938f9d0c23b3dad5ab9bfeac0f8a0b52a2bae29027a066afe3ce64b"
+    },
+    {
+      "path": "build/wt-integration/packed-eleven-checkpoint-replay-gate-MXpPfgnb/cost-emission-error.json",
+      "bytes": 5415,
+      "sha256": "3f8c521fdde2158eb56c818dd5f9677a4a5956e8305f0d3f2c7b557241e5e159"
+    }
+  ],
+  "source_revision": "83f2603f3f7751da5f429fd32669807eb8510494",
+  "route": {
+    "input": "models/6m-q4.tch",
+    "update": "training_recipes/cooldown.py",
+    "export_checkpoint": "models/6m-q4-fp32.tch",
+    "exporter": "pysrc/export_weights.py",
+    "original": "models/6m-q4-fp32.tfwc2",
+    "link": "build_and_construct_comp.sh:112-115; committed v2 equals the original loaded reference. Producer/consumer provenance, not a replay attestation."
+  },
+  "independent_loader_count": 434,
+  "raw_fp32_matches": 88,
+  "structural_discrepancies": 0,
+  "prior_wire_digest": "1f8feb46994fca8275421a4593736f0121c1d4ff54f34ac222603b10ad19fa5d",
+  "startup_controls": {
+    "extractor_order": "not present even though footer stores size",
+    "future_corpus": "blocked even granting q4 and order",
+    "independently_supplied_examples": "break dependency only; charge and computation still required"
+  },
+  "incumbent_available": true,
+  "archive_replay_inputs_close": false,
+  "costs": {
+    "programs": {
+      "cmix": {
+        "incumbent": 3358588,
+        "actually_displaced": null,
+        "conditional_displacement_ceiling": 2903278,
+        "fixed_nonmodel": 455310,
+        "unmodified_update_input": 23849151,
+        "unmodified_final_state_if_already_trained": 23868862,
+        "unmodified_state_plus_fixed": 24304461,
+        "required_training_input_origin": "source plus generated data, computation unpriced",
+        "additional_bootstrap": null,
+        "charged_training_input": null,
+        "metadata": null,
+        "residuals": null,
+        "options": null
+      },
+      "archive9": {
+        "incumbent": 96939482,
+        "actually_displaced": null,
+        "conditional_displacement_ceiling": 2903278,
+        "fixed_nonmodel": 94036204,
+        "unmodified_update_input": 23849151,
+        "unmodified_final_state_if_already_trained": 23868862,
+        "unmodified_state_plus_fixed": 117885355,
+        "required_training_input_origin": "unavailable from undecoded payload; no independent substitute in route",
+        "additional_bootstrap": null,
+        "charged_training_input": null,
+        "metadata": null,
+        "residuals": null,
+        "options": null
+      }
+    },
+    "unchanged_pair": 100298070,
+    "target": 99420424,
+    "retained_gap": 877646,
+    "conditional_fixed_bytes": 94491514,
+    "conditional_combined_budget": 4928910,
+    "conditional_floors_for_literal_files_only": {
+      "unmodified_update_input": {
+        "checkpoint_pair_only": 47698302,
+        "excess_over_budget": 42769392,
+        "minimum_pair_with_fixed_bytes": 142189816
+      },
+      "unmodified_final_state_if_already_trained": {
+        "checkpoint_pair_only": 47737724,
+        "excess_over_budget": 42808814,
+        "minimum_pair_with_fixed_bytes": 142229238
+      }
+    },
+    "unavoidable_floor_for_alternative_representation": null,
+    "documented_total_upper_bound": null,
+    "per_replay_uncompressed_data": {
+      "tokens": 586459020,
+      "priors": 240448198200,
+      "minimum_boundary_bytes": 8,
+      "minimum_disk": 241034657228
+    },
+    "resource_check": {
+      "required_backend": "CUDA and NCCL",
+      "one_cpu_path": false,
+      "documented_disk_fits": false,
+      "peak_training_ram": null,
+      "cpu_time_bound": null,
+      "device_equivalence": null
+    },
+    "observed_pair_saving": null
+  },
+  "exact_replay": null,
+  "resource_receipt": {
+    "start_epoch": 1797735071,
+    "report_epoch": 1797735560,
+    "phase_elapsed_s": [
+      125,
+      111,
+      124,
+      129
+    ],
+    "successful_scopes": 5,
+    "successful_scope_wall_s": 1.03641,
+    "successful_scope_max_peak_bytes": 212140032,
+    "trial_allocated_bytes": 61440,
+    "excluded": "Output serialization failed: arithmetic subtotal shadowed the isolation-state mapping at emit. No valid phase receipt. Report recomputed solely from frozen receipts, no repeated measurements."
+  },
+  "training_runs": 0,
+  "codec_runs": 0,
+  "release_builds": 0,
+  "optional_workers": 0,
+  "parent_usage": null
+}

@@ -2,7 +2,7 @@
 
 **[Current proposal](next.md)** · [Completed plans and search decisions](experiments/archive/README.md) · [How to finish a study](agent-lab.md#finish-the-active-study-not-just-its-last-command)
 
-The [previous-zero weight context](experiments/packed-eleven-causal-weight-context-screen.md) **lost by 794 B per model** to its matched adaptive control. Both restored every tensor. Even the better arm would save only 1,610 B across both copies before integration. The retained pair remains 100,298,070 B, 877,646 B above target before options. [Both programs need their own model](experiments/packed-eleven-release-data-ownership.md). Before attempting regeneration, identify the exact inputs available independently at each startup and charge any required checkpoint, bootstrap code and metadata.
+The [final checkpoint replay audit](experiments/packed-eleven-checkpoint-replay-gate.md) **rejected the documented route**. The extractor would need the decoded corpus to regenerate the model required for decoding. The two literal starting checkpoints would cost 47,698,302 B against a 4,928,910 B replacement budget. The retained pair remains 100,298,070 B, 877,646 B above target before options. Screen exact reuse within each model using the [434 measured tensor intervals](experiments/packed-eleven-causal-weight-context-screen-tensors.tsv). The two programs cannot share a file, and the rotary tables already have implicit values.
 
 ## What we have
 

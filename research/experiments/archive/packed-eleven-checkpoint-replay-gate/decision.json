@@ -1,0 +1,59 @@
+{
+  "model": "gpt-6.3-astra",
+  "usage": {
+    "input": 8484,
+    "output": 1394,
+    "total": 9878,
+    "cache_read": 3836,
+    "cache_write": 0
+  },
+  "queries": [
+    {
+      "query": "Hutter Prize STARLIT v1 github model weights loader INT4 compression",
+      "urls": [
+        "https://github.com/amargaritov/starlit",
+        "https://github.com/solven-eu/hutter-prize"
+      ]
+    },
+    {
+      "query": "range coding compressed size per symbol delayed output carry flush LZMA range encoder implementation",
+      "urls": [
+        "https://aicassindra.com/blogs/algorithms/algo_range_coder.html",
+        "https://chromium.googlesource.com/external/github.com/Kitware/CMake/+/master/Utilities/cmliblzma/liblzma/rangecoder/range_encoder.h"
+      ]
+    }
+  ],
+  "proposal": {
+    "study": "packed-eleven-exact-tensor-reuse-census",
+    "ranked": [
+      {
+        "title": "Census exact whole-tensor repeats and constants against packed11 wire costs",
+        "why": "Highest decision value per minute. The authenticated 434-entry fixture permits a static screen without training or decoding the corpus. Closing the gap requires at least 438,823 B per identical model copy before overhead. Actual eligible mass is unknown. Exact byte comparisons provide stronger evidence than another statistical partition; independent cost attribution prevents raw redundancy from being mistaken for charged savings."
+      },
+      {
+        "title": "Audit independent model-loader code and embedded metadata for removable duplication",
+        "why": "The ownership ledger establishes separate startup obligations, not that every embedded nonweight byte is indispensable. A pinned source and binary-map audit could identify smaller integration savings without touching the donor stream. Its plausible yield is constrained by the nonmodel footprint, and compiler layout makes apparent removable bytes unreliable without a matched rebuild. Lower priority than testing the larger model ranges."
+      },
+      {
+        "title": "Replicate the context-free weight arm in a matched release build",
+        "why": "The strongest measured alternative recovered all tensors, but its optimistic two-copy gain is only 1,610 B before integration, leaving 876,036 B uncovered. A reproducible build and independent startup checks are prerequisites. This would resolve a real accounting uncertainty but cannot close the current gap on existing evidence. The losing previous-zero context, dictionary front coding, order deltas, midpoint split and circular checkpoint route offer no reason to repeat them."
+      }
+    ],
+    "lead": "https://chromium.googlesource.com/external/github.com/Kitware/CMake/+/master/Utilities/cmliblzma/liblzma/rangecoder/range_encoder.h",
+    "relevance": "Unverified implementation lead for checking how pending output, carry propagation and finalization affect byte attribution in a range encoder. Compare those potential failure modes with the pinned local coder rather than assuming identical behavior. If packed11 shares coding state across tensor boundaries, emitted interval lengths alone cannot establish independently removable bytes.",
+    "control": "Freeze packed11 compressor 3,358,588 B and self-extractor 96,939,482 B, total 100,298,070 B, against repaired 100,299,932 B and target 99,420,424 B. Use the passed ownership and donor-boundary receipts, both 2,903,278 B model ranges, pinned original dump, independent original tensor receipts, authenticated 434-entry wire order, measured tensor intervals and pinned loader and writer sources. Hold both 100,096 B dictionaries, compressor-only 187,694 B order stream, predictor and 93,768,588 B donor payload including its 37 B header fixed. Compare each program independently with its own unchanged model. Exclude implicit rotary values, cross-program sharing and any checkpoint regeneration.",
+    "test": "1. Allow 5 minutes to validate fixture identities and reconcile all 434 entries by ordinal, representation, shape, byte length and independent original digest. Check interval coverage, shared framing and residual bytes against each model range without repeating the ownership audit. 2. Allow 8 minutes to scan the original tensors in authenticated load order. Index compatible earlier materialized tensors by representation, shape, length and digest, then require direct byte equality. Separately detect repetitions of one exact stored scalar bit pattern, respecting packed element boundaries and padding. Retain the first nonconstant representative and classify each eligible interval once. Require the referenced value to be available at the actual loader use site. 3. Allow 6 minutes for an independent reader to reconstruct the proposed copy or fill values from earlier originals or explicit scalar literals and compare every entry against the independent original receipts in order. On isolated fixture copies require detection of a one-element alteration to a claimed match and an invalid forward reference; use synthetic compatible pairs for control checks if no natural matches exist. 4. Allow 7 minutes to reconcile eligible intervals with the pinned coder's framing, state and finalization semantics. Tabulate raw bytes, attributed packed bytes, independently removable bytes where established, and unknown costs separately for each program. For a fixed illustrative format price a 434-bit eligibility bitmap rounded to 55 B per program, one operation byte per eligible entry, a two-byte earlier ordinal for copies or the exact scalar literal for fills. Report decoder, alignment, state and option costs as unknown unless independently established. 5. Allow 4 minutes to record the disjoint classifications, controls, cost reconciliation and decision. Static offline inspection only; no codec run, release rebuild, training or full corpus run. Enforce one CPU, 8500 MiB RAM, no swap, 5 GB scratch and 30 minutes total; any codec phase would require separate authorization and a 240 s cap.",
+    "budget": 30,
+    "pass": "All 434 entries reconcile and independently reconstruct exactly, both negative controls are detected, and established independently removable packed bytes across the two programs minus the specified reference and literal format reach at least 877,646 B. Advance only to a separately authorized matched integration feasibility check. Record remaining headroom for code, framing and options; this is a screening pass, not a measured release saving or award qualification.",
+    "fail": "With valid controls, reject exact whole-tensor reuse as a standalone gap-closing route if there are no eligible entries or if a justified optimistic ceiling on removable charged bytes across both programs, even granting free references and decoder changes within the fixed coding scheme, is below 877,646 B. Retain the measured census and shortfall. If only the specified metadata format misses the threshold, reject that format rather than all reuse mechanisms. Keep packed11 unchanged and prioritize the independent loader and metadata audit.",
+    "stop": "Block as inconclusive on missing or inconsistent original receipts, ambiguous tensor representation or lifetime, failed incumbent reconciliation, either missed negative control, or inability to establish a defensible cost decision because of shared coder state, pending output or unexplained framing. Do not infer a ceiling from raw duplicate bytes or emitted interval counts alone. If a valid lower and upper estimate straddle the threshold, identify exact marginal coding-cost attribution as the missing prerequisite. Stop immediately at any resource cap; no partial census is a zero-saving result."
+  },
+  "closed": "2026-12-20T03:00:12.224865+00:00",
+  "workers": [],
+  "planner_attempts": 1,
+  "evidence_bytes": 6803,
+  "result_sha256": "13a7b1d83b7a182e23fdf4d250fbc7e3d361495c49b9e9bbb3c38cfba37bb0a6",
+  "plan_sha256": "a0a6af7c8350269f8a5f63e8cae72f2bad289d82b7b8b529590f2b1b9227cbc8",
+  "context_sha256": "d14cab830636c9d4dd551d6c9dd742184d3cacaedcd24ee2292cad325e32e6e4",
+  "sources_sha256": "b4c6ffbc0b743463bbddac26ccaf96871a24c146295ac503362f9a07221e8dfa"
+}
