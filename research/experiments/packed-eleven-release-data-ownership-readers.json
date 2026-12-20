@@ -1,0 +1,341 @@
+{
+  "study": "packed-eleven-release-data-ownership",
+  "plan_sha256": "feeab1f3f433552f76df7ed3e8784d4cf778236be0d6a78895497e740cfcabee",
+  "inputs": {
+    "bytes": 15405,
+    "sha256": "0745fbfcde6bc9de56abe4c9e04c493876f72f2b0a5f543c6855b04390c0f24c"
+  },
+  "implementation": {
+    "bytes": 3358,
+    "sha256": "edfb0901280bfee1013935a7c1bfcac94d49e7e10612b6a9d15f82203b2329d9"
+  },
+  "method": "Manual static trace, both pinned source trees. Independently read each footer and model header at the offsets computed by the native paths. No runtime invocation.",
+  "entry_points": {
+    "cmix": {
+      "invocation": "./cmix -e INPUT OUTPUT (default extraction options)",
+      "starts_with": [
+        "cmix",
+        "original corpus"
+      ],
+      "self": "selfextract_comp",
+      "dictionary": "Decode .dict.comp with ./cmix -d, verify .dict, encode text and pretrain. Also copy compressed bytes to future archive9.",
+      "order": "Decode order labels with ./cmix -d, restore article positions and reorder .main before preprocessing. No archive order transfer.",
+      "weights": "Extract .tfweights and feed RunCompression. Copy that file into archive9 only after coding.",
+      "code": "Executed here; extracted as .decomp_bin for the standalone output.",
+      "footer": "Select dictionary, order and weights extents; carry sizes into archive footer."
+    },
+    "archive9": {
+      "invocation": "./archive9 (no arguments)",
+      "starts_with": [
+        "archive9"
+      ],
+      "self": "selfextract_decomp",
+      "dictionary": "Decode .dict.comp_decomp using ./archive9 -d; verify .dict before predictive decoding and text inversion.",
+      "order": null,
+      "order_recovery": "Sort restored articles by page ID, not by a stored compressor order. Order length is present in footer but not used for offsets.",
+      "weights": "Extract its own .tfweights, feed RunDecompression. No reference to cmix.",
+      "payload": "Write .ready4cmix_decomp, parse dictionary flag, length and vocabulary, then decode.",
+      "code": "Execute standalone, including its own dictionary subprocess.",
+      "footer": "Select dictionary, weights and payload extents."
+    }
+  },
+  "common_model_consumer": [
+    "Predictor with embedded path and vocabulary of 205",
+    "TransformerOpt -> TransformerOptImpl -> OptModel::load",
+    "WeightsFile::load_compressed -> load_v2 -> tensor arena",
+    "TransformerByteUpdate -> step except at piece boundary -> SetProbs -> byte mixer -> coder"
+  ],
+  "alternatives": {
+    "--transformer": "Not valid in native modes.",
+    "--load-transformer-probs": "Conditional bypass of inference using separate supplied distributions, not self-contained. Extraction still happens.",
+    "raw_loader": "Reads the same supplied path. Does not synthesize missing weights.",
+    "other_model_or_order": "Not the pinned default prediction process or order."
+  },
+  "native_alternate_suppliers": [],
+  "phase": "readers",
+  "start": 1797730489.5541332,
+  "wall_s": 0.2051,
+  "memory_max": 8912896000,
+  "swap_max": 0,
+  "memory_peak": 16785408,
+  "memory_events": [
+    "low 0",
+    "high 0",
+    "max 0",
+    "oom 0",
+    "oom_kill 0",
+    "oom_group_kill 0",
+    "sock_throttled 0"
+  ],
+  "wrapper_exit": 0,
+  "status": [
+    {
+      "child-pid": 3408195,
+      "cgroup-namespace": 4026535187,
+      "ipc-namespace": 4026535185,
+      "mnt-namespace": 4026532958,
+      "net-namespace": 4026535188,
+      "pid-namespace": 4026535186,
+      "uts-namespace": 4026532961
+    },
+    {
+      "exit-code": 0
+    }
+  ],
+  "isolation": {
+    "cpu": [
+      0
+    ],
+    "uid": 1000,
+    "network": "net:[4026535188]",
+    "interfaces": [
+      "lo"
+    ],
+    "home": false,
+    "tmpfs_bytes": 268435456
+  },
+  "result": {
+    "source_lines": {
+      "makefile": [
+        "68-78",
+        "87-100"
+      ],
+      "src/runner.cpp": [
+        "96-115",
+        "149-192",
+        "201-244",
+        "274-301",
+        "836-852",
+        "878-922",
+        "931",
+        "1001-1028",
+        "1046-1097",
+        "1124-1127"
+      ],
+      "src/readalike_prepr/self_extract.h": [
+        "29-48",
+        "58-96",
+        "99-117",
+        "128-148",
+        "151-205",
+        "217-252"
+      ],
+      "src/readalike_prepr/article_reorder.h": [
+        "34-40",
+        "68-79",
+        "92-154",
+        "166-176"
+      ],
+      "src/readalike_prepr/phda9_preprocess.h": [
+        "851",
+        "867"
+      ],
+      "src/preprocess/preprocessor.cpp": [
+        "18-47",
+        "108-122",
+        "151-155",
+        "245-271"
+      ],
+      "src/models/fxcmv1.cpp": [
+        "419-432",
+        "4806",
+        "4819-4821"
+      ],
+      "src/predictor.cpp": [
+        "211-255",
+        "381-383",
+        "479-501",
+        "546-587",
+        "690-713"
+      ],
+      "src/coder/encoder.cpp": [
+        "14-23"
+      ],
+      "src/coder/decoder.cpp": [
+        "20-31"
+      ],
+      "cpp_infer/src/opt/model_opt.cpp": [
+        "270-271",
+        "549-562"
+      ],
+      "cpp_infer/src/opt/arena_build.cpp": [
+        "42-61",
+        "74-85"
+      ],
+      "cpp_infer/src/weights_io.cpp": [
+        "65-80"
+      ],
+      "cpp_infer/src/weights_io_compressed.cpp": [
+        "281-290",
+        "331-352",
+        "400-426"
+      ]
+    },
+    "readers": {
+      "repaired/cmix": {
+        "spans": {
+          "code": [
+            0,
+            167464
+          ],
+          "dictionary": [
+            167464,
+            267560
+          ],
+          "order": [
+            267560,
+            455254
+          ],
+          "weights": [
+            455254,
+            3359503
+          ],
+          "footer": [
+            3359503,
+            3359519
+          ]
+        },
+        "order_field": 187694,
+        "model": {
+          "magic": "FX2TFT01",
+          "tensors": 434,
+          "header": [
+            455254,
+            455270
+          ],
+          "tables": [
+            455270,
+            458378
+          ],
+          "range_stream": [
+            458378,
+            3359503
+          ]
+        }
+      },
+      "repaired/archive9": {
+        "spans": {
+          "code": [
+            0,
+            167464
+          ],
+          "dictionary": [
+            167464,
+            267560
+          ],
+          "payload": [
+            3171809,
+            96940397
+          ],
+          "weights": [
+            267560,
+            3171809
+          ],
+          "footer": [
+            96940397,
+            96940413
+          ]
+        },
+        "order_field": 187694,
+        "model": {
+          "magic": "FX2TFT01",
+          "tensors": 434,
+          "header": [
+            267560,
+            267576
+          ],
+          "tables": [
+            267576,
+            270684
+          ],
+          "range_stream": [
+            270684,
+            3171809
+          ]
+        }
+      },
+      "packed11/cmix": {
+        "spans": {
+          "code": [
+            0,
+            167504
+          ],
+          "dictionary": [
+            167504,
+            267600
+          ],
+          "order": [
+            267600,
+            455294
+          ],
+          "weights": [
+            455294,
+            3358572
+          ],
+          "footer": [
+            3358572,
+            3358588
+          ]
+        },
+        "order_field": 187694,
+        "model": {
+          "magic": "FX2TFT11",
+          "tensors": 434,
+          "header": [
+            455294,
+            455310
+          ],
+          "tables": [
+            455310,
+            457447
+          ],
+          "range_stream": [
+            457447,
+            3358572
+          ]
+        }
+      },
+      "packed11/archive9": {
+        "spans": {
+          "code": [
+            0,
+            167504
+          ],
+          "dictionary": [
+            167504,
+            267600
+          ],
+          "payload": [
+            3170878,
+            96939466
+          ],
+          "weights": [
+            267600,
+            3170878
+          ],
+          "footer": [
+            96939466,
+            96939482
+          ]
+        },
+        "order_field": 187694,
+        "model": {
+          "magic": "FX2TFT11",
+          "tensors": 434,
+          "header": [
+            267600,
+            267616
+          ],
+          "tables": [
+            267616,
+            269753
+          ],
+          "range_stream": [
+            269753,
+            3170878
+          ]
+        }
+      }
+    }
+  }
+}
