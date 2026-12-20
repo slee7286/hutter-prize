@@ -47,3 +47,19 @@ The static check inspected ZIP directories and tensor descriptors with `pickleto
 The source rounds each row scale to BF16, divides in FP32, rounds ties to even and clamps (`export_weights.py:165–187`). Its writer stores names, types and shapes in entry order; `pysrc/weights_compress.py:465–540,638–644` preserves order, selecting the counted encoding for each entry. All 434 names, positions, types, shapes and encoding classes agree with the independent loader evidence. Both configuration vectors agree with the documented constants. All 88 directly copied FP32 storage digests equal the corresponding original value digests. This does not test recomputed weights or new training outputs. Both rotary tables already have implicit values; they provide no new credit.
 
 `cpp_infer/REPORT.md:27–33` reports export versus quantizer equality and a prediction replay, not a repeated cooldown. No independent final-update equality receipt was identified in the pinned sources or prior experiment receipts. Neither the README's GPU scaling advice nor this structural match demonstrates CPU equivalence. Unknown arithmetic equivalence is not the basis for rejection.
+
+## Replacement and resource bounds
+
+[Separate program ledgers](packed-eleven-checkpoint-replay-gate-costs.json). Give the proposed route the most generous displacement assumption: both entire model ranges disappear and non-model bytes stay fixed. This leaves 94,491,514 B and a combined replacement budget of 4,928,910 B. Every retained model byte reduces that budget by one.
+
+| Conditional bytes | Compressor | Self-extractor | Combined |
+|---|---:|---:|---:|
+| Fixed non-model bytes | 455,310 | 94,036,204 | 94,491,514 |
+| Literal pre-cooldown checkpoint | 23,849,151 | 23,849,151 | 47,698,302 |
+| Subtotal before other charges | 24,304,461 | 117,885,355 | 142,189,816 |
+
+Those checkpoint copies alone exceed the budget by 42,769,392 B. Even skipping updates and starting directly at export would need two 23,868,862 B final files in their supplied format, or 47,737,724 B together. These are alternative starting points, not additive costs. The figures are floors for literal files only. Bootstrap code, inputs, metadata, residuals and options have no supported combined upper bound. No lower bound on a different checkpoint representation follows from file sizes.
+
+The documented cooldown requires CUDA and NCCL, and the exporter explicitly requires CUDA (`pysrc/export_weights.py:392–398`). The input files for the retained stream require at least 241,034,657,228 B if materialized as specified, counting only two INT32 boundaries. That alone exceeds the 5 GB scratch cap. Memory mapping does not eliminate the files; neither peak training RAM nor a CPU time bound is established. This is not a proof against streaming or a different CPU implementation.
+
+Five successful read-only processes used 1.03641 s total wall time and peaked at 212,140,032 B scoped memory on a Ryzen 7 5700X3D. The trial occupied 61,440 B (`du -sB1`), with at most one transient 256 MiB tmpfs. The first ledger output failed because a subtotal shadowed the isolation record. Its request is retained separately and excluded from those metrics. The reported ledger was calculated from frozen receipts without repeating measurements. `commands.json` in the trial records the isolated invocations. Review and lab operations are separate; parent model usage is unknown.

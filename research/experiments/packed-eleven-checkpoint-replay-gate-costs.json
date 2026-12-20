@@ -1,0 +1,138 @@
+{
+  "study": "packed-eleven-checkpoint-replay-gate",
+  "plan_sha256": "a0a6af7c8350269f8a5f63e8cae72f2bad289d82b7b8b529590f2b1b9227cbc8",
+  "inputs": {
+    "bytes": 20140,
+    "sha256": "dc3ebfe3e4c64fb435bc60c40baca2ab2b53b4141a0ccff7e7f835b19ad6e687"
+  },
+  "dependencies": {
+    "bytes": 5740,
+    "sha256": "64f3fb68194837aea7dec2a4d1b0567923153e85b2ceee2ff6a77396f04eef1c"
+  },
+  "layout": {
+    "bytes": 4459,
+    "sha256": "e680e74dda95787841ec1c36fc9ef4b43a724c55ee9e0910ef2155ad80de68f1"
+  },
+  "local_commands": [
+    {
+      "path": "build/wt-integration/packed-eleven-checkpoint-replay-gate-MXpPfgnb/commands.json",
+      "bytes": 44617,
+      "sha256": "273baea8d938f9d0c23b3dad5ab9bfeac0f8a0b52a2bae29027a066afe3ce64b"
+    },
+    {
+      "path": "build/wt-integration/packed-eleven-checkpoint-replay-gate-MXpPfgnb/cost-emission-error.json",
+      "bytes": 5415,
+      "sha256": "3f8c521fdde2158eb56c818dd5f9677a4a5956e8305f0d3f2c7b557241e5e159"
+    }
+  ],
+  "excluded_attempt": "Output serialization failed: arithmetic subtotal shadowed the isolation-state mapping at emit. No valid phase receipt. Report recomputed solely from frozen receipts, no repeated measurements.",
+  "cost_basis": "Literal supplied files, separately at each startup. No state from the compressor available to the extractor. Fixed nonmodel bytes are conditional on unchanged code and no retained model bytes; additional costs and alternatives remain unknown.",
+  "phase": "ledger_from_frozen_inputs",
+  "start_epoch": 1797735475.6997113,
+  "wall_s": 0.03876,
+  "memory_max": 8912896000,
+  "memory_peak": 17321984,
+  "swap_max": 0,
+  "events": [
+    "low 0",
+    "high 0",
+    "max 0",
+    "oom 0",
+    "oom_kill 0",
+    "oom_group_kill 0",
+    "sock_throttled 0"
+  ],
+  "status": [
+    {
+      "child-pid": 3548173,
+      "cgroup-namespace": 4026535257,
+      "ipc-namespace": 4026535252,
+      "mnt-namespace": 4026534991,
+      "net-namespace": 4026535259,
+      "pid-namespace": 4026535253,
+      "uts-namespace": 4026535125
+    },
+    {
+      "exit-code": 0
+    }
+  ],
+  "wrapper_exit": 0,
+  "cpu": [
+    0
+  ],
+  "network": "net:[4026535259]",
+  "uid": 1000,
+  "interfaces": [
+    "lo"
+  ],
+  "home": false,
+  "tmpfs": 268435456,
+  "result": {
+    "programs": {
+      "cmix": {
+        "incumbent": 3358588,
+        "actually_displaced": null,
+        "conditional_displacement_ceiling": 2903278,
+        "fixed_nonmodel": 455310,
+        "unmodified_update_input": 23849151,
+        "unmodified_final_state_if_already_trained": 23868862,
+        "unmodified_state_plus_fixed": 24304461,
+        "required_training_input_origin": "source plus generated data, computation unpriced",
+        "additional_bootstrap": null,
+        "charged_training_input": null,
+        "metadata": null,
+        "residuals": null,
+        "options": null
+      },
+      "archive9": {
+        "incumbent": 96939482,
+        "actually_displaced": null,
+        "conditional_displacement_ceiling": 2903278,
+        "fixed_nonmodel": 94036204,
+        "unmodified_update_input": 23849151,
+        "unmodified_final_state_if_already_trained": 23868862,
+        "unmodified_state_plus_fixed": 117885355,
+        "required_training_input_origin": "unavailable from undecoded payload; no independent substitute in route",
+        "additional_bootstrap": null,
+        "charged_training_input": null,
+        "metadata": null,
+        "residuals": null,
+        "options": null
+      }
+    },
+    "unchanged_pair": 100298070,
+    "target": 99420424,
+    "retained_gap": 877646,
+    "conditional_fixed_bytes": 94491514,
+    "conditional_combined_budget": 4928910,
+    "conditional_floors_for_literal_files_only": {
+      "unmodified_update_input": {
+        "checkpoint_pair_only": 47698302,
+        "excess_over_budget": 42769392,
+        "minimum_pair_with_fixed_bytes": 142189816
+      },
+      "unmodified_final_state_if_already_trained": {
+        "checkpoint_pair_only": 47737724,
+        "excess_over_budget": 42808814,
+        "minimum_pair_with_fixed_bytes": 142229238
+      }
+    },
+    "unavoidable_floor_for_alternative_representation": null,
+    "documented_total_upper_bound": null,
+    "per_replay_uncompressed_data": {
+      "tokens": 586459020,
+      "priors": 240448198200,
+      "minimum_boundary_bytes": 8,
+      "minimum_disk": 241034657228
+    },
+    "resource_check": {
+      "required_backend": "CUDA and NCCL",
+      "one_cpu_path": false,
+      "documented_disk_fits": false,
+      "peak_training_ram": null,
+      "cpu_time_bound": null,
+      "device_equivalence": null
+    },
+    "observed_pair_saving": null
+  }
+}
