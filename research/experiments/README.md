@@ -41,6 +41,8 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Causal multi-match review](causal-multimatch-novelty-gate.md) · [grade](causal-multimatch-novelty-gate-result.json) — **blocked**. FXCM selects one of up to four candidates. Voting differed on matched histories and passed both paper controls, but the literature does not establish useful coverage, incremental gain over fx2 or full resource headroom. No codec run.
 
+[Intermediate evidence audit](fx2-intermediate-evidence-readiness-gate.md) — **registered**. Check for independent non-prefix histories, bit-aligned incumbent traces and comparable resource records before considering a predictor test.
+
 ## What not to repeat without new evidence
 
 | Hypothesis | Outcome | What would change the decision? |
