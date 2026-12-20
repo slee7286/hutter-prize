@@ -1,0 +1,59 @@
+{
+  "model": "gpt-6.3-astra",
+  "usage": {
+    "input": 12538,
+    "output": 1324,
+    "total": 13862,
+    "cache_read": 8046,
+    "cache_write": 0
+  },
+  "queries": [
+    {
+      "query": "Knoll de Freitas PAQ8 extended Kalman filter second layer implementation initialization Table 4",
+      "urls": [
+        "https://ar5iv.labs.arxiv.org/html/1108.3298",
+        "https://arxiv.org/pdf/1108.3298"
+      ]
+    },
+    {
+      "query": "PAQ context mixing second layer mixer initial weights learning rate gradient descent PAQ8 source Matt Mahoney",
+      "urls": [
+        "https://www.mattmahoney.net/dc/paq.html",
+        "https://en.wikipedia.org/wiki/Matt_Mahoney_(programmer)"
+      ]
+    }
+  ],
+  "proposal": {
+    "study": "second-layer-update-confound-gate",
+    "ranked": [
+      {
+        "title": "Audit matched initialization and second-layer optimizer transfer",
+        "why": "Highest uncertainty reduction per minute. The reported seven-weight PAQ8 result may conflate initialization with the update rule. Establish whether a controlled gain exists before paying for a 25-input implementation. Primary evidence is identifiable but attribution remains uncertain. Potential net charged savings are unknown; no defensible extrapolation closes the 877,646 B gap. No new data required."
+      },
+      {
+        "title": "Audit initialization-only changes against the existing first-order mixer",
+        "why": "A search snippet suggests initialization itself affected PAQ8 compression. This potentially cheaper intervention avoids covariance updates and may require little additional executable storage, but transfer depends on matching weight scales, reset behavior and training history. Net savings are unknown. Lower priority because the first audit can establish whether this alternative has independent support without prematurely selecting a constant."
+      },
+      {
+        "title": "Check feasibility of acquiring a genuinely fresh continuous-state evaluation window",
+        "why": "The successful donor extension supplies a stronger acquisition precedent than the earlier failed inventory gate, but additional acquisition saves zero charged bytes directly and has no supported new mechanism to evaluate yet. It risks consuming the bounded runtime or selecting another unrepresentative early window. Defer until a causal intervention survives review; neither the rejected fixed vote nor the unsupported relative-loss selector justifies acquisition."
+      }
+    ],
+    "lead": "https://arxiv.org/pdf/1108.3298",
+    "relevance": "Check the exact v1 text of section 3.2.3 and Table 4, associated implementation references and initialization experiments. The search snippet mentions changing initialization from 32,767 to 128; it does not establish which comparisons hold initialization fixed. A matched first-order versus Kalman result would strengthen the optimizer hypothesis; an initialization-only improvement would favor the cheaper alternative. The public PAQ program index is a separate lead for checking baseline provenance, not evidence of a matched gain.",
+    "control": "Freeze packed11 at 3,358,588 B compressor plus 96,939,482 B self-extractor, total 100,298,070 B, versus repaired control 100,299,932 B and target 99,420,424 B before options. Preserve the 1,862 B improvement and reused donor payload. Pin the original 37 B header, donor, invocation, preprocessing, pretraining, weights and source identities from continuous-donor-extension-gate-capture.json. The independent 65,536 B native intermediate prefix and historical windows [65536,131072) and [131072,196608) are provenance controls only; exclude [196608,200704). The literature control must use the same PAQ8 revision, corpus, preprocessing, first layer, effective initial second-layer weights, reset schedule and scoring convention, varying only the optimizer and its necessary internal state. No old-window scoring or codec execution.",
+    "test": "1. Allow 4 minutes to authenticate the exact paper revision, referenced PAQ8 baseline and available pinned fx2 source against existing independent records. Stop if the necessary identities cannot be established. 2. Allow 10 minutes to reconstruct the reported comparison as a table of optimizer, initialization, tuning data, evaluation data and compressed bytes. Separate initialization-only and optimizer-only contrasts. Independently recompute each available matched byte difference from the primary tables and cross-check effective starting weights against source rather than relying on the authors' attribution. Do not infer missing cells. 3. Only if a matched optimizer gain exists, allow 9 minutes to trace the pinned 25-input second-layer prediction and post-label update independently through encoder and decoder. Identify parameter sharing, active instances, resets, numeric representation and synchronization requirements. Derive per-bit arithmetic counts, divisions, covariance storage and temporary storage from the actual recurrence, distinguishing full and symmetric representations. 4. Allow 5 minutes to compare those bounds with independently recorded baseline phase timings and memory headroom for the exact continuous donor fixture, if available. Require a justified conservative cost bound rather than assuming operation counts predict time. Record which executable components would change and the resulting break-even payload saving as their combined charged increase plus option bytes. Do not assign an unmeasured compiled size. 5. Allow 2 minutes to classify the evidence and retain the comparison receipt. Read-only audit, one CPU, 8500 MiB RAM, no swap, 5 GB scratch maximum, no builds, codec phases, acquisition, scoring or full run.",
+    "budget": 30,
+    "pass": "At least one independently checkable matched primary comparison reports strictly fewer aggregate compressed bytes for the optimizer on an identified evaluation set not used to select its settings, with no unexplained changes to the control. Both fx2 directions admit identical causal update ordering and deterministic arithmetic, and independently grounded conservative bounds fit 8500 MiB RAM and 240 seconds per direction on the pinned bounded fixture. Advance only to consideration of a separately authorized fresh-window experiment. No release saving or gap reduction is credited.",
+    "fail": "A documented matched comparison shows zero or negative aggregate byte savings, or a necessary property of the exact transferred update demonstrably violates deterministic decoding or the resource ceiling. Reject that optimizer formulation for the next experiment. If an independently matched initialization-only gain exists, elevate that alternative for review instead. Keep packed11 unchanged and do not revive the fixed vote, relative-loss search or rejected representation changes.",
+    "stop": "Block as inconclusive at the first missing prerequisite: inaccessible or mismatched primary revision, unauthenticated baseline, unequal effective initialization without a matched contrast, missing evaluation or tuning provenance, unresolved update-order differences, or insufficient independent timing and memory evidence to bound transfer. Stop immediately at 30 minutes or any resource ceiling. A confounded comparison is not a negative optimizer result. Do not fill missing evidence with extrapolated PAQ8 savings, assumed throughput, old-window measurements or a codec run."
+  },
+  "closed": "2026-12-20T09:56:48.140958+00:00",
+  "workers": [],
+  "planner_attempts": 1,
+  "evidence_bytes": 6998,
+  "result_sha256": "f3bdbd82d3e82503ee4fa63bbb8fe555faf5fa6ad996eb18e6e414bb87b14c7b",
+  "plan_sha256": "579e658258f4bc9f3bef1e76ae8b1ab4b529696242605961411eecd283161922",
+  "context_sha256": "138d19be0937bb5c0dd4d5b532db66504422356d6b57dafd13378eb8c34e4f24",
+  "sources_sha256": "44eea130d51988f3cf1a804a6223264022267cc6f91b88eb0c5a38a5f640a0a2"
+}

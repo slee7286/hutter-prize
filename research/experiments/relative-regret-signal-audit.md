@@ -64,6 +64,16 @@ One bounded design, on paper only:
 
 This is below 1 MiB, not a compiled memory or throughput result. The ring reconstructs identically from the stream; no predictor history or new model needs transmission. The straightforward fixed-width version would visit 512 limbs per full update plus up to 128 for comparison. At the header's 4,691,672,160 bits that could mean 1,201,068,007,424 limb division steps after warm-up. A small buffer does **not** make this cheap. No speed claim or full replay follows. Reprice packed compressor and self-extractor separately: both must carry the logic. Their compressed program deltas, any options, stack overhead, actual payload change and net saving are unknown. Do not charge runtime state as archive bytes or count unknown code as free.
 
+## Decision and a test only if reopened
+
+**[Blocked](relative-regret-signal-audit-result.json), not refuted.** Both forecasts are available before the bit. No equivalent selector was found, and the state fits on paper. But none of the nine works isolates what the context adds to a strong mixer. That was a required condition, not an invitation to substitute a new run. Keep packed11 unchanged. Require a matched primary comparison and a credible per-bit time budget to reconsider. For a different direction, review second-layer adaptation with initialization held fixed before paying for new data.
+
+If separately justified and authorized, compare (i) unchanged packed11, (ii) the correction above with all three rows allocated, the same history arithmetic and a constant tie selector, and (iii) the identical correction selected by the sign of D. Only routing differs between ii and iii. Report row occupancy: equal allocated capacity need not mean equal use. Freeze the build, options, header, dictionary training, preprocessing, arithmetic grid and initial state. Maintain continuous history from byte zero. No tuning.
+
+Reserve intermediate windows `[200704,266240)` and `[266240,331776)` prospectively; require proof of non-use or stop. Before scoring, require an independent native donor reference through both windows and an unchanged control matching settled donor bytes through decoder lookahead. For each arm, encode without the donor body and decode separately from a fresh start. Both paths must match the reference bytes and agree exactly with each other on bit positions, labels, expert grids, selected rows where present and that arm’s pre-update final grid. Block on drift, leakage, failed alignment or resource limits. Require lower total base-two log loss against **both** controls in each window and in the same six or more of the eight contiguous 16,384 B quarters. This would screen predictive value, not establish a smaller release.
+
+The identity and direction checks peaked at 207,745,024 B and 203,677,696 B respectively, both with zero swap. The local trial occupied 29,552,640 B. Overall peak and parent and search costs are unknown. No optional workers, acquisition, implementation, scoring or codec runs. Planner usage is recorded separately.
+
 ## Sources
 
 [1] https://raw.githubusercontent.com/kaitz/fx2-cmix/04c5806f99b9b0fa8572be8c8063b4324ec405de/src/predictor.cpp

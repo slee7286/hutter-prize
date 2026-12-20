@@ -1,0 +1,58 @@
+{
+  "study": "relative-regret-signal-audit",
+  "plan_sha256": "579e658258f4bc9f3bef1e76ae8b1ab4b529696242605961411eecd283161922",
+  "baseline": "232c4376726809dbd4ce1d57e05183196b053e6a",
+  "trial": "build/wt-integration/relative-regret-signal-audit-KZBNnpDv",
+  "verdict": "blocked",
+  "finding": "Blocked, not a null result. PPMd and the transformer byte port are available before each label, but the latter uses a rounded PPMd prior. No explicit 256-bit loss-difference selector in the pinned mixer. Nine primary works, zero matched tests of this context; Nacrith section 5.6 attributes the benefit to confidence skip, not mixing. An exact sign context fits in 2,152 B of working storage on paper but the straightforward update is division-heavy; no speed, compiled delta or savings measured. No acquisition, implementation or codec runs. Keep packed11 at 100,298,070 B, 877,646 B over target before options. Do not repeat this search or tune old windows. Prefer a separate source and primary-paper review of the second-layer optimizer before more experiments. Knoll and de Freitas (arXiv:1108.3298v1 section 3.2.3 and Table 4) compared a seven-weight extended Kalman update against first-order PAQ8 with differently tuned initialization. Ask whether gains survive matched initialization and whether the 25-input fx2 layer admits bounded CPU and deterministic state; distinguish this from loss contexts. No fresh data or scoring without a distinct supported mechanism.",
+  "evidence": [
+    {
+      "path": "research/experiments/relative-regret-signal-audit-source.json",
+      "bytes": 4949,
+      "sha256": "07843420983ea0e47e010823eb804b91127ff803b1b7e8579e2bf3f862d006bf"
+    },
+    {
+      "path": "research/experiments/relative-regret-signal-audit-papers.md",
+      "bytes": 5024,
+      "sha256": "78aa3c5cc1d07d86877ebc495c0571ca451bc5f35feb8eb31ae0be9d185eb975"
+    },
+    {
+      "path": "research/experiments/relative-regret-signal-audit-papers.json",
+      "bytes": 5536,
+      "sha256": "02976825fb79c311f40d728fb187708e2d3bf8b852c4ca70428496b636244f90"
+    }
+  ],
+  "primary_works": 9,
+  "matched_comparisons": 0,
+  "selector_equivalent_found": false,
+  "source_available_pre_update": true,
+  "expert_trace_equality_measured": false,
+  "working_bytes_per_direction": 2152,
+  "program_deltas_bytes": null,
+  "measured_savings": null,
+  "codec_runs": 0,
+  "data_acquisitions": 0,
+  "scored_bits": 0,
+  "optional_workers": 0,
+  "parent_usage": null,
+  "search_cost": null,
+  "resources": {
+    "phases": [
+      "source",
+      "primary_review",
+      "paper_design",
+      "decision_and_receipt_checks"
+    ],
+    "elapsed_s": [
+      228,
+      290,
+      122,
+      140
+    ],
+    "total_s_through_review": 780,
+    "trial_allocated_bytes": 29552640,
+    "identity_peak_bytes": 207745024,
+    "direction_peak_bytes": 203677696,
+    "overall_peak_bytes": null
+  }
+}

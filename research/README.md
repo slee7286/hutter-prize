@@ -2,7 +2,7 @@
 
 **[Current proposal](next.md)** · [Completed plans and search decisions](experiments/archive/README.md) · [How to finish a study](agent-lab.md#finish-the-active-study-not-just-its-last-command)
 
-The [fixed 1% continuation blend](experiments/postprefix-vote-residual-screen.md) **increased log loss in all eight quarters** of the [two checked windows](experiments/continuous-donor-extension-gate.md). It cost 6.301 and 7.875 ideal bits. On strict disagreements the incumbent was right 1,448 times and the vote 114 times. Park this formulation; do not tune it on these windows or repeat acquisition. The pair is unchanged. Before another run, review primary evidence for a distinct signal available to the decoder that improves on a strong context mixer. Identify what it adds beyond [existing fx2 inputs](experiments/causal-multimatch-novelty-gate-trace.md) and how to test that claim on fresh data. These early scores are not archive savings or corpus estimates.
+The [relative-loss audit](experiments/relative-regret-signal-audit.md) is **blocked, not refuted**. Both forecasts are available before the bit, but none of [nine primary works](experiments/relative-regret-signal-audit-papers.md) isolates the effect of comparing their last 256 bits of losses. Keep packed11 unchanged. Do not repeat that search without new evidence or retune the [fixed vote](experiments/postprefix-vote-residual-screen.md), which lost in all eight quarters. Before another codec run, check whether the reported PAQ8 benefit of changing the second-layer update survives matched initialization and could transfer affordably to fx2.
 
 ## What we have
 
