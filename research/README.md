@@ -2,7 +2,7 @@
 
 **[Current proposal](next.md)** · [Completed plans and search decisions](experiments/archive/README.md) · [How to finish a study](agent-lab.md#finish-the-active-study-not-just-its-last-command)
 
-The [continuous replay](experiments/continuous-donor-extension-gate.md) supplied **two checked windows beyond the native prefix**. The isolated encoder reproduced 16,118 original compressed bytes, covering all 15,794 needed through intermediate byte count 196,608. Both directions agreed on 1,048,576 predictions and labels across the two windows. Use the [retained capture](experiments/continuous-donor-extension-gate-capture.json) to test whether the [weighted vote](experiments/causal-multimatch-novelty-gate.md) addresses errors the incumbent still makes. Keep history from zero, score each window separately, and exclude the prefix and guard. These early windows establish neither a corpus-wide gain nor full-run resource headroom. The pair is unchanged.
+The [fixed 1% continuation blend](experiments/postprefix-vote-residual-screen.md) **increased log loss in all eight quarters** of the [two checked windows](experiments/continuous-donor-extension-gate.md). It cost 6.301 and 7.875 ideal bits. On strict disagreements the incumbent was right 1,448 times and the vote 114 times. Park this formulation; do not tune it on these windows or repeat acquisition. The pair is unchanged. Before another run, review primary evidence for a distinct signal available to the decoder that improves on a strong context mixer. Identify what it adds beyond [existing fx2 inputs](experiments/causal-multimatch-novelty-gate-trace.md) and how to test that claim on fresh data. These early scores are not archive savings or corpus estimates.
 
 ## What we have
 

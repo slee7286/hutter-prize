@@ -51,3 +51,9 @@ The [public FXCM source](https://github.com/kaitz/fx2-cmix/blob/04c5806f99b9b0fa
 One continuous state, no guard scoring. The independent scan matched the table at all 256 sampled positions in each window, including all 2,048 bit-mass checks per window. Integer-mass log ratios and separately summed losses agreed within 1e−8 bits per quarter and window. All nine synthetic tests passed. A separate constant-stream control correctly blocked for lack of strict disagreements despite positive log gain. No scoring retry or alternate blend.
 
 The isolated scoring command took 1.714 s wall and 1.713 s scope CPU, peaking at 45,494,272 B. The largest measured scope was input verification at 410,247,168 B. All scopes exited zero with zero swap. Local commands and outputs are pinned in the receipts. The trial used 69,632 B allocated on disk plus private temporary storage capped at 32 MiB per sequential command. These are diagnostic costs, not compressor costs.
+
+## Decision
+
+**[Fail the fixed blend](postprefix-vote-residual-screen-result.json).** Both windows cleared the disagreement floor but neither improved. Park this formulation. The vote alone lost 1,448 of 1,562 strict disagreements; that is not a count of decisions flipped by the blend. The all-bit log score is the deciding evidence. These are ideal costs on adjacent early data, not measured archive bytes or a rejection of every match model. The pair and gap are unchanged.
+
+Read primary papers before spending more runs. Look for evidence that a decoder can tell **before the next bit** when a second predictor adds information beyond a strong context mixer. Require an actual comparison against a strong baseline, a source-level distinction from existing fx2 inputs, and a cheap way to falsify the mechanism on fresh data. A different fixed weight on these same windows would not resolve that question.

@@ -1,0 +1,120 @@
+{
+  "study": "postprefix-vote-residual-screen",
+  "plan_sha256": "1366271d55e07edecc081003e6e4e9865720d056257a50beea839ce8a9674396",
+  "verdict": "fail",
+  "finding": "Fail the fixed continuation vote. Both windows cleared the 256-disagreement floor but the 1% blend increased log loss by 6.301 and 7.875 bits, worse in all eight quarters. On 734 and 828 strict disagreements the standalone vote corrected 54 and 60 errors but spoiled 680 and 768 correct incumbent decisions. History checks at all 512 positions and all controls passed. No codec run or archive saving measured. Pair unchanged at 100,298,070 B, 877,646 B above target before options. Park this formulation; no tuning or reacquisition on these adjacent early windows. Prioritize a bounded primary-literature and source review before more experiments: what causal evidence tells a decoder when a second predictor adds information beyond an already strong context mixer? Require a controlled incremental comparison, distinguish it from fx2 features and prior fixed vote or calibration screens, and define one falsifiable mechanism with affordable costs on both sides and fresh evaluation criteria, or stop if unsupported. No implementation or dataset scoring during the review.",
+  "baseline": "e6762463751c6315f31f917bde6a8ac7a9d3b3a6",
+  "evidence": [
+    {
+      "path": "research/experiments/postprefix-vote-residual-screen-inputs.json",
+      "bytes": 6450,
+      "sha256": "0c7b0ce7fbc4e5ae33e7136b831364eeacef2c847750d966eadcdb1ae17af9be"
+    },
+    {
+      "path": "research/experiments/postprefix-vote-residual-screen-scores.json",
+      "bytes": 10333,
+      "sha256": "72c5975751ac8cc885e53bb7ebc72ff90b37aa151d1d6b5efceb40c60e2b4627"
+    }
+  ],
+  "trial": "build/wt-integration/postprefix-vote-residual-screen-E9EsSmVK",
+  "local_receipts": [
+    {
+      "path": "build/wt-integration/postprefix-vote-residual-screen-E9EsSmVK/preflight.json",
+      "bytes": 134,
+      "sha256": "a20766f9a468db14bfbea55b9c8ba08f1426945ae5f61249f5714c6c9e1d6be5"
+    },
+    {
+      "path": "build/wt-integration/postprefix-vote-residual-screen-E9EsSmVK/isolation.json",
+      "bytes": 4650,
+      "sha256": "1590003bed0e93c8eb5e6cab4469cb1466419f5df81cb089d05cb408eec972cb"
+    },
+    {
+      "path": "build/wt-integration/postprefix-vote-residual-screen-E9EsSmVK/validation.json",
+      "bytes": 11353,
+      "sha256": "471106a46ae1296caae4b4f51d402fc87e81fe7402f196efdfc4d7d2061d1c62"
+    },
+    {
+      "path": "build/wt-integration/postprefix-vote-residual-screen-E9EsSmVK/semantics.json",
+      "bytes": 5549,
+      "sha256": "3fd78d6eea739cf6b2b2f351a77bf8c27a27aa847bd27a91ee86d3d0909f8307"
+    },
+    {
+      "path": "build/wt-integration/postprefix-vote-residual-screen-E9EsSmVK/controls.json",
+      "bytes": 6191,
+      "sha256": "5530d05a7114054b5c95b7e48e2fc435f4d3ca28e9848ba0cb9d3195b482bbbc"
+    },
+    {
+      "path": "build/wt-integration/postprefix-vote-residual-screen-E9EsSmVK/synthetic.json",
+      "bytes": 5232,
+      "sha256": "224eb74ea9aebc2b707e91ed70e2ea015136747ae18ea204b16efdb36e6fefb8"
+    },
+    {
+      "path": "build/wt-integration/postprefix-vote-residual-screen-E9EsSmVK/replay.json",
+      "bytes": 12302,
+      "sha256": "d51364af6a0440bd6b521b2230b26a5148d64945385c0736e5848f156a393daf"
+    }
+  ],
+  "windows": [
+    {
+      "start": 65536,
+      "end": 131072,
+      "bits": 524288,
+      "checked_bytes": 256,
+      "eligible_bytes": 11472,
+      "eligible_bits": 89967,
+      "disagreements": 734,
+      "corrected": 54,
+      "spoiled": 680,
+      "disagreement_loss_bits": 155.18212052395094,
+      "incumbent_bits": 42251.659937502554,
+      "blended_bits": 42257.96093396148,
+      "gain_bits": -6.300996458927726,
+      "ideal_bytes": -0.7876245573659657,
+      "positive_quarters": 0
+    },
+    {
+      "start": 131072,
+      "end": 196608,
+      "bits": 524288,
+      "checked_bytes": 256,
+      "eligible_bytes": 11437,
+      "eligible_bits": 89428,
+      "disagreements": 828,
+      "corrected": 60,
+      "spoiled": 768,
+      "disagreement_loss_bits": 166.00993890588208,
+      "incumbent_bits": 37423.982145697155,
+      "blended_bits": 37431.85666483668,
+      "gain_bits": -7.874519139523056,
+      "ideal_bytes": -0.984314892440382,
+      "positive_quarters": 0
+    }
+  ],
+  "resources": {
+    "phase_names": [
+      "identity",
+      "semantics",
+      "single_replay_and_controls",
+      "report",
+      "receipt_checks"
+    ],
+    "elapsed_s": [
+      85,
+      106,
+      175,
+      98,
+      2
+    ],
+    "total_s_through_receipt_checks": 466,
+    "trial_allocated_bytes": 69632,
+    "max_measured_scope_peak_bytes": 410247168,
+    "max_measured_scope_swap_bytes": 0,
+    "overall_peak_bytes": null
+  },
+  "scored_replays": 1,
+  "codec_runs": 0,
+  "full_replays": 0,
+  "measured_savings": null,
+  "optional_workers": 0,
+  "parent_usage": null
+}

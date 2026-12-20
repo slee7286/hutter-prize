@@ -1,0 +1,59 @@
+{
+  "model": "gpt-6.3-astra",
+  "usage": {
+    "input": 12612,
+    "output": 1233,
+    "total": 13845,
+    "cache_read": 8054,
+    "cache_write": 0
+  },
+  "queries": [
+    {
+      "query": "Hutter Prize fx2 FXCM GitHub match model mixer source code",
+      "urls": [
+        "https://github.com/kaitz/fx2-cmix",
+        "https://github.com/kaitz/fx2-cmix/blob/main/README.md"
+      ]
+    },
+    {
+      "query": "lossless text compression PAQ context mixing ablation adding LSTM to context mixer cmix prediction errors paper experiments",
+      "urls": [
+        "https://arxiv.org/html/2602.19626v1",
+        "https://arxiv.org/html/2602.19626v2"
+      ]
+    }
+  ],
+  "proposal": {
+    "study": "relative-regret-signal-audit",
+    "ranked": [
+      {
+        "title": "Audit causal expert-relative regret as a distinct mixer input",
+        "why": "A bounded source and primary-evidence review can establish whether recent comparative prediction errors identify useful expert specialization beyond fx2's existing adaptive mixing. It addresses the failed vote's 1,448 spoiled versus 114 corrected decisions without retuning it. Net charged savings are unknown; a small shared-state mechanism could have low overhead, but nothing establishes the 877,646 B gap is reachable. The main false-positive risk is mistaking existing mixer adaptation for novelty."
+      },
+      {
+        "title": "Audit fresh continuous-window acquisition feasibility",
+        "why": "The verified donor extension establishes a working acquisition method, but not affordable access to representative later windows. A resource and provenance audit would reduce evaluation uncertainty at low cost, with zero direct charged savings. Rank it second because fresh records cannot rescue an unsupported mechanism, and adjacent windows risk misleading generalization."
+      },
+      {
+        "title": "Review compressed metadata redundancy across the kept pair",
+        "why": "A source-only inventory could identify genuinely duplicated charged information without codec execution. The measured 1,862 B packed11 gain supports a smaller-margin objective, not gap closure. Adjacent deltas lost 8,329 B, front coding lost 13,935 B per copy, and split tables cost more than they saved. Without evidence of removable compressed duplication, plausible net savings remain unquantified and double-counting risk is high."
+      }
+    ],
+    "lead": "https://github.com/kaitz/fx2-cmix",
+    "relevance": "The search identifies a candidate primary implementation. Check its correspondence to the pinned build, expert outputs, mixer contexts, error feedback and update ordering. The alternative Nacrith search hits suggest ensemble comparisons, but their snippets do not establish a controlled incremental benefit from relative regret. Require primary evidence rather than treating aggregate compression rankings as an ablation.",
+    "control": "Freeze packed11 at 3,358,588 B compressor plus 96,939,482 B self-extractor, total 100,298,070 B, against repaired control 100,299,932 B and target 99,420,424 B before options. Pin the original 37 B header, donor, invocation, preprocessing, pretraining, weights and source identity from continuous-donor-extension-gate-capture.json. Treat the independent 65,536 B native intermediate prefix and the two previously scored windows [65536,131072) and [131072,196608) as historical controls only. Exclude the guard [196608,200704). Neither old window is fresh evidence.",
+    "test": "Conduct one read-only evidence audit. 1. Spend 8 minutes mapping two existing independently available pre-update expert predictions through the pinned fx2 source to the final mixer, including every error-derived input and adaptive update. Record source locations and independently cross-check encoder and decoder ordering. 2. Spend 10 minutes checking primary experimental evidence for one mechanism: the signed difference between two experts' cumulative log losses over the preceding 256 completed bits, supplied as an additional mixer context before the next bit. Require a matched strong-mixer comparison isolating comparative error history rather than extra experts, model capacity or final probability calibration. 3. Spend 7 minutes tracing whether fx2 already computes an equivalent signal, whether both predictions exist without extra inference, and whether deterministic bounded state and arithmetic are feasible on both sides. Price the history buffer, counters, additional mixer state and potential duplicated executable costs separately; retain unknown compiled costs as unknown. 4. Spend 5 minutes recording a decision and a prospective matched test specification: unchanged incumbent, equal-capacity constant-context control and relative-regret context, identical continuous history and coding grid, two untouched nonoverlapping 65,536 B intermediate windows beginning no earlier than 200704, independent native-reference and bidirectional alignment checks before scoring, and improvement against both controls in each window and at least six of eight quarters. Do not implement, acquire records, score data or run codecs.",
+    "budget": 30,
+    "pass": "Require all of the following: one traceable primary matched comparison showing positive incremental compression or log-loss improvement over a strong context mixer attributable to comparative error history; pinned source evidence that the proposed signal is not already supplied equivalently; two causal expert outputs available identically on both sides; and a bounded design requiring no extra expert inference, at most 1 MiB additional state per direction and no transmitted predictor history. Pass admits only a separate fresh-window feasibility decision, not an experiment or savings claim.",
+    "fail": "Reject this mechanism if the pinned source establishes equivalent existing conditioning, the necessary expert outputs require unavailable future information, or a directly matched primary ablation shows no incremental benefit. If rejected, prioritize fresh-window feasibility only when another distinct supported signal exists; otherwise retain the pair and consider the smaller-margin metadata audit. Do not revive the fixed vote.",
+    "stop": "Block as inconclusive if source identity, independent ordering checks, a relevant controlled primary comparison or bounded resource accounting cannot be established within 30 minutes. Cross-compressor rankings, snippets and unmatched architecture changes do not qualify. No implementation, dataset scoring, acquisition or full run. Hard limits are one CPU, 8500 MiB RAM, no swap, 5 GB scratch, offline isolated codecs and 240 seconds per codec phase; this audit authorizes zero codec phases. Stop on any failed prerequisite rather than advancing to fresh evaluation."
+  },
+  "closed": "2026-12-20T09:38:49.540553+00:00",
+  "workers": [],
+  "planner_attempts": 1,
+  "evidence_bytes": 6895,
+  "result_sha256": "bf6a4cb8aa190806f18dc83f79d71886d0b6b5084467284cc69d8bcee564beeb",
+  "plan_sha256": "1366271d55e07edecc081003e6e4e9865720d056257a50beea839ce8a9674396",
+  "context_sha256": "6a644fbffce2c352e0da757b9dab9b962eb94c9cae4793f9cbf12c3e8b261b19",
+  "sources_sha256": "8596313d9f82fad60c3df0b7cabcc96bc9e2d359f4071ee20d9750ecbdd9de6c"
+}

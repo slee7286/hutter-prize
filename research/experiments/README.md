@@ -45,12 +45,13 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Continuous donor extension](continuous-donor-extension-gate.md) · [grade](continuous-donor-extension-gate-result.json) — **pass for acquisition**. Both later windows aligned on 1,048,576 bits. The isolated encoder matched 16,118 original body bytes without flushing, covering all 15,794 required. Early diagnostic only; no compression gain measured.
 
-[Post-prefix vote screen](postprefix-vote-residual-screen.md) — **registered**. Test one fixed 1% continuation vote against the recorded incumbent on both checked windows. No codec run.
+[Post-prefix vote screen](postprefix-vote-residual-screen.md) · [grade](postprefix-vote-residual-screen-result.json) — **fail**. The fixed 1% blend cost 6.301 and 7.875 ideal bits on the two checked windows. No quarter improved. Both disagreement floors and all controls passed. No codec run or release change.
 
 ## What not to repeat without new evidence
 
 | Hypothesis | Outcome | What would change the decision? |
 |---|---|---|
+| [Fixed continuation vote](postprefix-vote-residual-screen-scores.json) | Higher loss in all eight quarters; the vote was right on only 114 of 1,562 strict disagreements | A distinct causal signal supported by primary evidence and fresh evaluation, not a weight search on the same windows |
 | [Adjacent order deltas](order-deltas-result.json) | Reject: 8,329 B larger, one order copy | A lower **compressed** cost, not a shorter intermediate representation |
 | [Dictionary front coding](dictionary-front-coding.md) | Reject: 13,935 B larger per copy | A different mechanism with evidence after dictionary compression |
 | [Midpoint split](split11.md) | Reject: extra tables cost 2,137 B to save 291 B per copy | Show gain after pricing both tables and framing; no split-point fishing |
