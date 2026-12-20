@@ -1,0 +1,133 @@
+{
+  "study": "packed-eleven-exact-tensor-reuse-census",
+  "plan_sha256": "f24e8924c1d32b5c01b0b54480dbe917e7ab557bef7a74f70982c87d78e37a47",
+  "verdict": "reject",
+  "finding": "Reject exact whole-tensor reuse as a standalone fix. Both programs reconstructed all 434 entries and caught both negative controls. Only 43 two-byte BF16 scales repeat per model, with no constant fills or reusable matrices. Under fixed packed11 coding the unchanged matrices cap combined savings at 271,056 B even with free references, at least 606,590 B short. No release saving measured. The retained pair stays 877,646 B over target before options. Even eliminating all 722,926 B outside models and payload would miss by 154,720 B. Prefer a bounded review of primary academic papers before further experiments: compare causal long-range matching, retrieval and context mixing with the existing fx2 predictors. Identify one distinct, falsifiable idea for the 93,768,588 B payload with standalone one-CPU decoding and a plausible path to 0.936% plus overhead. Set source and time caps; no implementation or codec runs in the review.",
+  "evidence": [
+    {
+      "path": "research/experiments/packed-eleven-exact-tensor-reuse-census-inputs.json",
+      "bytes": 10073,
+      "sha256": "fb888afdb50567f499d3a432b9d3399bf35c2cfc2c5f09d70e61f061af48c60b"
+    },
+    {
+      "path": "research/experiments/packed-eleven-exact-tensor-reuse-census-classes.tsv",
+      "bytes": 30902,
+      "sha256": "68d07bf53ce0d17faac9454042618f4bcb703c96d36e0e923f4882fcd7065c91"
+    },
+    {
+      "path": "research/experiments/packed-eleven-exact-tensor-reuse-census-scan.json",
+      "bytes": 2396,
+      "sha256": "1b427ce9787436c333bc762b7f45e79ef4b3b56cb24eb3026dc2e393077316b4"
+    },
+    {
+      "path": "research/experiments/packed-eleven-exact-tensor-reuse-census-inverse.json",
+      "bytes": 3827,
+      "sha256": "93d93fe37c654750a6a5c4c4ea754757908b5f3a221c7722988ec602b2dd27c4"
+    },
+    {
+      "path": "research/experiments/packed-eleven-exact-tensor-reuse-census-costs.json",
+      "bytes": 4706,
+      "sha256": "d83867ec39e2a57eb38dac94f6d68d6b1bf03fdc501ce594f3ea5c96ff452bfb"
+    }
+  ],
+  "local_receipts": [
+    {
+      "path": "build/wt-integration/packed-eleven-exact-tensor-reuse-census-sqQysw0w/preflight.json",
+      "bytes": 142,
+      "sha256": "836dd4338be8da7e80c160311525bf5ae2e8625fcabc3365cc2698588e45b324"
+    },
+    {
+      "path": "build/wt-integration/packed-eleven-exact-tensor-reuse-census-sqQysw0w/commands.json",
+      "bytes": 47352,
+      "sha256": "e3e02af011da6cd5368c99f958e31db20b9f8560246489635ac66d062c5a1142"
+    },
+    {
+      "path": "build/wt-integration/packed-eleven-exact-tensor-reuse-census-sqQysw0w/instructions.json",
+      "bytes": 392,
+      "sha256": "4d7804c1a9f80827f5805868c03321ec41230029d9992c08be3b7fb11713400e"
+    }
+  ],
+  "baseline": "78d08a57a972dbbf65a2af9ee41eb4693c824abc",
+  "retained_pair": {
+    "cmix": 3358588,
+    "archive9": 96939482,
+    "roles": {
+      "code": 335008,
+      "dictionary": 200192,
+      "order": 187694,
+      "weights": 5806556,
+      "footer": 32,
+      "payload": 93768588
+    },
+    "machinery": 6529482,
+    "total": 100298070
+  },
+  "target_before_options": 99420424,
+  "prior_wire_digest": "1f8feb46994fca8275421a4593736f0121c1d4ff54f34ac222603b10ad19fa5d",
+  "per_model": {
+    "retain": {
+      "tensors": 389,
+      "canonical_bytes": 6034288,
+      "normalization_bytes": 2900494,
+      "int4_matrices": 111
+    },
+    "implicit": {
+      "tensors": 2,
+      "canonical_bytes": 33554432,
+      "normalization_bytes": 30,
+      "int4_matrices": 0
+    },
+    "copy": {
+      "tensors": 43,
+      "canonical_bytes": 86,
+      "normalization_bytes": 596,
+      "int4_matrices": 0
+    },
+    "fill": {
+      "tensors": 0,
+      "canonical_bytes": 0,
+      "normalization_bytes": 0,
+      "int4_matrices": 0
+    }
+  },
+  "reconstructed": {
+    "cmix": 434,
+    "archive9": 434
+  },
+  "both_negative_controls_per_program": true,
+  "scope": "Static upper bound on savings under fixed matrix coding, not a measured release delta.",
+  "costs": {
+    "required": 877646,
+    "free_reference_ceiling": 271056,
+    "minimum_shortfall": 606590,
+    "reference_bytes": 368,
+    "ceiling_after_explicit_references": 270688,
+    "nonmodel_nonpayload": 722926,
+    "shortfall_if_other_free": 154720,
+    "payload": 93768588,
+    "payload_percent_needed": 0.9359701566584323,
+    "model_percent_needed": 15.114742714958746
+  },
+  "measured_pair_saving": null,
+  "resource_receipt": {
+    "start_epoch": 1797752611,
+    "report_epoch": 1797753310,
+    "phase_elapsed_s": [
+      78,
+      279,
+      79,
+      216,
+      47
+    ],
+    "successful_scopes": 5,
+    "successful_scope_wall_s": 1.72542,
+    "successful_scope_max_peak_bytes": 166281216,
+    "trial_allocated_bytes": 61440
+  },
+  "codec_runs": 0,
+  "release_builds": 0,
+  "training_runs": 0,
+  "full_replays": 0,
+  "optional_workers": 0,
+  "parent_usage": null
+}

@@ -2,7 +2,7 @@
 
 **[Current proposal](next.md)** · [Completed plans and search decisions](experiments/archive/README.md) · [How to finish a study](agent-lab.md#finish-the-active-study-not-just-its-last-command)
 
-The [final checkpoint replay audit](experiments/packed-eleven-checkpoint-replay-gate.md) **rejected the documented route**. The extractor would need the decoded corpus to regenerate the model required for decoding. The two literal starting checkpoints would cost 47,698,302 B against a 4,928,910 B replacement budget. The retained pair remains 100,298,070 B, 877,646 B above target before options. Screen exact reuse within each model using the [434 measured tensor intervals](experiments/packed-eleven-causal-weight-context-screen-tensors.tsv). The two programs cannot share a file, and the rotary tables already have implicit values.
+The [exact tensor census](experiments/packed-eleven-exact-tensor-reuse-census.md) found 43 repeated two-byte scales per model, no constant fills and no reusable matrix. Even free references leave at least 606,590 B of the gap under fixed packed11 coding. The retained pair is unchanged. **Read the literature before running another experiment.** Look for a causal text predictor that adds something missing from the existing mixture, can be reproduced by the standalone decoder, and could plausibly save 0.936% of the payload after charges. An independent loader audit remains useful for smaller savings, not as a standalone solution.
 
 ## What we have
 

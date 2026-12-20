@@ -65,3 +65,9 @@ Only then did the grader load the original. In each program all 434 values match
 Even this generous ceiling is **271,056 B** for both programs, at least **606,590 B short**. The illustrative references cost 368 B together, lowering the ceiling to 270,688 B before other charges. None of these ceilings is a measured saving.
 
 Five read-only processes on a Ryzen 7 5700X3D used 1.72542 s total wall time with a maximum scoped peak of 166,281,216 B. The local trial occupied 61,440 B (`du -sB1`), plus at most one 256 MiB transient tmpfs. Its `commands.json` records the exact command and each JSON stdin in order, including the original study key and deadlines. `instructions.json` holds the local reference stream. Review and handoff operations are separate. Parent model usage is unknown.
+
+## Decision
+
+[Reject exact whole-tensor reuse as a standalone route](packed-eleven-exact-tensor-reuse-census-result.json). The absence of reusable matrices confirms the low-yield forecast. The bound rules out the target even before reference charges, not just for the illustrative bitmap. It does not rule out a different matrix coder or predictor. No codec run, build, training or full replay. Keep the 100,298,070 B pair unchanged, 877,646 B above target before options.
+
+The planned fallback, an independent loader and metadata audit, could help at the margin. But the [ownership ledger](../README.md#where-the-bytes-are) leaves only 722,926 B outside the models and payload. Even removing that entire category would miss by 154,720 B with those two components fixed. Before more implementation, compare primary papers on causal long-range matching and context mixing against the predictors already in the release. Look for a distinct mechanism the decoder can reproduce on one CPU, then specify one test that could falsify it. With no new overhead, the 93,768,588 B payload must shrink by 0.936%; any extra code, state shipped in the files or options raises that bar.
