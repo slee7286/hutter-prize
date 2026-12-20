@@ -20,3 +20,16 @@ Use read-only offline checks under `systemd-run --user --scope -p MemoryMax=8500
 The two diagnostic executables are both 454,952 B but have **different digests** as expected: one logs the final prediction. Do not pair the instrumented run with the uninstrumented inverse for resource claims. Both encodes match 5,830 settled donor bytes and the 5,831-byte flushed control. This checks the trace producer, not the trace contents. The unconfirmed first encoder exit remains excluded.
 
 Two audit setup errors were resolved before proceeding: the archive reader requires an absolute path, and the public capture appends `events` and `wait` to the raw report. Reconstructing those fields from the original child and wrapper files matched exactly. No identity or control was waived. Local command receipts use a read-only repository mount, private scratch, loopback only and CPU 0.
+
+## What was retained?
+
+[Inventory and source pins](fx2-intermediate-evidence-readiness-gate-inventory.json). The local scan covered 20,877 regular files by path and size. It did not follow 208 symlinks or read the 10 FIFOs. The baseline experiment tree was checked against Git (104 artifacts including 62 JSON files, plus the separately pinned ledger and native fixture). A second search across 605 build metadata files looked for the program, payload, fixture, build and trace digests. The path/size index agreed across scans. This covers the lab's authenticated inventory, not external storage or unidentifiable bytes without receipts.
+
+| Apparent evidence | What it establishes |
+|---|---|
+| Eleven 65,536 B build files | Hosted capture and copies of startup, alias, explicit and replay results. All refer to offset zero. The [explicit control](transformer-donor-prefix-result.json) without `.dict` is a different invocation. Empty mount points are not additional captures. |
+| Three files named `trace` | One final-grid prefix trace. The [other two](transformer-integration-predictive.json) contain 10,245 transformer rows on a synthetic 10,240 B fixture, not final probabilities for this stream. The [weight traces](packed-eleven-causal-weight-context-screen.md) describe tensor symbols, not payload bits. |
+| Four `.ready4cmix_decomp` files and one regular `payload.cmix.temp` | The former hold the compressed stream. The 585,808,988 B temporary file belongs to [STARLIT](starlit-order.md), not this transform. No regular file had the declared 586,459,020 B length. The raw corpus is not an intermediate. |
+| Upstream interior and prefix reports | In the local `build/reference-research` checkout, revision `2af3e5baaa5b043d578ea4e417f2d75de3a3adb0`, `research/typed-field-copy-20261122/results/interior1-v26.json` describes 1,048,576 B at offset 293,232,482. `prefix8-v26.json` describes 8,388,608 B from zero. Both explicitly say the prepared, trace and coded binaries were **not published**. Those named files are absent. Separate preparation and training receipts do not supply the missing bytes, predictor state or final grid. No assumption of build equivalence. |
+
+No authenticated later window with reconstructible history and a corresponding bit trace was retained. In particular, two receipt paths containing the trace digest refer to the same encoder run. The available control still needs an independent alignment check.

@@ -1,0 +1,197 @@
+{
+  "study": "fx2-intermediate-evidence-readiness-gate",
+  "plan_sha256": "e9c64303a87898e4a3571a7a42a0a7d8fdc57616bf51d6512bdbfb8e995be95c",
+  "baseline": "3318aa4872bd0b93fdaccab7f1163d9608670e5e",
+  "local_command_and_output": {
+    "path": "build/wt-integration/fx2-intermediate-evidence-readiness-gate-zljWxPZE/inventory-closure.json",
+    "bytes": 20317,
+    "sha256": "1ede78a5c683d207524c1065f7225c520ecef55fb1ed93c7efe48d973fcb0dd3"
+  },
+  "scope_peak_bytes": 27402240,
+  "swap_peak_bytes": 0,
+  "elapsed_s": 0.73688,
+  "scope": "Baseline experiment tree plus local build, research and data; identities from committed receipts, local names/sizes are discovery only.",
+  "trace_ranges_are": "Manifest coordinates before alignment checks; not inferred from file length.",
+  "local_checks": [
+    {
+      "path": "build/wt-integration/fx2-intermediate-evidence-readiness-gate-zljWxPZE/inventory.json",
+      "bytes": 30527,
+      "sha256": "35d1aa44a6f7e947a67c9b0a1d36f1b3a9eba7d6040052cda23bf517b154ff73"
+    },
+    {
+      "path": "build/wt-integration/fx2-intermediate-evidence-readiness-gate-zljWxPZE/candidates-summary.json",
+      "bytes": 19118,
+      "sha256": "1a28321ee4ab487690092f12b10cc93478588067f83625bd37f0e41dc6fa67d3"
+    },
+    {
+      "path": "build/wt-integration/fx2-intermediate-evidence-readiness-gate-zljWxPZE/crosslinks.json",
+      "bytes": 16789,
+      "sha256": "b939785b01a7a6ef22cf070d7cba50b659548feed3559847406b332a48b5ec15"
+    },
+    {
+      "path": "build/wt-integration/fx2-intermediate-evidence-readiness-gate-zljWxPZE/coverage.json",
+      "bytes": 16141,
+      "sha256": "1494d4667a95cabf4bb7711b6043d5a37c056a022a7a7715636ce7602511cf3c"
+    },
+    {
+      "path": "build/wt-integration/fx2-intermediate-evidence-readiness-gate-zljWxPZE/upstream.json",
+      "bytes": 24940,
+      "sha256": "0481f373135d94a8a538bbb4ceee3f6c70ac507e12659763049f98061d3690e5"
+    }
+  ],
+  "observations": {
+    "files": 20877,
+    "dirs": {
+      "research": 17,
+      "build": 2033,
+      "data": 1
+    },
+    "counts": {
+      "research": 179,
+      "build": 20696,
+      "data": 2
+    },
+    "excluded": {
+      "current": 3,
+      "__pycache__": 1,
+      ".git": 16
+    },
+    "symlinks": 208,
+    "other": [
+      "build/wt-integration/repaired-pair-4w3fj4ul/check-5slxp3lu/archive-start/.cmix.temp",
+      "build/wt-integration/repaired-pair-4w3fj4ul/check-5slxp3lu/compress-start/.intro",
+      "build/wt-integration/packed11-release-dco5pu5p/check-w80talk5/archive-start/.cmix.temp",
+      "build/wt-integration/packed11-release-dco5pu5p/check-w80talk5/compress-start/.intro",
+      "build/wt-integration/repaired-pair-idwsgdsz/check-aguyw_z4/explicit-alias/restored.cmix.temp",
+      "build/wt-integration/repaired-pair-idwsgdsz/check-aguyw_z4/explicit/restored.cmix.temp",
+      "build/wt-integration/repaired-pair-idwsgdsz/check-aguyw_z4/archive-start/.cmix.temp",
+      "build/wt-integration/repaired-pair-idwsgdsz/check-aguyw_z4/compress-start/.intro",
+      "build/wt-integration/repaired-pair-idwsgdsz/check-bfn7fz1h/archive-start/.cmix.temp",
+      "build/wt-integration/repaired-pair-idwsgdsz/check-bfn7fz1h/compress-start/.intro"
+    ],
+    "sorted_paths_sizes_sha256": "4dad197fe0891da6d3d150b174f1b26d65e90ac135a01999e4c81c4de87a7ca8",
+    "links_sha256": "a72c2680939e3518fe20d329845325a9877f7a1ce97ca12469abc185b14d9c44",
+    "artifact_index_sha256": "c52102500b947d0d09e2b6c886e04a90d34c04f59fc8508e84edaccdfd02e1c5",
+    "artifact_count": 104,
+    "artifact_types": {
+      ".md": 39,
+      ".json": 62,
+      ".bin": 1,
+      ".tsv": 2
+    },
+    "exact_full_length": [],
+    "baseline_ledger": {
+      "bytes": 8359,
+      "sha256": "4be3c69ee8a63e798787765b1670907d554d2c6ef075da0b111f73e99b30a090"
+    },
+    "hosted_native": {
+      "bytes": 65536,
+      "sha256": "9fbddcfcb1973957b92e2d5d1fe3c0d3f59fa11d1fbcc788224b166a141b000d"
+    },
+    "nonregular_type": "FIFO",
+    "regular_prefix_size_in_build": [
+      "build/hosted-47412271807/prefix.bin",
+      "donor-prefix-w9awl4sm/baseline/prefix.bin",
+      "donor-prefix-w9awl4sm/candidate/prefix.bin",
+      "donor-prefix-w9awl4sm/t-fixed/prefix.bin",
+      "encoder-control-TMRpgb0U/inverse/restored",
+      "encoder-control-TMRpgb0U/prefix",
+      "packed11-release-dco5pu5p/check-w80talk5/prefix.bin",
+      "repaired-pair-idwsgdsz/check-aguyw_z4/explicit-alias.bin",
+      "repaired-pair-idwsgdsz/check-aguyw_z4/explicit.bin",
+      "repaired-pair-idwsgdsz/check-aguyw_z4/prefix.bin",
+      "repaired-pair-idwsgdsz/check-bfn7fz1h/prefix.bin"
+    ],
+    "compressed_payload_names": [
+      "packed11-release-dco5pu5p/check-w80talk5/archive-start/.ready4cmix_decomp",
+      "repaired-pair-4w3fj4ul/check-5slxp3lu/archive-start/.ready4cmix_decomp",
+      "repaired-pair-idwsgdsz/check-aguyw_z4/archive-start/.ready4cmix_decomp",
+      "repaired-pair-idwsgdsz/check-bfn7fz1h/archive-start/.ready4cmix_decomp"
+    ],
+    "trace_filenames": [
+      "packed-eleven-confidence-screen-sTMsmcCz/trace/trace",
+      "predict-6bt9bren/baseline/trace",
+      "predict-6bt9bren/candidate/trace"
+    ],
+    "diagnostic_trace_files": [
+      "packed-eleven-confidence-screen-sTMsmcCz/trace/trace"
+    ],
+    "synthetic_trace_rows": 10245,
+    "synthetic_input_bytes": 10240,
+    "foreign_temp": {
+      "build/starlit-trial/on-encode/payload.cmix.temp": 585808988
+    },
+    "external_metadata_revision": "2af3e5baaa5b043d578ea4e417f2d75de3a3adb0",
+    "external_pins": {
+      "typed-field-copy-20261122/results/interior1-v26.json": {
+        "bytes": 5316,
+        "sha256": "00630215c18a4d29a21b3df525fbe5487a3d2061d2f8f09f16cc0714080f2b4b"
+      },
+      "typed-field-copy-20261122/results/prefix8-v26.json": {
+        "bytes": 5355,
+        "sha256": "9e19aefbabf77391a275d8f87035fb72c91212bef48b64ac8ee6c62d0a1ce24c"
+      },
+      "results/prepared-original-provenance.json": {
+        "bytes": 1686,
+        "sha256": "3cb2afc2004149bdec901b89c0c9d65f12c36c432537d6a7bb183ecba709eca8"
+      },
+      "results/causal-capture-terminal.json": {
+        "bytes": 11673,
+        "sha256": "b815e6aa9e5240ad5374a730b20022e3bdc10ec19930b857c0b892b04ef5b0bb"
+      },
+      "results/release-baseline-pairing.json": {
+        "bytes": 1940,
+        "sha256": "00c25294b160f6befb817c2a5a00801ed3de69dafc8320735e47a49bc9407ead"
+      },
+      "results/mixed-sample-exposure.json": {
+        "bytes": 393221,
+        "sha256": "b29d89c3a7aeb2da93ee8086acd136b7275b402c6433bfd704b89b40f6cd0deb"
+      }
+    },
+    "external_unpublished": [
+      {
+        "report": "typed-field-copy-20261122/results/interior1-v26.json",
+        "offset": 293232482,
+        "length": 1048576,
+        "binaries_published": false
+      },
+      {
+        "report": "typed-field-copy-20261122/results/prefix8-v26.json",
+        "offset": 0,
+        "length": 8388608,
+        "binaries_published": false
+      }
+    ],
+    "external_named_artifacts_present": [],
+    "build_metadata_scanned": 605,
+    "metadata_identity_hits": 20,
+    "metadata_with_trace_digest": [
+      "packed-eleven-confidence-screen-sTMsmcCz/measurement.json",
+      "packed-eleven-confidence-screen-sTMsmcCz/trace/measurement.json"
+    ],
+    "baseline_candidate_fields": [
+      "packed-eleven-causal-weight-context-screen-control.json",
+      "packed-eleven-causal-weight-context-screen-runs.json",
+      "packed-eleven-confidence-screen-capture.json",
+      "starlit-prediction.json",
+      "transformer-integration-predictive.json"
+    ],
+    "measurement_receipts": [
+      "encoder-control-TMRpgb0U/measurement.json",
+      "packed-eleven-confidence-screen-sTMsmcCz/build/measurement.json",
+      "packed-eleven-confidence-screen-sTMsmcCz/measurement.json",
+      "packed-eleven-confidence-screen-sTMsmcCz/trace/measurement.json",
+      "packed-eleven-exit-requalification-oE246baj/single-encode/measurement.json"
+    ],
+    "nonprefix_paired_captures": [],
+    "unique_local_trace_ranges_bits": [
+      [
+        0,
+        524288
+      ]
+    ],
+    "artifact_root_aliases": {
+      "build/wt-integration/": "stripped for integration paths"
+    }
+  }
+}
