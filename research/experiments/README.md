@@ -49,6 +49,8 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Relative loss as a mixer context](relative-regret-signal-audit.md) · [grade](relative-regret-signal-audit-result.json) · [nine primary works](relative-regret-signal-audit-papers.md) — **blocked**. Both forecasts are causal, but no matched comparison isolated the benefit of their recent loss difference. No codec run.
 
+[Second-layer update versus initialization](second-layer-update-confound-gate.md) — preregistered primary-paper and source audit only.
+
 ## What not to repeat without new evidence
 
 | Hypothesis | Outcome | What would change the decision? |
