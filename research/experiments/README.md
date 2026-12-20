@@ -31,6 +31,8 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Donor boundary audit](packed-eleven-donor-boundary-audit.md) · [grade](packed-eleven-donor-boundary-audit-result.json) — **pass**. Both research archives inherited all 93,768,588 donor payload bytes. Two independent maps agree. The existing 1,862 B advantage comes from 1,942 B less model data minus 80 B more code, not better corpus compression.
 
+[Release-data ownership](packed-eleven-release-data-ownership.md) — preregistered comparison of the physical assembly ledger with the inputs each native startup reads.
+
 ## What not to repeat without new evidence
 
 | Hypothesis | Outcome | What would change the decision? |
