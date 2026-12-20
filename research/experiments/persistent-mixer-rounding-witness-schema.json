@@ -1,0 +1,245 @@
+{
+  "study": "persistent-mixer-rounding-witness",
+  "plan_sha256": "7132eade1f668b73ae01b04d2c742e3de789107b21deb546d122921455ddf6cd",
+  "baseline": "6ad308eda7b23d507fc19716f9bab62908ead434",
+  "trial": "build/wt-integration/persistent-mixer-rounding-witness-VnlSmLPf",
+  "local": [
+    {
+      "path": "build/wt-integration/persistent-mixer-rounding-witness-VnlSmLPf/preflight.json",
+      "bytes": 136,
+      "sha256": "4ff6cb0731aa69b81fbb7f87d42495c98cfd63e85b84ab11aa56363d3dfa5e38"
+    },
+    {
+      "path": "build/wt-integration/persistent-mixer-rounding-witness-VnlSmLPf/check.py",
+      "bytes": 7597,
+      "sha256": "d91e751cf39aa245cf5376450fbc4e24905c737678ad14364d66c4828f538ee0"
+    },
+    {
+      "path": "build/wt-integration/persistent-mixer-rounding-witness-VnlSmLPf/command.json",
+      "bytes": 11343,
+      "sha256": "f4d4011ea6719f97d5e4ecd2faa094497a7e652331594c69a7268e1ceca2d68f"
+    }
+  ],
+  "pins": [
+    {
+      "path": "research/experiments/final-mixer-cold-start-falsification-identity.json",
+      "bytes": 5098,
+      "sha256": "96eda2b43eff90ca5d382eed6a0a020cc26a418faebfffbb141ca27736fbbc99"
+    },
+    {
+      "path": "research/experiments/continuous-donor-extension-gate-capture.json",
+      "bytes": 23385,
+      "sha256": "99b9f831c5edf2736c8b17c89fb3401e92953d8253157a7855f4df0b81c7b965"
+    },
+    {
+      "path": "research/experiments/continuous-donor-extension-gate-inputs.json",
+      "bytes": 7346,
+      "sha256": "a755477d4897afc4a8fce65751336a20d30c9e32a398f8f812c75021b36aab4a"
+    },
+    {
+      "path": "research/experiments/relative-regret-signal-audit-source.json",
+      "bytes": 4949,
+      "sha256": "07843420983ea0e47e010823eb804b91127ff803b1b7e8579e2bf3f862d006bf"
+    }
+  ],
+  "control": {
+    "programs": {
+      "cmix": {
+        "bytes": 3358588,
+        "sha256": "b939d4e7a09685b4ece522e1de3619429531d0ecf559d7b9ab3be1533fdc7833"
+      },
+      "archive9": {
+        "bytes": 96939482,
+        "sha256": "9be3266ab9da7fbd0094fc97fac10730ec99bff9fe7a74bfedddab2396fedf33"
+      }
+    },
+    "payload": {
+      "bytes": 93768588,
+      "sha256": "23790928a63e4a33c918176a09ff0f7b16a047c4f0d4a7bb491975930fd9d710"
+    },
+    "header": {
+      "bytes": 37,
+      "sha256": "3d204b7c20a7857c8e78203e4de529da8341b68edb1592091b716a9210cf8ff1"
+    },
+    "full_length": 586459020,
+    "dictionary": {
+      "bytes": 411996,
+      "sha256": "4c8568cca9343b9a6212477880f56f8efd162f8784224a25edd043097d36215a"
+    },
+    "weights": {
+      "bytes": 2903278,
+      "sha256": "9802a0e4e4deb00a761e435ba114e24dd284cd68b96ac6ad2281d92ab8b57877"
+    },
+    "native": {
+      "bytes": 65536,
+      "sha256": "9fbddcfcb1973957b92e2d5d1fe3c0d3f59fa11d1fbcc788224b166a141b000d"
+    },
+    "diagnostic": {
+      "bytes": 454984,
+      "sha256": "c0c3cd485a41f08bbf4c2e50ab9fdd8aa875bebc7367b16a9d943701490a5749"
+    },
+    "build": {
+      "revision": "83f2603f3f7751da5f429fd32669807eb8510494",
+      "patch": {
+        "bytes": 5311,
+        "sha256": "218b44248dd03b0e58b48cf267755a97c20d42088bbf75407f9226b91403e4b9"
+      },
+      "profile": {
+        "bytes": 107704,
+        "sha256": "a83989060f65b73608daa03549f9160626887a13cbbd6c52b85472796aa8fdb7"
+      },
+      "tools": {
+        "bin/clang++-17": "011362d67c1a55636e9e1fa8fb87705980ebe94037213686897e1dadba007e43",
+        "lib/x86_64-linux-gnu/libclang-cpp.so.17": "8c4b6176ffd20554f500933f6de133612ffa4f847514f6ab9567b6090cbe9abf",
+        "lib/x86_64-linux-gnu/libLLVM-17.so.1": "1882e545e086053923d4dabbe4523d13b2d1f78803b2420a27e09ce462c7fad0",
+        "lib/llvm-17/lib/LLVMgold.so": "e7702d124e5e618c9ded7d7aa451e767f38541a947a5f5c320b7a5d91ea3f9a8"
+      }
+    },
+    "build_command": [
+      "make",
+      "-j1",
+      "CFLAGS_DEFINES=-DSEED=923 -DUPDATE_LIMIT=3000 -include stdint.h",
+      "prof_use"
+    ],
+    "tracked_cpp_files": 121,
+    "different_cpp_files": [
+      "src/coder/decoder.cpp",
+      "src/coder/decoder.h",
+      "src/coder/encoder.cpp",
+      "src/coder/encoder.h",
+      "src/runner.cpp"
+    ],
+    "public_revision": "04c5806f99b9b0fa8572be8c8063b4324ec405de",
+    "public_mixer_matches": true
+  },
+  "sources": [
+    {
+      "path": "build/wt-integration/continuous-donor-extension-gate-4RyTqmWW/src/src/mixer/mixer.cpp",
+      "bytes": 2696,
+      "sha256": "6fb3e2df88429382452b4df6095b0604a7fe84953678b839e2ec0b01b8193a76"
+    },
+    {
+      "path": "build/wt-integration/continuous-donor-extension-gate-4RyTqmWW/src/src/mixer/mixer.h",
+      "bytes": 1161,
+      "sha256": "6a32194ad23ace57d66d0cb64b028698d405f0a3b56c53e20cd43f1fb284914e"
+    },
+    {
+      "path": "build/wt-integration/continuous-donor-extension-gate-4RyTqmWW/src/src/predictor.cpp",
+      "bytes": 27424,
+      "sha256": "0b79f43644daee942c9cb6da18fa464f0eb0185b6fc7ffc43cde703808fe537e"
+    },
+    {
+      "path": "build/wt-integration/continuous-donor-extension-gate-4RyTqmWW/src/src/runner.cpp",
+      "bytes": 47575,
+      "sha256": "a36ffe03711a0eefd778354cc3602c8f7b91905e054b7ef9747d197b29c97028"
+    },
+    {
+      "path": "build/wt-integration/continuous-donor-extension-gate-4RyTqmWW/src/src/coder/decoder.cpp",
+      "bytes": 924,
+      "sha256": "e1e9d83ef9c64d74df7aadaf5e84f0a185579a80eac90b76a3b6c49d7e0af745"
+    },
+    {
+      "path": "build/wt-integration/continuous-donor-extension-gate-4RyTqmWW/src/src/coder/encoder.cpp",
+      "bytes": 971,
+      "sha256": "b4de6bf6371165a9da3d4ba46dda6a030f6af07474740785d371eb4fe37aadc7"
+    },
+    {
+      "path": "research/tools/donor_extension.py",
+      "bytes": 1862,
+      "sha256": "5ecae750a7306ca491584618a18b8a07d69e541e8af4ed3a89b864e5f6efe313"
+    }
+  ],
+  "format": "Continuous intermediate at decode/restored. Each direction: records <IHB (absolute bit, grid denominator 65536, MSB-first label); counts (intermediate end, body end), both exclusive, header excluded.",
+  "row_bytes": 7,
+  "directions": {
+    "encode": {
+      "argv": [
+        "./codec",
+        "encode"
+      ],
+      "mounts": [
+        ".dict",
+        ".tfweights",
+        "codec",
+        "header",
+        "history",
+        "native",
+        "prior"
+      ],
+      "inventory": [
+        "allocations.json",
+        "body",
+        "child.status",
+        "command.json",
+        "counts",
+        "memory.events",
+        "phase.log",
+        "receipt.json",
+        "records",
+        "wait.json"
+      ],
+      "wrapper_exit": 0,
+      "child_exit": 0,
+      "size_only_full_records": 11239424,
+      "authenticated_prefix_records": 524288,
+      "prefix": {
+        "bytes": 3670016,
+        "sha256": "51905c7f8fdcc11331c0384aea17a1e68592c8f580e6c4a18e9c16273925a685"
+      },
+      "sidecar_operands": false
+    },
+    "decode": {
+      "argv": [
+        "./codec",
+        "decode"
+      ],
+      "mounts": [
+        ".dict",
+        ".tfweights",
+        "codec",
+        "native",
+        "prior",
+        "stream"
+      ],
+      "inventory": [
+        "allocations.json",
+        "child.status",
+        "command.json",
+        "counts",
+        "memory.events",
+        "phase.log",
+        "receipt.json",
+        "records",
+        "restored",
+        "wait.json"
+      ],
+      "wrapper_exit": 0,
+      "child_exit": 0,
+      "size_only_full_records": 11239424,
+      "authenticated_prefix_records": 524288,
+      "prefix": {
+        "bytes": 3670016,
+        "sha256": "51905c7f8fdcc11331c0384aea17a1e68592c8f580e6c4a18e9c16273925a685"
+      },
+      "sidecar_operands": false
+    }
+  },
+  "scope": {
+    "peak_bytes": 207851520,
+    "swap_peak_bytes": 0,
+    "elapsed_s": 0.4131
+  },
+  "gate": "archive schema only",
+  "observed_fields": [
+    "absolute bit index: uint32 LE",
+    "final coder grid: uint16 LE",
+    "MSB-first label: uint8"
+  ],
+  "absent_fields": [
+    "per-update layer, coefficient and step",
+    "old weight bits",
+    "attempted update operands (including stretched inputs and pre-SSE mixer state)",
+    "stored weight bits"
+  ],
+  "further_phases_run": false
+}
