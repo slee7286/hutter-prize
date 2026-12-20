@@ -2,7 +2,7 @@
 
 **[Current proposal](next.md)** · [Completed plans and search decisions](experiments/archive/README.md) · [How to finish a study](agent-lab.md#finish-the-active-study-not-just-its-last-command)
 
-The [evidence audit](experiments/fx2-intermediate-evidence-readiness-gate.md) found **no usable window beyond the prefix**. All 524,288 predictions aligned with the native prefix; a one-bit displacement and an altered reference were both caught. The upstream interior report did not include its binaries. The matched resource measurements cover only 65,536 bytes. Before testing the [weighted vote](experiments/causal-multimatch-novelty-gate.md), obtain independently checkable later intermediate bytes with continuous history, aligned incumbent probabilities and separate resource measurements for both directions. Do not repeat the inventory without new evidence. The retained pair is unchanged.
+The [continuous replay](experiments/continuous-donor-extension-gate.md) supplied **two checked windows beyond the native prefix**. The isolated encoder reproduced 16,118 original compressed bytes, covering all 15,794 needed through intermediate byte count 196,608. Both directions agreed on 1,048,576 predictions and labels across the two windows. Use the [retained capture](experiments/continuous-donor-extension-gate-capture.json) to test whether the [weighted vote](experiments/causal-multimatch-novelty-gate.md) addresses errors the incumbent still makes. Keep history from zero, score each window separately, and exclude the prefix and guard. These early windows establish neither a corpus-wide gain nor full-run resource headroom. The pair is unchanged.
 
 ## What we have
 

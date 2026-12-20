@@ -43,7 +43,7 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Intermediate evidence audit](fx2-intermediate-evidence-readiness-gate.md) · [grade](fx2-intermediate-evidence-readiness-gate-result.json) — **not ready**. All 524,288 prefix probabilities checked out and both negative controls were detected. Neither of the two required later windows was retained. Prefix resource margins do not establish whole-workload headroom. No codec run.
 
-[Continuous donor extension](continuous-donor-extension-gate.md) — **registered**. Check two later windows against settled donor bytes and aligned pre-update predictions without a history reset.
+[Continuous donor extension](continuous-donor-extension-gate.md) · [grade](continuous-donor-extension-gate-result.json) — **pass for acquisition**. Both later windows aligned on 1,048,576 bits. The isolated encoder matched 16,118 original body bytes without flushing, covering all 15,794 required. Early diagnostic only; no compression gain measured.
 
 ## What not to repeat without new evidence
 

@@ -1,0 +1,161 @@
+{
+  "study": "continuous-donor-extension-gate",
+  "plan_sha256": "f570ee553b879262d5e9f7b9a026027cbbee545f4fa04d66246732c75cace393",
+  "verdict": "pass",
+  "finding": "Acquisition passed, not a compression improvement. Original header and continuous state through 200,704 intermediate bytes. Both prefix checks passed; both isolated directions agree on all 1,048,576 position/grid/label records in [65536,131072) and [131072,196608). Matched 16,118 unflushed donor body bytes vs 15,794 required; changed donor byte, native reference and grid displacement detected. Decode/encode wall 49.137/48.331 s, peaks 5,836,800,000/5,748,932,608 B, no swap. Use continuous-donor-extension-gate-capture.json and research.tools.verify_extension without another codec run. Test the single causal-multimatch-novelty-gate design: exact 8-byte suffix, four newest continuations weighted 8:4:2:1, one slot per final byte pair, full-key check, update only after observation. Measure disagreement and incumbent residual loss on the two windows separately with continuous history from zero, no prefix or guard scoring. Freeze rules before scoring; avoid future labels, tuning or extrapolation. These early windows cannot prove representative coverage, full headroom or charged savings. Pair unchanged at 100,298,070 B, 877,646 B above target before options.",
+  "baseline": "ea4e881ca78d924b9fb37f406047a5bed57e4548",
+  "evidence": [
+    {
+      "path": "research/experiments/continuous-donor-extension-gate-inputs.json",
+      "bytes": 7346,
+      "sha256": "a755477d4897afc4a8fce65751336a20d30c9e32a398f8f812c75021b36aab4a"
+    },
+    {
+      "path": "research/experiments/continuous-donor-extension-gate-capture.json",
+      "bytes": 23385,
+      "sha256": "99b9f831c5edf2736c8b17c89fb3401e92953d8253157a7855f4df0b81c7b965"
+    }
+  ],
+  "trial": "build/wt-integration/continuous-donor-extension-gate-4RyTqmWW",
+  "local_receipts": [
+    {
+      "path": "build/wt-integration/continuous-donor-extension-gate-4RyTqmWW/preflight.json",
+      "bytes": 134,
+      "sha256": "dcdd7587a6f809598d31f56bed600b1fc9aaec6193f3d43b7159dcf7772ae6cf"
+    },
+    {
+      "path": "build/wt-integration/continuous-donor-extension-gate-4RyTqmWW/verify.json",
+      "bytes": 17911,
+      "sha256": "3700d93f64bedc65b42519a618fd78801e1bfb0cc63eea4ad6d0e10b3ae939d8"
+    },
+    {
+      "path": "build/wt-integration/continuous-donor-extension-gate-4RyTqmWW/outside-checks.json",
+      "bytes": 24380,
+      "sha256": "6349b8ba5311ef5b0d4a7888f15ddc88db95c2878ba5dc8db2fabe6499582ab8"
+    },
+    {
+      "path": "build/wt-integration/continuous-donor-extension-gate-4RyTqmWW/build/receipt.json",
+      "bytes": 3108,
+      "sha256": "37597e78b6c8f760fc3e2ae1b96bf231360a054029f2ab2e0558b4897dc5c3e0"
+    },
+    {
+      "path": "build/wt-integration/continuous-donor-extension-gate-4RyTqmWW/decode/receipt.json",
+      "bytes": 3874,
+      "sha256": "5d7447f28b137d689c08bd65d86782638d05de4580503b6a349414958420a5f0"
+    },
+    {
+      "path": "build/wt-integration/continuous-donor-extension-gate-4RyTqmWW/encode/receipt.json",
+      "bytes": 4008,
+      "sha256": "bf972beda4e8acb8a4878b72b74abb215a74f6307e47bf6fba993276bdf63e3c"
+    }
+  ],
+  "comparison": {
+    "spans": [
+      {
+        "start_byte": 0,
+        "end_byte": 65536,
+        "start_bit": 0,
+        "records": 524288,
+        "intermediate": {
+          "bytes": 65536,
+          "sha256": "9fbddcfcb1973957b92e2d5d1fe3c0d3f59fa11d1fbcc788224b166a141b000d"
+        },
+        "aligned_rows": {
+          "bytes": 3670016,
+          "sha256": "51905c7f8fdcc11331c0384aea17a1e68592c8f580e6c4a18e9c16273925a685"
+        }
+      },
+      {
+        "start_byte": 65536,
+        "end_byte": 131072,
+        "start_bit": 524288,
+        "records": 524288,
+        "intermediate": {
+          "bytes": 65536,
+          "sha256": "a0d6776c4c2d248c3f500b05e5960cc937f54714bae6f87875fa75ebe03c8986"
+        },
+        "aligned_rows": {
+          "bytes": 3670016,
+          "sha256": "155495a4b6ee5467673d50fd0829c473db0c277c3c8352ee6a3b05bc9bf54c21"
+        }
+      },
+      {
+        "start_byte": 131072,
+        "end_byte": 196608,
+        "start_bit": 1048576,
+        "records": 524288,
+        "intermediate": {
+          "bytes": 65536,
+          "sha256": "60f8b24096aa8de1794740aa35df78aa00332c05f4d4128250249f83ad2bc616"
+        },
+        "aligned_rows": {
+          "bytes": 3670016,
+          "sha256": "f65d512ebc095f4fa561fa4a3c168b46601990717fe71a83d177090b98560013"
+        }
+      },
+      {
+        "start_byte": 196608,
+        "end_byte": 200704,
+        "start_bit": 1572864,
+        "records": 32768,
+        "intermediate": {
+          "bytes": 4096,
+          "sha256": "3f3ddb98698691ac1584af0027952d51feacc0618a628730b8f4cea8991693e1"
+        },
+        "aligned_rows": {
+          "bytes": 229376,
+          "sha256": "e62eff78dbca172aa5d0dd91723d9ff156bc2e17ed2d50308903888fba62ca81"
+        }
+      }
+    ],
+    "aligned_later": 1048576,
+    "decoder_body_end": [
+      5834,
+      11116,
+      15794,
+      16122
+    ],
+    "encoder_body_end": [
+      5830,
+      11112,
+      15790,
+      16118
+    ],
+    "archive_body_offset": 3225621,
+    "required": 15794,
+    "compared": 16118,
+    "beyond_required": 324,
+    "rejected": "body offset 15793: donor 160, replay 161"
+  },
+  "resources": {
+    "phase_names": [
+      "identity_and_semantics",
+      "preparation",
+      "sequential_codecs",
+      "comparison_and_receipts"
+    ],
+    "elapsed_s": [
+      270,
+      284,
+      119,
+      285
+    ],
+    "total_s_to_grade": 958,
+    "wall_s": {
+      "decode": 49.137,
+      "encode": 48.331
+    },
+    "trial_allocated_bytes": 452202496,
+    "max_codec_scope_peak_bytes": 5836800000,
+    "max_codec_swap_peak_bytes": 0,
+    "overall_peak_bytes": null
+  },
+  "codec_runs": 2,
+  "full_replays": 0,
+  "admitted_windows": 2,
+  "guard_scored": false,
+  "candidate_tested": false,
+  "measured_savings": null,
+  "optional_workers": 0,
+  "parent_usage": null
+}
