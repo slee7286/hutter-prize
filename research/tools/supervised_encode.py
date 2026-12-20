@@ -54,6 +54,14 @@ def copy_output(directory, name, dest, limit):
 def outputs(phase):
     if phase == "build":
         return {"cmix": 1 << 20}
+    if phase in ("extend-decode", "extend-encode"):
+        from .donor_extension import ENDS, ROW
+
+        n = ENDS[-1]
+        limits = {"counts": 256, "records": n * 8 * ROW.size}
+        if phase == "extend-decode":
+            return dict(limits, restored=n)
+        return dict(limits, body=3 * n)
     need(phase in ("encode", "trace"), "unknown phase")
     limits = {"counts": 128, "body": 65536}
     if phase == "trace":

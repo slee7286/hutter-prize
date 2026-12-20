@@ -13,6 +13,9 @@ class Extraction(unittest.TestCase):
         self.assertEqual(outputs("encode"), {"counts": 128, "body": 65536})
         self.assertEqual(outputs("trace"), dict(outputs("encode"), trace=1048576))
         self.assertEqual(outputs("build"), {"cmix": 1048576})
+        both = {"counts": 256, "records": 200704 * 8 * 7}
+        self.assertEqual(outputs("extend-decode"), dict(both, restored=200704))
+        self.assertEqual(outputs("extend-encode"), dict(both, body=200704 * 3))
         with self.assertRaises(ValueError):
             outputs("other")
 
