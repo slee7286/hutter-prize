@@ -43,6 +43,27 @@ Locations below refer to the retained derivative under `src/`, not the upstream 
 
 The [primary evidence review](relative-regret-signal-audit-papers.md) found a close mathematical analogue in cumulative likelihood weighting and a strong PAQ comparison of second-layer optimizers. Neither tests the extra context. No matched comparison in either direction was identified in the bounded search. This is a missing prerequisite, not a zero effect. Stop short of any new data or evaluation.
 
+## Is the signal already there? What would it cost?
+
+The distinction is **which expert was more surprised**, not whether the mixture was surprised. Holding a mixture probability fixed while swapping A and B can reverse their relative losses. A single mixture error cannot distinguish those cases. The outer gradient does contain each input multiplied by an error, so it can learn related behavior. But neither its update nor the FXCM flags subtract the contribution exactly 256 bits old. Tracing all outer selectors back to their writers and the transformer loss counter forward to its print site found no explicit equivalent. This does not establish new predictive information.
+
+One bounded design, on paper only:
+
+- Define D before bit t as the sum of A's base-two losses minus B's on the preceding 256 completed **coded** bits. Use the sign of D as a three-way context. Map each raw forecast separately with `coder/encoder.cpp:10–12` (not the 4094 multiplier at `predictor.cpp:369–371`). Require finite values in the unit interval. For grid g, the observed integer mass is g for one and 65536 − g for zero. Include startup's literal cached B and piece fallbacks; use the tie context until 256 labels, then slide continuously. Neither pretraining nor future labels enter the history.
+- No floating log or lookup table is necessary for this context. D equals log2(product of B masses / product of A masses); the denominators cancel. Compare the two positive integer products exactly. Start each at one. Save the current grids, select and **latch** the row before the split. Train that row on the revealed label before replacing it for the next prediction. When full, divide out the oldest factors exactly (require zero remainder), then multiply in the new ones. Never multiply first at full capacity. Each product is below 2^4096. With 32-bit limbs, a carry or long-division remainder below 65,535 makes the widest intermediate at most 281,470,681,743,359, safe in unsigned 64 bits.
+- Leave all existing expert and mixer inputs in place. Add one two-input correction to the second-layer logit before the sigmoid (`predictor.cpp:497–502`). Use the existing stretched A and B ports and zero-initialized weights. Train only the selected pair by subtracting 0.0003 times the combined pre-SSE probability error times the corresponding input; retain incumbent learner updates, SSE and override rules. Use the same pinned floating arithmetic and operation order in both directions; require trace equality, not a portability assumption. This is a context, not a hard switch to the last winner.
+
+| Extra fixed storage per direction | Bytes |
+|---|---:|
+| 256 pairs of unsigned 16-bit observed masses | 1,024 |
+| Two products, each 128 unsigned 32-bit limbs | 1,024 |
+| Four 32-bit words for cursor, fill, latched row and packed pending grids | 16 |
+| Three rows of two 32-bit weights, no hash map | 24 |
+| Allowance for scalar temporaries and saved update values | 64 |
+| **Specified working storage** | **2,152** |
+
+This is below 1 MiB, not a compiled memory or throughput result. The ring reconstructs identically from the stream; no predictor history or new model needs transmission. The straightforward fixed-width version would visit 512 limbs per full update plus up to 128 for comparison. At the header's 4,691,672,160 bits that could mean 1,201,068,007,424 limb division steps after warm-up. A small buffer does **not** make this cheap. No speed claim or full replay follows. Reprice packed compressor and self-extractor separately: both must carry the logic. Their compressed program deltas, any options, stack overhead, actual payload change and net saving are unknown. Do not charge runtime state as archive bytes or count unknown code as free.
+
 ## Sources
 
 [1] https://raw.githubusercontent.com/kaitz/fx2-cmix/04c5806f99b9b0fa8572be8c8063b4324ec405de/src/predictor.cpp
