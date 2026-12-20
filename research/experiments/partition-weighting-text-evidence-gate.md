@@ -15,3 +15,7 @@ Freeze [source and build pins](persistent-mixer-rounding-witness-schema.json) (`
 5. **4 min:** pass only for strictly positive aggregate savings on at least one eligible comparison, a distinct causal mechanism and plausible resources. Reject a nonpositive matched aggregate, an existing equivalent or unavoidable excess memory. Otherwise block at the first missing prerequisite; do not substitute another study.
 
 One integrator, no optional workers. One CPU (Ryzen 7 5700X3D, CPU 0), 8,500 MiB, no swap, 5 GB additional scratch, 30 min maximum. Public document retrieval only; offline read-only source checks. No codec, instrumentation, scoring or full replay. Git checkpoints and post-grade search are separate administrative steps.
+
+## Evidence
+
+The [checked table](partition-weighting-text-evidence-gate-paper.md) and [extraction record](partition-weighting-text-evidence-gate-evidence.json) distinguish printed rates from file sizes. I checked the PDF layout against an independent ordering of word coordinates and the rendered table using Poppler. The trial retains retrieval, extraction, verification and parsing commands in `analysis.json`.

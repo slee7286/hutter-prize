@@ -1,0 +1,339 @@
+{
+  "study": "partition-weighting-text-evidence-gate",
+  "plan_sha256": "e5ab4415d72932eea1eb39022fd2f2f1386542a0e591820cba90d640c3a7b4d7",
+  "baseline": "9830dd4687238a365a6c8d8ed6049c130e89ae8b",
+  "trial": "build/wt-integration/partition-weighting-text-evidence-gate-xpDPHQuo",
+  "source": {
+    "title": "Partition Tree Weighting",
+    "version": "arXiv:1211.0587v2",
+    "date": "2012-11-21",
+    "accessed_utc": "2026-12-20",
+    "urls": [
+      "https://arxiv.org/pdf/1211.0587",
+      "https://arxiv.org/pdf/1211.0587v2"
+    ],
+    "responses": [
+      "200 https://arxiv.org/pdf/1211.0587 application/pdf 386700",
+      "200 https://arxiv.org/pdf/1211.0587v2 application/pdf 386700"
+    ],
+    "distinct_pdfs": 1,
+    "pages": 14,
+    "comparison": "Section 4, Table 1, PDF p. 9",
+    "algorithm": "Sections 3.2–3.3, pp. 4–5; Theorem 2, p. 7",
+    "excluded": "Section 4, pp. 8–9, Figure 3: synthetic binary data"
+  },
+  "local": [
+    {
+      "path": "build/wt-integration/partition-weighting-text-evidence-gate-xpDPHQuo/preflight.json",
+      "bytes": 141,
+      "sha256": "a43219d0e656872166867aa9541d715d8364c41265c74fa988d1ea0c3203f1b2"
+    },
+    {
+      "path": "build/wt-integration/partition-weighting-text-evidence-gate-xpDPHQuo/paper.pdf",
+      "bytes": 386700,
+      "sha256": "0eb18576464b7163808a7fbe26bcb3020e85810e4eedf31af02f00e20973d3fe"
+    },
+    {
+      "path": "build/wt-integration/partition-weighting-text-evidence-gate-xpDPHQuo/v2.pdf",
+      "bytes": 386700,
+      "sha256": "0eb18576464b7163808a7fbe26bcb3020e85810e4eedf31af02f00e20973d3fe"
+    },
+    {
+      "path": "build/wt-integration/partition-weighting-text-evidence-gate-xpDPHQuo/paper.txt",
+      "bytes": 37061,
+      "sha256": "3a42da85fc63b8998fa549549738db1b2485adc1b8deb9057519f8675e42a449"
+    },
+    {
+      "path": "build/wt-integration/partition-weighting-text-evidence-gate-xpDPHQuo/layout.txt",
+      "bytes": 49975,
+      "sha256": "851fabcba7682bdc5bd9f1909b964eb9ffe23624df8947c9b400d56ce7876f5d"
+    },
+    {
+      "path": "build/wt-integration/partition-weighting-text-evidence-gate-xpDPHQuo/table.html",
+      "bytes": 55092,
+      "sha256": "db1108ddaef49f542157ff6ac9fc6cce02243556d3a0b259bfb332d2375c557f"
+    },
+    {
+      "path": "build/wt-integration/partition-weighting-text-evidence-gate-xpDPHQuo/p9.png",
+      "bytes": 118049,
+      "sha256": "c9e6c37a2e4993f7c6a4d45d77a3213eddd66564ca46451f8478265e118e0573"
+    },
+    {
+      "path": "build/wt-integration/partition-weighting-text-evidence-gate-xpDPHQuo/analysis.json",
+      "bytes": 8347,
+      "sha256": "311575856cf20fdc2a031e8916895c99d2da70c895d9a27c8ea42da3ba7b0048"
+    },
+    {
+      "path": "build/wt-integration/partition-weighting-text-evidence-gate-xpDPHQuo/ledger.json",
+      "bytes": 1297,
+      "sha256": "c2286e5290532b09e65e3ba22a1911903859311ed7acc4592f7fc07cd8e39086"
+    }
+  ],
+  "control": {
+    "pins": [
+      {
+        "path": "research/experiments/persistent-mixer-rounding-witness-schema.json",
+        "bytes": 7967,
+        "sha256": "1aab4e7a687cb1be16f6858a2b0787afcbd6667719392a5d0886063bea8b736f"
+      },
+      {
+        "path": "research/experiments/final-mixer-cold-start-falsification-identity.json",
+        "bytes": 5098,
+        "sha256": "96eda2b43eff90ca5d382eed6a0a020cc26a418faebfffbb141ca27736fbbc99"
+      },
+      {
+        "path": "research/experiments/continuous-donor-extension-gate-capture.json",
+        "bytes": 23385,
+        "sha256": "99b9f831c5edf2736c8b17c89fb3401e92953d8253157a7855f4df0b81c7b965"
+      },
+      {
+        "path": "research/experiments/continuous-donor-extension-gate-inputs.json",
+        "bytes": 7346,
+        "sha256": "a755477d4897afc4a8fce65751336a20d30c9e32a398f8f812c75021b36aab4a"
+      }
+    ],
+    "programs": {
+      "cmix": {
+        "bytes": 3358588,
+        "sha256": "b939d4e7a09685b4ece522e1de3619429531d0ecf559d7b9ab3be1533fdc7833"
+      },
+      "archive9": {
+        "bytes": 96939482,
+        "sha256": "9be3266ab9da7fbd0094fc97fac10730ec99bff9fe7a74bfedddab2396fedf33"
+      }
+    },
+    "build": [
+      "make",
+      "-j1",
+      "CFLAGS_DEFINES=-DSEED=923 -DUPDATE_LIMIT=3000 -include stdint.h",
+      "prof_use"
+    ],
+    "header": {
+      "bytes": 37,
+      "sha256": "3d204b7c20a7857c8e78203e4de529da8341b68edb1592091b716a9210cf8ff1"
+    },
+    "weights": {
+      "bytes": 2903278,
+      "sha256": "9802a0e4e4deb00a761e435ba114e24dd284cd68b96ac6ad2281d92ab8b57877"
+    },
+    "dictionary": {
+      "bytes": 411996,
+      "sha256": "4c8568cca9343b9a6212477880f56f8efd162f8784224a25edd043097d36215a"
+    },
+    "native": {
+      "bytes": 65536,
+      "sha256": "9fbddcfcb1973957b92e2d5d1fe3c0d3f59fa11d1fbcc788224b166a141b000d"
+    },
+    "payload": {
+      "bytes": 93768588,
+      "sha256": "23790928a63e4a33c918176a09ff0f7b16a047c4f0d4a7bb491975930fd9d710"
+    },
+    "argv": {
+      "encode": [
+        "./codec",
+        "encode"
+      ],
+      "decode": [
+        "./codec",
+        "decode"
+      ]
+    },
+    "history": {
+      "bytes": 200704,
+      "sha256": "22f0f1a0a1a3c575d508c7eec51a662200adcdc4dbbbe13d8ef112a29f2b5595"
+    },
+    "peak": 207564800,
+    "swap": 0
+  },
+  "method": "All five rows extracted by layout, checked against PDF word coordinates and rendered Table 1. PTW-KT compared to KT in 48-bit CTS at printed precision. Exclude only the four non-text files named in the paragraph following the table. Do not sum rates or impute output bytes.",
+  "table": {
+    "displayed_average_bits_per_byte": {
+      "DEC-KT": {
+        "bib": "1.78",
+        "book1": "2.18",
+        "book2": "1.88",
+        "geo": "4.30",
+        "news": "2.31",
+        "obj1": "3.67",
+        "obj2": "2.31",
+        "paper1": "2.25",
+        "paper2": "2.20",
+        "paper3": "2.45",
+        "paper4": "2.75",
+        "paper5": "2.87",
+        "paper6": "2.33",
+        "pic": "0.78",
+        "progc": "2.28",
+        "progl": "1.60",
+        "progp": "1.62",
+        "trans": "1.36"
+      },
+      "KT": {
+        "bib": "1.79",
+        "book1": "2.17",
+        "book2": "1.89",
+        "geo": "4.38",
+        "news": "2.32",
+        "obj1": "3.73",
+        "obj2": "2.39",
+        "paper1": "2.25",
+        "paper2": "2.20",
+        "paper3": "2.45",
+        "paper4": "2.76",
+        "paper5": "2.89",
+        "paper6": "2.34",
+        "pic": "0.79",
+        "progc": "2.30",
+        "progl": "1.61",
+        "progp": "1.64",
+        "trans": "1.37"
+      },
+      "LAD": {
+        "bib": "2.70",
+        "book1": "2.60",
+        "book2": "2.46",
+        "geo": "4.37",
+        "news": "3.14",
+        "obj1": "4.52",
+        "obj2": "3.07",
+        "paper1": "3.33",
+        "paper2": "3.03",
+        "paper3": "3.41",
+        "paper4": "3.87",
+        "paper5": "4.04",
+        "paper6": "3.45",
+        "pic": "0.80",
+        "progc": "3.42",
+        "progl": "2.49",
+        "progp": "2.65",
+        "trans": "2.66"
+      },
+      "VCW(5)": {
+        "bib": "2.32",
+        "book1": "2.41",
+        "book2": "2.19",
+        "geo": "4.27",
+        "news": "2.80",
+        "obj1": "4.13",
+        "obj2": "2.72",
+        "paper1": "2.90",
+        "paper2": "2.69",
+        "paper3": "3.02",
+        "paper4": "3.43",
+        "paper5": "3.56",
+        "paper6": "3.00",
+        "pic": "0.78",
+        "progc": "2.95",
+        "progl": "2.11",
+        "progp": "2.22",
+        "trans": "2.16"
+      },
+      "PTW-KT": {
+        "bib": "1.77",
+        "book1": "2.17",
+        "book2": "1.87",
+        "geo": "4.20",
+        "news": "2.31",
+        "obj1": "3.64",
+        "obj2": "2.25",
+        "paper1": "2.25",
+        "paper2": "2.20",
+        "paper3": "2.45",
+        "paper4": "2.75",
+        "paper5": "2.88",
+        "paper6": "2.33",
+        "pic": "0.77",
+        "progc": "2.29",
+        "progl": "1.59",
+        "progp": "1.61",
+        "trans": "1.35"
+      }
+    },
+    "all_vs_KT": {
+      "lower": [
+        "bib",
+        "book2",
+        "geo",
+        "news",
+        "obj1",
+        "obj2",
+        "paper4",
+        "paper5",
+        "paper6",
+        "pic",
+        "progc",
+        "progl",
+        "progp",
+        "trans"
+      ],
+      "tie": [
+        "book1",
+        "paper1",
+        "paper2",
+        "paper3"
+      ],
+      "higher": []
+    },
+    "text_candidates_vs_KT": {
+      "lower": [
+        "bib",
+        "book2",
+        "news",
+        "paper4",
+        "paper5",
+        "paper6",
+        "progc",
+        "progl",
+        "progp",
+        "trans"
+      ],
+      "tie": [
+        "book1",
+        "paper1",
+        "paper2",
+        "paper3"
+      ],
+      "higher": []
+    },
+    "other_vs_KT": {
+      "lower": [
+        "geo",
+        "obj1",
+        "obj2",
+        "pic"
+      ],
+      "tie": [],
+      "higher": []
+    },
+    "decay_not_control": {
+      "lower": [
+        "bib",
+        "book1",
+        "book2",
+        "progl",
+        "progp",
+        "trans"
+      ],
+      "tie": [
+        "news",
+        "paper1",
+        "paper2",
+        "paper3",
+        "paper4",
+        "paper6"
+      ],
+      "higher": [
+        "paper5",
+        "progc"
+      ]
+    }
+  },
+  "unresolved": [
+    "exact input lengths and order",
+    "uninterrupted versus reset state and matched initialization",
+    "preprocessing, chosen PTW horizon and side information",
+    "actual output coder, termination, padding and exact emitted lengths"
+  ],
+  "eligible_coded_comparisons": [],
+  "measured_saving_bytes": null
+}
