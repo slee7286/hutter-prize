@@ -1,0 +1,234 @@
+{
+  "study": "final-mixer-cold-start-falsification",
+  "plan_sha256": "ea99c57290eb97e4154eda4789321b82228905e6f8867d88773ccd32bf4de560",
+  "baseline": "943963d9ec71fdc2be2756cee3780eda01b9b5c4",
+  "trial": "build/wt-integration/final-mixer-cold-start-falsification-WNu1Tea6",
+  "pins": [
+    {
+      "path": "research/experiments/final-mixer-cold-start-falsification-identity.json",
+      "bytes": 5098,
+      "sha256": "96eda2b43eff90ca5d382eed6a0a020cc26a418faebfffbb141ca27736fbbc99"
+    },
+    {
+      "path": "research/experiments/causal-multimatch-novelty-gate-registration.json",
+      "bytes": 3327,
+      "sha256": "90dfd1b4615a7d3942324e6657cbd6237b90dfd0ba15bcb500643bd21b6435f0"
+    },
+    {
+      "path": "research/experiments/hosted-reference/receipt.json",
+      "bytes": 607,
+      "sha256": "038f0f4192fe4b970f32198d248261dd60ae58d4b04e86fc7a8f11e4f5607e49"
+    },
+    {
+      "path": "build/wt-integration/final-mixer-cold-start-falsification-WNu1Tea6/source-checks.json",
+      "bytes": 10527,
+      "sha256": "9a974dda8f56dabcf17c9b898d4d58482adfedd90ff09c9b8a773375a56e22a0"
+    }
+  ],
+  "scope": "Source derivation and prefix provenance only. peak and swap are cgroup bytes sampled in each check; port values are algebra, not instrumented model outputs.",
+  "backward": {
+    "first_widths": {
+      "bracket": 1,
+      "fxcm": 431,
+      "direct": 1,
+      "match": 10,
+      "indirect_nonstationary": 15,
+      "indirect_run": 1,
+      "ppmd": 1,
+      "byte_mixer": 1
+    },
+    "group_order": [
+      "mx9",
+      "mx10",
+      "mx11",
+      "mx12",
+      "mx13",
+      "mxx",
+      "recent_bytes_[2]",
+      "line_break_",
+      "longest_match_",
+      "mx19cxt",
+      "auxiliary_context_",
+      "mx18",
+      "mx7",
+      "wordscxt",
+      "b2streamcxt",
+      "mx5",
+      "mx6",
+      "b3streamcxt",
+      "mx8",
+      "mx17",
+      "mx16",
+      "mx14",
+      "mx15",
+      "last FXCM output (stretched)",
+      "byte_mixer_output (stretched)"
+    ],
+    "final_extra": 0,
+    "initial_coefficients": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "byte_zero_bin": 10,
+    "byte_zero_logit_approx": -9.161455154418945,
+    "sse_input_code": 16384,
+    "peak": 7614464,
+    "swap": 0
+  },
+  "lifetime": {
+    "release_reference_sites": {
+      "zero_context_": [
+        "context-manager.h:63",
+        "predictor.cpp:421"
+      ],
+      "mixer_1_": [
+        "predictor.cpp:286",
+        "predictor.cpp:288",
+        "predictor.cpp:500",
+        "predictor.cpp:662",
+        "predictor.h:154"
+      ],
+      "byte_mixer_output": [
+        "predictor.cpp:427",
+        "predictor.cpp:484",
+        "predictor.cpp:485",
+        "predictor.cpp:710",
+        "predictor.cpp:711"
+      ],
+      "AddMixers();": [
+        "predictor.cpp:259",
+        "predictor.h:138"
+      ]
+    },
+    "header_bytes": 37,
+    "declared_length": 586459020,
+    "vocab": 205,
+    "dict_pretrain_bit_calls": 3296008,
+    "pretrain_final_calls": 0,
+    "per_direction": {
+      "predictors": 1,
+      "final_mixers": 1,
+      "keys": [
+        0
+      ],
+      "fresh_payload_entries": 1,
+      "subsequent_fresh_entries": 0,
+      "used_fallback_rows": 0,
+      "planned_continuous_prefix_predictions": 1605632,
+      "implied_full_predictions_if_completed": 4691672160
+    },
+    "peak": 8617984,
+    "swap": 0
+  },
+  "decoder_provenance": {
+    "qualified": true,
+    "archive": {
+      "bytes": 96994188,
+      "sha256": "b5330c493ab2d2930469b9bc0d1d2de723ca9e1d660699bcf1be187edc087ae5"
+    },
+    "dictionary": {
+      "bytes": 411996,
+      "sha256": "4c8568cca9343b9a6212477880f56f8efd162f8784224a25edd043097d36215a"
+    },
+    "payload": {
+      "bytes": 93768588,
+      "sha256": "23790928a63e4a33c918176a09ff0f7b16a047c4f0d4a7bb491975930fd9d710"
+    },
+    "native": {
+      "bytes": 65536,
+      "sha256": "9fbddcfcb1973957b92e2d5d1fe3c0d3f59fa11d1fbcc788224b166a141b000d"
+    },
+    "prior": {
+      "bytes": 1048576,
+      "sha256": "85af514594558c61fac4b767b5dead3246d8691146916781dd3b946c3182017c"
+    },
+    "aligned_rows": {
+      "bytes": 3670016,
+      "sha256": "51905c7f8fdcc11331c0384aea17a1e68592c8f580e6c4a18e9c16273925a685"
+    },
+    "checked_prefix_records_per_direction": 524288,
+    "first_index_grid_label": {
+      "decode": [
+        0,
+        1,
+        0
+      ],
+      "encode": [
+        0,
+        1,
+        0
+      ]
+    },
+    "initial_split": 65535,
+    "first_decoded_label_from_preload": 0,
+    "ignored_override_control_grid": 32768,
+    "peak": 18087936,
+    "swap": 0
+  },
+  "algebra": {
+    "check": "source algebra with binary32 rounding illustration, not a compiled trace",
+    "last_fxcm_table_bins_superset": 100001,
+    "first_layer_active_fresh_logits": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "byte_cache": 0,
+    "byte_stretched_illustrative": -9.161455154418945,
+    "first_weight_24_after_update_illustrative": 0.0013742183800786734,
+    "initial_bias": 0.0,
+    "cold_logit": 0.0,
+    "zero_reference_logit": 0.0,
+    "pre_sse_probability": 0.5,
+    "override": 0,
+    "reference_grid": 1,
+    "grid_delta": 0,
+    "peak": 7479296,
+    "swap": 0
+  },
+  "codec_runs": 0,
+  "bits_scored": 0
+}
