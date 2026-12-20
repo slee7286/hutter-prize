@@ -1,0 +1,143 @@
+{
+  "study": "relative-regret-signal-audit",
+  "plan_sha256": "579e658258f4bc9f3bef1e76ae8b1ab4b529696242605961411eecd283161922",
+  "scope": "Methods and experimental results checked in selected primary sources, not an exhaustive review. Numbers are as reported; no replication.",
+  "retrieved_utc": "2026-12-20",
+  "queries": [
+    {
+      "text": "\"context mixing\" data compression \"prediction errors\" mixer PAQ recent performance expert prediction history logistic mixing compression ablation",
+      "rows": 7
+    },
+    {
+      "text": "\"context mixing\" \"log loss\" relative performance experts online context mixer cmix cumulative past losses bit prediction model switching compression",
+      "rows": 7
+    },
+    {
+      "text": "lossless text compression \"recent performance\" mixing weights codelength history experts PAQ geometric mixing experiments context mixing experts adaptive",
+      "rows": 0
+    },
+    {
+      "text": "\"context mixing\" \"prediction errors\" compression PAQ bit recurrent network context gating weight sharing ablation Mahoney Rhatushnyak",
+      "rows": 7
+    },
+    {
+      "text": "PAQ data compression combining models logistic mixing context recent errors \"mixer\" paq8px context error history failure bits loss weighting",
+      "rows": 7
+    },
+    {
+      "text": "geometric mixing data compression experiments context mixing bit probability mixer weight adaptation PAQ Mattern online learning",
+      "rows": 7
+    },
+    {
+      "text": "\"context mixing\" compression \"ablation\" cmix PPMd PAQ mixer model recent errors log loss experts text compression neural",
+      "rows": 7
+    },
+    {
+      "text": "sequential data compression experts switching weights sliding window recent log loss experiments prediction by context tree switching gated linear networks PAQ",
+      "rows": 7
+    },
+    {
+      "text": "\"context mixing\" \"recent errors\" data compression predictor context weighting cmix PAQ model error history mixer -wikipedia",
+      "rows": 0
+    },
+    {
+      "text": "lossless compression \"past performance\" \"experts\" prediction cumulative log loss recent history switching experts compression experiments weighting PAQ",
+      "rows": 0
+    },
+    {
+      "text": "\"context mixing\" \"loss difference\" compression text adaptive weighting recent performance \"experts\" mixer log loss PAQ",
+      "rows": 0
+    },
+    {
+      "text": "text compression \"PAQ\" gated linear networks adaptive context mixing side information loss patterns predictors entropy coding Knoll de Freitas error comparison",
+      "rows": 8
+    }
+  ],
+  "unique_search_urls": 45,
+  "papers": [
+    {
+      "id": 1,
+      "url": "https://arxiv.org/pdf/2602.19626v2",
+      "bytes": 580030,
+      "sha256": "4b7e3fb01046b5cb7946c2790b883dfd43cef99aedb61b61ccd261e1da15b334"
+    },
+    {
+      "id": 2,
+      "url": "https://arxiv.org/pdf/1302.2839v1",
+      "bytes": 413335,
+      "sha256": "e563b867f726c471b50c46a904279b3dde282f329976f6a69d9cd11bd6424250"
+    },
+    {
+      "id": 3,
+      "url": "https://www.db-thueringen.de/servlets/MCRFileNodeServlet/dbt_derivate_00033093/ilm1-2016000010.pdf",
+      "bytes": 1635574,
+      "sha256": "b3654c99b737ec35e14d1f7e4adb0498ac3047ef17a7166415ef4a8ba66fe2e4"
+    },
+    {
+      "id": 4,
+      "url": "https://mattmahoney.net/dc/cs200516.pdf",
+      "bytes": 85060,
+      "sha256": "faafd0eb462c207b911982504d9b48e79c16bbebf69c16755d823a21c17c30e3"
+    },
+    {
+      "id": 5,
+      "url": "https://arxiv.org/pdf/1108.3298v1",
+      "bytes": 6578570,
+      "sha256": "ed72f8b90d41fd9f124a581c43593a6e6a12adb7ed4bb4ace47d544f60504bb3"
+    },
+    {
+      "id": 6,
+      "url": "https://arxiv.org/pdf/1712.01897v1",
+      "bytes": 4354552,
+      "sha256": "1b3b3265226b3198a70572286787e9beccad21ffd5186a2965355f7c2307827d"
+    },
+    {
+      "id": 7,
+      "url": "https://arxiv.org/pdf/2606.17712v1",
+      "bytes": 2289767,
+      "sha256": "6cc05937d5c7d761e1b55fd51d7c25ce2bf384b31e1482cf8017cb395d78da62"
+    },
+    {
+      "id": 8,
+      "url": "https://arxiv.org/pdf/2605.02904v1",
+      "bytes": 609722,
+      "sha256": "79ad6f9380cfd2d214e255e15fac3cbaba2ad7ceb69c8125818c4dabc89d3bf7"
+    },
+    {
+      "id": 9,
+      "url": "https://arxiv.org/pdf/2603.08771v3",
+      "bytes": 698033,
+      "sha256": "cc0297c7f82255b00afac542a29800eeb243b32284bdd1a87b8a11ee357491dd"
+    }
+  ],
+  "local": [
+    {
+      "path": "build/wt-integration/relative-regret-signal-audit-KZBNnpDv/search-4.json",
+      "bytes": 9177,
+      "sha256": "2bacc9c4aa754bcd5dd7c171584820b0d203bb57ec2ae5a5ab1384aa3726f70d"
+    },
+    {
+      "path": "build/wt-integration/relative-regret-signal-audit-KZBNnpDv/search-8.json",
+      "bytes": 12047,
+      "sha256": "83815d5ba7e6816ef21bba360909841149abf63261c388e3b9c5737cb52a96d8"
+    },
+    {
+      "path": "build/wt-integration/relative-regret-signal-audit-KZBNnpDv/search-12.json",
+      "bytes": 4358,
+      "sha256": "ae42af30286e304584406b79b9f697e515d976401d3ad21d04228ae48e016f47"
+    },
+    {
+      "path": "build/wt-integration/relative-regret-signal-audit-KZBNnpDv/screened.json",
+      "bytes": 3754,
+      "sha256": "2dac1abd85865d062f1b9e20fc789ddec8efa40d4dfd5d4a0fa40a644e3aad4d"
+    },
+    {
+      "path": "build/wt-integration/relative-regret-signal-audit-KZBNnpDv/paper-citations.json",
+      "bytes": 3054,
+      "sha256": "9a049479e6469e04e5090550a14e2d97aa03c6d78091f70f119708295f5b6596"
+    }
+  ],
+  "matched_primary_comparisons": 0,
+  "search_cost": null,
+  "parent_usage": null
+}

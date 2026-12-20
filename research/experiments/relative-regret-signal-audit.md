@@ -39,6 +39,10 @@ Locations below refer to the retained derivative under `src/`, not the upstream 
 6. `models/fxcmv1.cpp:4671–4686,4690–4765,4812–4834` consumes the discretized B and most likely remaining byte via `lstmpr` and `lstmex`. Its twelve internal mixers train on clipped, thresholded errors (`:548–555`). The low bits of `fails` help choose a mixer context, change update thresholds and route probability adjustments. `failcount` counts recent threshold crossings; `failz` uses a separate threshold of 848. These track the previous **FXCM** prediction against the observed bit, not the two expert losses. State maps learn from local outcomes (`:619–661`); failed matches also alter candidate priority (`:3409–3464`).
 7. The other adaptive inputs learn bracket outcomes by distance, direct and indirect bit residuals, or match correctness by length (`models/bracket.cpp:13–59`, `direct.cpp:20–28`, `indirect.h:47–64`, `match.cpp:23–45`). None receives both A and B as loss histories. This is a static data-flow finding, not a claim that adaptive weights cannot approximate the same decisions.
 
+## What the papers isolate
+
+The [primary evidence review](relative-regret-signal-audit-papers.md) found a close mathematical analogue in cumulative likelihood weighting and a strong PAQ comparison of second-layer optimizers. Neither tests the extra context. No matched comparison in either direction was identified in the bounded search. This is a missing prerequisite, not a zero effect. Stop short of any new data or evaluation.
+
 ## Sources
 
 [1] https://raw.githubusercontent.com/kaitz/fx2-cmix/04c5806f99b9b0fa8572be8c8063b4324ec405de/src/predictor.cpp
