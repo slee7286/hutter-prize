@@ -1,0 +1,141 @@
+{
+  "study": "relative-regret-signal-audit",
+  "plan_sha256": "579e658258f4bc9f3bef1e76ae8b1ab4b529696242605961411eecd283161922",
+  "baseline": "232c4376726809dbd4ce1d57e05183196b053e6a",
+  "source_root": "build/wt-integration/packed11-release-dco5pu5p/src/",
+  "retained_runner": {
+    "bytes": 44074,
+    "sha256": "7d0f28c6298bc112a5a6d6f6be0ad825dff38b2e070d16a406efcde69cbd6bf6"
+  },
+  "prepared_runner": {
+    "bytes": 45831,
+    "sha256": "44e9039aafba61062352b8dacae355bba5b97c474c8c7dc15cc6241af0dd9e91"
+  },
+  "control_patch": {
+    "bytes": 2597,
+    "sha256": "a15b7a2abdf62721df7d4377b6ef697b7c61cbc954bf8643bb77a8acecc8b59f"
+  },
+  "capture": {
+    "path": "research/experiments/continuous-donor-extension-gate-capture.json",
+    "bytes": 23385,
+    "sha256": "99b9f831c5edf2736c8b17c89fb3401e92953d8253157a7855f4df0b81c7b965"
+  },
+  "identity": {
+    "path": "research/experiments/continuous-donor-extension-gate-inputs.json",
+    "bytes": 7346,
+    "sha256": "a755477d4897afc4a8fce65751336a20d30c9e32a398f8f812c75021b36aab4a"
+  },
+  "receipt_count": 14,
+  "source_count": 121,
+  "source_manifest_sha256": "8d900f35c5c6c324a1d8fbe6443c51d80c1d83b4950d9a79329fb0daacb9cb3f",
+  "inputs": {
+    "pair": "build/wt-integration/packed11-release-dco5pu5p",
+    "programs": {
+      "cmix": {
+        "bytes": 3358588,
+        "sha256": "b939d4e7a09685b4ece522e1de3619429531d0ecf559d7b9ab3be1533fdc7833"
+      },
+      "archive9": {
+        "bytes": 96939482,
+        "sha256": "9be3266ab9da7fbd0094fc97fac10730ec99bff9fe7a74bfedddab2396fedf33"
+      }
+    },
+    "build": {
+      "revision": "83f2603f3f7751da5f429fd32669807eb8510494",
+      "patch": {
+        "bytes": 5311,
+        "sha256": "218b44248dd03b0e58b48cf267755a97c20d42088bbf75407f9226b91403e4b9"
+      },
+      "profile": {
+        "bytes": 107704,
+        "sha256": "a83989060f65b73608daa03549f9160626887a13cbbd6c52b85472796aa8fdb7"
+      },
+      "tools": {
+        "bin/clang++-17": "011362d67c1a55636e9e1fa8fb87705980ebe94037213686897e1dadba007e43",
+        "lib/x86_64-linux-gnu/libclang-cpp.so.17": "8c4b6176ffd20554f500933f6de133612ffa4f847514f6ab9567b6090cbe9abf",
+        "lib/x86_64-linux-gnu/libLLVM-17.so.1": "1882e545e086053923d4dabbe4523d13b2d1f78803b2420a27e09ce462c7fad0",
+        "lib/llvm-17/lib/LLVMgold.so": "e7702d124e5e618c9ded7d7aa451e767f38541a947a5f5c320b7a5d91ea3f9a8"
+      }
+    },
+    "payload": {
+      "bytes": 93768588,
+      "sha256": "23790928a63e4a33c918176a09ff0f7b16a047c4f0d4a7bb491975930fd9d710"
+    },
+    "weights": {
+      "bytes": 2903278,
+      "sha256": "9802a0e4e4deb00a761e435ba114e24dd284cd68b96ac6ad2281d92ab8b57877"
+    },
+    "dictionary": {
+      "bytes": 411996,
+      "sha256": "4c8568cca9343b9a6212477880f56f8efd162f8784224a25edd043097d36215a"
+    },
+    "header_hex": "8022f4a78ce8160400ffffff0301fc0ff9feffff07ffffffffffffffffffffffffffffffff",
+    "predictive_length": 586459020,
+    "vocabulary": 205,
+    "prefix": {
+      "bytes": 65536,
+      "sha256": "9fbddcfcb1973957b92e2d5d1fe3c0d3f59fa11d1fbcc788224b166a141b000d"
+    },
+    "bits": 524288
+  },
+  "peak": 207745024,
+  "swap": 0,
+  "elapsed_s": 0.342471,
+  "donor_archive": {
+    "bytes": 96994188,
+    "sha256": "b5330c493ab2d2930469b9bc0d1d2de723ca9e1d660699bcf1be187edc087ae5"
+  },
+  "payload_offset": 3225584,
+  "historical_argv": {
+    "encode": [
+      "./codec",
+      "encode"
+    ],
+    "decode": [
+      "./codec",
+      "decode"
+    ]
+  },
+  "build_command": [
+    "make",
+    "-j1",
+    "CFLAGS_DEFINES=-DSEED=923 -DUPDATE_LIMIT=3000 -include stdint.h",
+    "prof_use"
+  ],
+  "upstream": [
+    {
+      "url": "https://raw.githubusercontent.com/kaitz/fx2-cmix/04c5806f99b9b0fa8572be8c8063b4324ec405de/src/predictor.cpp",
+      "bytes": 11668,
+      "sha256": "7ff963003e654d0ed15062531f5868c6f7e50bdd75bd47dc7f58de753d7c0d22"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kaitz/fx2-cmix/04c5806f99b9b0fa8572be8c8063b4324ec405de/src/coder/encoder.cpp",
+      "bytes": 914,
+      "sha256": "ecd9a2f4f39553e3864c8e9c96c7b512edca46a6fbb3197beaccaf47b0a8fdce"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kaitz/fx2-cmix/04c5806f99b9b0fa8572be8c8063b4324ec405de/src/coder/decoder.cpp",
+      "bytes": 832,
+      "sha256": "1bae2c108906625fb124f3fc602d1d59d814e5a415d963ab74246bf474e8bae9"
+    }
+  ],
+  "checked_lines": [
+    "encode [15, 16, 18, 23]",
+    "decode [21, 22, 25, 31]"
+  ],
+  "direction_scope_peak_bytes": 203677696,
+  "direction_scope_swap_bytes": 0,
+  "checks": [
+    {
+      "path": "build/wt-integration/relative-regret-signal-audit-KZBNnpDv/identity.json",
+      "bytes": 6277,
+      "sha256": "af09f1d9a5e05f7857b5f23ba0132ced4ee500a1383c9bcf4f4ee7041fa799f4"
+    },
+    {
+      "path": "build/wt-integration/relative-regret-signal-audit-KZBNnpDv/direction-check.json",
+      "bytes": 2177,
+      "sha256": "e7a5979aa1214bf39c4af0d460877c4074e6673c44c52eb30793097e4e6d30be"
+    }
+  ],
+  "codec_runs": 0
+}
