@@ -51,6 +51,8 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Second-layer update versus initialization](second-layer-update-confound-gate.md) · [grade](second-layer-update-confound-gate-result.json) · [comparison](second-layer-update-confound-gate-comparison.json) — **blocked**. The Kalman arm changed the starting weights too. The reported initialization-only change lowered rates on 13/13 files outside tuning, not a measured byte saving. No fx2 run.
 
+[Final-mixer cold start](final-mixer-cold-start-falsification.md) — preregistered offline source audit of initial contribution and reuse.
+
 ## What not to repeat without new evidence
 
 | Hypothesis | Outcome | What would change the decision? |
