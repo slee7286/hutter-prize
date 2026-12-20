@@ -1,0 +1,72 @@
+{
+  "study": "fx2-intermediate-evidence-readiness-gate",
+  "plan_sha256": "e9c64303a87898e4a3571a7a42a0a7d8fdc57616bf51d6512bdbfb8e995be95c",
+  "baseline": "3318aa4872bd0b93fdaccab7f1163d9608670e5e",
+  "local_command_and_output": {
+    "path": "build/wt-integration/fx2-intermediate-evidence-readiness-gate-zljWxPZE/alignment.json",
+    "bytes": 11784,
+    "sha256": "9fa286d33fbe5ae8a33e510ed24e2d7d07dbb2a706ef3d7beb405198203098df"
+  },
+  "scope_peak_bytes": 22257664,
+  "swap_peak_bytes": 0,
+  "elapsed_s": 0.36808,
+  "independent_recheck": "Histogram of numerator mass assigned to the observed MSB-first label. Sum count * (16 - log2(mass)) by half, then pooled; no imported scorer, candidate or range coder.",
+  "control": "Flip low bit at reference index 6, recompute the derivative digest, keep the independent pin fixed. Separately move only the trace origin by one bit.",
+  "observations": {
+    "window": {
+      "start_byte": 0,
+      "start_bit": 0,
+      "records": 524288,
+      "reference": {
+        "bytes": 65536,
+        "sha256": "9fbddcfcb1973957b92e2d5d1fe3c0d3f59fa11d1fbcc788224b166a141b000d"
+      },
+      "trace": {
+        "bytes": 1048576,
+        "sha256": "85af514594558c61fac4b767b5dead3246d8691146916781dd3b946c3182017c"
+      }
+    },
+    "source": "native .cmix.temp offset zero, no cold restart or skipped bytes",
+    "driver": "build/wt-integration/packed-eleven-confidence-screen-sTMsmcCz/src/src/runner.cpp",
+    "producer": "build/wt-integration/packed-eleven-confidence-screen-sTMsmcCz/src/src/coder/encoder.cpp",
+    "trace_path": "build/wt-integration/packed-eleven-confidence-screen-sTMsmcCz/trace/trace",
+    "initialization": "seed 923; full declaration, 205 symbols, .dict pretraining and .tfweights",
+    "input_byte_order": "MSB-first bits",
+    "format": "u16le P(one) numerator / 65536; one record per MSB-first payload bit",
+    "record_clock": "after discretized Predict, before split and Perceive",
+    "reference_matches": [
+      "retained packed11 native capture",
+      "trace input",
+      "standalone inverse"
+    ],
+    "first_difference": null,
+    "positive": "accepted",
+    "offset_plus_one_rejected_by": "bit origin",
+    "byte_6_flip_rejected_by": "reference identity",
+    "post_control": "accepted",
+    "grid_range": [
+      1,
+      65535
+    ],
+    "halves_then_total": [
+      {
+        "records": 262144,
+        "identity_bits": 25049.975131111114,
+        "absolute_error_bits": 3.637978807091713e-12
+      },
+      {
+        "records": 262144,
+        "identity_bits": 21595.804562010628,
+        "absolute_error_bits": 1.0913936421275139e-11
+      },
+      {
+        "records": 524288,
+        "identity_bits": 46645.77969312174,
+        "absolute_error_bits": 7.275957614183426e-12
+      }
+    ],
+    "alignment_tolerance_bits": 1e-08,
+    "eligible_nonprefix_windows": 0,
+    "nonprefix_losses": null
+  }
+}
