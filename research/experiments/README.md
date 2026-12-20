@@ -35,6 +35,8 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Causal weight context](packed-eleven-causal-weight-context-screen.md) · [grade](packed-eleven-causal-weight-context-screen-result.json) — **reject**. Both models restored all 434 tensors. Conditioning on a previous zero added 794 B per copy versus the simpler adaptive control. The control saved 805 B per copy versus packed11 before integration, far below the target.
 
+[Checkpoint replay](packed-eleven-checkpoint-replay-gate.md) — preregistered static audit of the final checkpoint, export lineage and independent startup costs.
+
 ## What not to repeat without new evidence
 
 | Hypothesis | Outcome | What would change the decision? |
