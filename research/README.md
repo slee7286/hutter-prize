@@ -2,7 +2,7 @@
 
 **[Current proposal](next.md)** · [Completed plans and search decisions](experiments/archive/README.md) · [How to finish a study](agent-lab.md#finish-the-active-study-not-just-its-last-command)
 
-The [release-data ownership audit](experiments/packed-eleven-release-data-ownership.md) **passed**. Both programs need their own model and dictionary. Only the compressor stores the article order. Simple deletion cannot recover any of those five ranges. The [inherited payload](experiments/packed-eleven-donor-boundary-audit.md) is unchanged; the pair still totals 100,298,070 B, 877,646 B above target before options. Prioritize a different representation or test whether regeneration is feasible. Neither has a measured saving yet.
+The [previous-zero weight context](experiments/packed-eleven-causal-weight-context-screen.md) **lost by 794 B per model** to its matched adaptive control. Both restored every tensor. Even the better arm would save only 1,610 B across both copies before integration. The retained pair remains 100,298,070 B, 877,646 B above target before options. [Both programs need their own model](experiments/packed-eleven-release-data-ownership.md). Before attempting regeneration, identify the exact inputs available independently at each startup and charge any required checkpoint, bootstrap code and metadata.
 
 ## What we have
 

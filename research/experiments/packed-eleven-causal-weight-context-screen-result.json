@@ -1,0 +1,126 @@
+{
+  "study": "packed-eleven-causal-weight-context-screen",
+  "plan_sha256": "45838b29f63e1a2e55ef71fb205411293e9fd87f9c909afe67747de356f7a568",
+  "verdict": "reject",
+  "finding": "Reject this previous-zero split. Both complete lossless arms recovered all 434 tensors in the original order, matched every byte and detected a legal symbol mutation. C was 2,903,267 bytes, 794 larger than the matched context-free B at 2,902,473. C lost on 110 of 111 INT4 intervals. Versus packed11 at 2,903,278 bytes, B saves 805 bytes per model and C only 11. Optimistic two-copy savings are 1,610 and 22 bytes before integration, leaving deficits of 876,036 and 877,624 respectively. No release change. The retained 100,298,070-byte pair remains 877,646 above target before options. Prioritize a bounded audit of whether a concrete exact model regeneration path exists at both independent startups, charging checkpoint, bootstrap and metadata. Do not repeat the ownership audit, assume a free external source, count already regenerated rotary tables again, or tune this context.",
+  "evidence": [
+    {
+      "path": "research/experiments/packed-eleven-causal-weight-context-screen-inputs.json",
+      "bytes": 9602,
+      "sha256": "15d00d708fc6c5a070f6138a5ef4d2172a5f67e45508f5be5463eddfe9bbff29"
+    },
+    {
+      "path": "research/experiments/packed-eleven-causal-weight-context-screen-control.json",
+      "bytes": 13714,
+      "sha256": "68affa1ea21140a6f75da4e0f8695f2a237eb87f8b76e3f24869a6d52133ff05"
+    },
+    {
+      "path": "research/experiments/packed-eleven-causal-weight-context-screen-configuration.json",
+      "bytes": 9995,
+      "sha256": "6a1e3eba3856e3855eff71d64c5d20bdfe670653878acade634fa78464c8f1df"
+    },
+    {
+      "path": "research/experiments/packed-eleven-causal-weight-context-screen-runs.json",
+      "bytes": 11217,
+      "sha256": "73643566c8e6cb7b049a3a94fb657d5535777bc8a7a485e1f24d9c63e784b1cf"
+    },
+    {
+      "path": "research/experiments/packed-eleven-causal-weight-context-screen-tensors.tsv",
+      "bytes": 28203,
+      "sha256": "5e232f447ba57d58318de9a0fabd050087dfc0cce68c8ce2371e0882807094ce"
+    }
+  ],
+  "local_commands": {
+    "path": "build/wt-integration/packed-eleven-causal-weight-context-screen-LJjl7gt1/commands.json",
+    "bytes": 126905,
+    "sha256": "4c6bacc03770252ae702a0e4599684c30cac6ae6846932bc56e6a97feb9ec965"
+  },
+  "control": {
+    "cmix": 3358588,
+    "archive9": 96939482,
+    "roles": {
+      "code": 335008,
+      "dictionary": 200192,
+      "order": 187694,
+      "weights": 5806556,
+      "footer": 32,
+      "payload": 93768588
+    },
+    "machinery": 6529482,
+    "total": 100298070
+  },
+  "control_model_bytes": 2903278,
+  "control_gap_before_options": 877646,
+  "target": 99420424,
+  "per_copy_exclusive_limit": 2464455,
+  "arms": {
+    "B": {
+      "model_bytes": 2902473,
+      "model_saving_bytes": 805,
+      "optimistic_pair_saving_bytes": 1610,
+      "incremental_overhead_headroom_bytes": -876036,
+      "optimistic_pair_bytes": 100296460
+    },
+    "C": {
+      "model_bytes": 2903267,
+      "model_saving_bytes": 11,
+      "optimistic_pair_saving_bytes": 22,
+      "incremental_overhead_headroom_bytes": -877624,
+      "optimistic_pair_bytes": 100298048
+    }
+  },
+  "context_increment_per_copy_bytes": 794,
+  "comparison": {
+    "all": {
+      "tensors": 434,
+      "C_smaller": 46,
+      "C_larger": 154,
+      "equal": 234,
+      "B_minus_C": -794
+    },
+    "INT4": {
+      "tensors": 111,
+      "C_smaller": 1,
+      "C_larger": 110,
+      "equal": 0,
+      "B_minus_C": -795
+    },
+    "other": {
+      "tensors": 323,
+      "C_smaller": 45,
+      "C_larger": 44,
+      "equal": 234,
+      "B_minus_C": 1
+    }
+  },
+  "complete_inverse_and_negative_control": {
+    "B": true,
+    "C": true
+  },
+  "release_built": false,
+  "corpus_run": false,
+  "measured_release_saving_bytes": null,
+  "incremental_program_and_bootstrap_bytes": null,
+  "option_bytes": null,
+  "regenerated_payload_change": null,
+  "resources": {
+    "cpu": "AMD Ryzen 7 5700X3D 8-Core Processor, CPU 0",
+    "start_epoch": 1797731149,
+    "report_epoch": 1797731723,
+    "phase_seconds_to_report": [
+      57,
+      189,
+      157,
+      111,
+      60
+    ],
+    "successful_scopes": 21,
+    "successful_scopes_wall_s": 14.4793,
+    "successful_scope_peak_bytes": 210145280,
+    "tmpfs_bytes_per_phase": 268435456,
+    "trial_allocated_at_report": 176488448,
+    "exclusions": "Argument validation exit 2 before model open, recorded in runs. No duplicate measurements. Lab and review time separate from sandbox wall times."
+  },
+  "optional_workers": 0,
+  "parent_usage": null
+}

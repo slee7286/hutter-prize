@@ -33,7 +33,7 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Release-data ownership](packed-eleven-release-data-ownership.md) · [grade](packed-eleven-release-data-ownership-result.json) — **pass**. Independent readers and assembly agree. Both programs require their own model and dictionary; the compressor alone needs the order stream. Reject simple deletion. No new saving.
 
-[Causal weight context](packed-eleven-causal-weight-context-screen.md) — preregistered whole-model comparison with and without the previous-zero flag.
+[Causal weight context](packed-eleven-causal-weight-context-screen.md) · [grade](packed-eleven-causal-weight-context-screen-result.json) — **reject**. Both models restored all 434 tensors. Conditioning on a previous zero added 794 B per copy versus the simpler adaptive control. The control saved 805 B per copy versus packed11 before integration, far below the target.
 
 ## What not to repeat without new evidence
 

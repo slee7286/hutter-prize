@@ -39,3 +39,17 @@ The lab reader rejects missing input instead of synthesizing zeroes at EOF and r
 C cost more than B on 110 of the 111 INT4 tensors. Those intervals grew by 795 B in total. The other 323 intervals shrank by 1 B in aggregate. The arithmetic range carries across tensor boundaries; a byte assigned to the next interval is not evidence that its values changed.
 
 For reproduction, see the trial's `commands.json` for the exact sandbox invocations, input checks and exit evidence. Starting with the [original model preparation](transformer-weight-tables-result.md), use `weight_tables.variant(src, "recode")` for each writer. For B and C apply `writer_main` to `main.cpp`, `writer_header` to `transcode.hpp` and `reader` to the untouched upstream decoder. Use `instrument` on each translation unit before compiling with the recorded flags. Keep the context header beside the generated units. Run the writer on `v2.bin` with its arm letter and the corresponding standalone reader on only the resulting object, each in a fresh sandbox. Compare their stderr counters via `trace` (excluding the writer's last summary line), then compare the reader's stdout via `compare_dump` against `original.dump`.
+
+## Decision
+
+[Reject the previous-zero split](packed-eleven-causal-weight-context-screen-result.json). C is **794 B larger** than B per model. Both missed the strict 2,464,455 B cutoff as forecast. The small improvement over packed11 is not evidence for the split: B already removed the static tables and did better without it.
+
+| Against packed11 | B | C |
+|---|---:|---:|
+| Measured saving per model | 805 B | 11 B |
+| Gross saving for two copies | 1,610 B | 22 B |
+| Headroom for extra code, bootstrap and options at target | −876,036 B | −877,624 B |
+
+Neither arm reaches the target even with free integration. These projections hold every non-model byte fixed, including the inherited payload. No incremental program or option costs were measured. Keep the existing pair and its 877,646 B gap. Test whether any **specific** self-contained regeneration path exists before pricing it. Do not generalize to all adaptive models or count a shared external checkpoint as free.
+
+The 21 successful isolated processes took 14.4793 s in total, including builds and checks, excluding the argument rejection, setup, review and lab operations. Peak scoped memory among those processes was 210,145,280 B. The trial occupied 176,488,448 B at reporting, plus at most one transient 256 MiB scratch filesystem while running. One CPU, no swap, no full run or release change. No optional workers; parent inference usage unknown.
