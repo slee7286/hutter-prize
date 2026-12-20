@@ -26,6 +26,42 @@ This identifies the public baseline to inspect, not the authors’ exact executa
 
 `research.tools.encoder_control.inputs()` and a sorted digest of the 121 tracked C++ files agreed with the capture, the earlier source record and 14 linked receipts. We checked the retained runner separately from the version after applying `encoder-control.patch` in memory, and rehashed the capture tools including `donor-extension.patch`. The original archive, payload, header, dictionary and weights matched. Both `./codec` invocation tails and input mounts matched the local command and measurement receipts. These are identity checks, not a new replay.
 
+## What Table 4 actually compares
+
+The [comparison receipt](second-layer-update-confound-gate-comparison.json) preserves every row, file length, contrast and search disposition. The paper describes both modified arms as manually tuned on `bib`; that file is included in the published averages.[1]
+The table below uses the original names and the paper’s initialization values, not estimates from the reported rates.[1]
+
+| Calgary arm | Second-layer update | Stated start | Tuning | Published mean, all 14 | Compressed bytes outside `bib` |
+|---|---|---:|---|---:|---|
+| `paq8l-8` | First order | 32,767 | Stock, no study tuning reported | 1.72698 | Not reported |
+| `paq8-8-tuned` | First order | 128 | `bib` | 1.7248 | Not reported |
+| `paq8-8-ekf` | Extended Kalman filter | 150 | `bib` | 1.72328 | Not reported |
+
+**Source cross-check.** In `paq8l.cpp:2581` the 128 in the outer constructor initializes the **first** layer. The constructor at `:1229–1238` fills its own weights, then creates the second mixer with `0x7fff` (32,767), not 128.[4]
+Its first update has no previous contexts. In the normal path seven stretched predictions enter a padded eight-slot row; the spare input is zero (`:1180–1187,1206–1219,2659–2674`).[4]
+In the C++ `NOASM` path each pair of products is shifted right eight bits, then the second-layer sum another eight before `squash` (`:1075–1091,1134–1144,1218`).[4]
+So for inputs and output expressed on the same logit scale the nominal coefficient is the stored value divided by 65,536, before integer rounding. The stock model is not starting with a logit multiplier of 32,767. Also, changing the nested constructor globally could affect the separate JPEG mixer at `:2361,2420–2426`.[4]
+
+The paper specifies seven initial Kalman weights of **150**, not the covariance diagonal of 60 (§3.2.3, pp. 13–14).[1]
+Neither 128 nor 32,767 has a reported Kalman counterpart at the same setting, and there is no first-order arm at 150. The variant code would be needed to compare numerical scales, preprocessing, first-layer behavior and resets. There is **no verified equal-start contrast**, even if we grant identical settings everywhere else. Changing compression level is not such a control.
+
+**Checks on the rates.** We compared `pdftotext -layout` and `-raw` for Table 4, checked the weight equation visually and matched the entries to Table 3.1 of Knoll’s June 2011 thesis.[1][10]
+The thesis repeats the result; it is not an independent experiment. All five arithmetic column means reproduce the displayed averages to five decimal places. Excluding `bib` leaves 13 files (3,030,361 input bytes from Table 2). That exclusion removes the declared tuning file, not necessarily all influences of tuning. We calculated both the mean of per-file differences and the difference of means using exact fractions as a cross-check.
+
+| Comparison, control minus candidate | Lower rates outside `bib` | Mean drop | Drop weighted by input size |
+|---|---:|---:|---:|
+| Stock → tuned first order | 13/13 | 0.002234615 | 0.000706710 |
+| Tuned first order → Kalman, **also changing the start** | 11/13 | 0.001417692 | 0.002736254 |
+
+The initialization-only change as described by the authors is the more consistent lead. The second comparison worsens on `geo` and `obj1`. Neither column of differences is an archive saving. Table 2 gives **input** sizes; Table 4 gives rates, not compressed lengths or a byte-accounting convention.[1]
+For example, `obj1` has 21,504 input bytes and its stock rate is 2.77407.[1]
+If that rate were `8 × integer bytes / 21504` rounded to five places, `277407 × 21504` would lie within 10,752 of a multiple of 800,000. The nearest distance is 239,872. All three `obj1` rates fail this check. No matched byte difference can be computed from these tables.
+
+**Search boundary.** Four targeted queries returned 26 hits at 15 distinct URLs. The university thesis link returned HTTP 403; the author-hosted copy was accessible.[10]
+The author’s `PAQclass.cpp` is a classification variant that still initializes the nested mixer with `0x7fff`, not a source for the two experimental arms.[20]
+An independent mirror matches the public baseline source byte for byte.[21]
+We found no variant source or missing paired measurements in the material checked. This was not an exhaustive search.
+
 ## Sources
 
 [1] https://arxiv.org/pdf/1108.3298v1
@@ -33,3 +69,6 @@ This identifies the public baseline to inspect, not the authors’ exact executa
 [3] https://arxiv.org/pdf/1108.3298
 [4] https://www.mattmahoney.net/dc/paq8l.zip
 [5] https://mattmahoney.net/dc/paq8l.zip
+[10] https://www.byronknoll.com/thesis.pdf
+[20] https://raw.githubusercontent.com/byronknoll/paqclass/master/PAQclass.cpp
+[21] https://raw.githubusercontent.com/JohannesBuchner/paq/master/paq8l/paq8l.cpp

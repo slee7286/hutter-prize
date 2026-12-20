@@ -1,0 +1,407 @@
+{
+  "study": "second-layer-update-confound-gate",
+  "plan_sha256": "d1df8f9b4c111ba13d3adef1757662c66ece716d86928a08332568f5b81d13fa",
+  "identity": "research/experiments/second-layer-update-confound-gate-identity.json",
+  "scope": "Published rates, not compressed sizes. Tuning excluded from derived contrasts only. No fx2 measurements.",
+  "location": "Knoll and de Freitas, arXiv:1108.3298v1, Tables 2 and 4 and section 3.2.3. Knoll thesis Table 3.1 checks the transcription, not another trial.",
+  "arms": {
+    "paq8l-8": {
+      "update": "first order",
+      "stated_initial_weight": 32767,
+      "source_verified": true,
+      "tuning_file": null,
+      "compressed_bytes": null
+    },
+    "paq8-8-tuned": {
+      "update": "first order",
+      "stated_initial_weight": 128,
+      "source_verified": false,
+      "tuning_file": "bib",
+      "compressed_bytes": null
+    },
+    "paq8-8-ekf": {
+      "update": "extended Kalman",
+      "stated_initial_weight": 150,
+      "source_verified": false,
+      "tuning_file": "bib",
+      "compressed_bytes": null
+    }
+  },
+  "optimizer_only_contrasts": 0,
+  "known_aggregate_byte_differences": 0,
+  "missing": [
+    "common verified effective starting weights",
+    "variant source and unchanged first-layer and preprocessing paths",
+    "file reset and scoring protocol",
+    "actual compressed lengths"
+  ],
+  "calgary": {
+    "columns": [
+      "paq8l-1",
+      "paq8l-5",
+      "paq8l-8",
+      "paq8-8-tuned",
+      "paq8-8-ekf"
+    ],
+    "files": {
+      "bib": {
+        "input_bytes": 111261,
+        "rates": [
+          "1.64592",
+          "1.49697",
+          "1.49645",
+          "1.49486",
+          "1.49207"
+        ]
+      },
+      "book1": {
+        "input_bytes": 768771,
+        "rates": [
+          "2.14158",
+          "2.00573",
+          "2.00078",
+          "2.00053",
+          "1.99603"
+        ]
+      },
+      "book2": {
+        "input_bytes": 610856,
+        "rates": [
+          "1.73257",
+          "1.59531",
+          "1.5923",
+          "1.59198",
+          "1.58861"
+        ]
+      },
+      "geo": {
+        "input_bytes": 102400,
+        "rates": [
+          "3.70451",
+          "3.43456",
+          "3.42725",
+          "3.42596",
+          "3.43444"
+        ]
+      },
+      "news": {
+        "input_bytes": 377109,
+        "rates": [
+          "2.07839",
+          "1.90573",
+          "1.90284",
+          "1.90237",
+          "1.89887"
+        ]
+      },
+      "obj1": {
+        "input_bytes": 21504,
+        "rates": [
+          "3.25932",
+          "2.77358",
+          "2.77407",
+          "2.76531",
+          "2.76852"
+        ]
+      },
+      "obj2": {
+        "input_bytes": 246814,
+        "rates": [
+          "1.85614",
+          "1.45499",
+          "1.43815",
+          "1.43741",
+          "1.43584"
+        ]
+      },
+      "paper1": {
+        "input_bytes": 53161,
+        "rates": [
+          "2.09455",
+          "1.96543",
+          "1.96542",
+          "1.96199",
+          "1.95753"
+        ]
+      },
+      "paper2": {
+        "input_bytes": 82199,
+        "rates": [
+          "2.09389",
+          "1.99046",
+          "1.99053",
+          "1.9882",
+          "1.98358"
+        ]
+      },
+      "pic": {
+        "input_bytes": 513216,
+        "rates": [
+          "0.6604",
+          "0.35088",
+          "0.35083",
+          "0.35073",
+          "0.3486"
+        ]
+      },
+      "progc": {
+        "input_bytes": 39611,
+        "rates": [
+          "2.07449",
+          "1.91574",
+          "1.91469",
+          "1.91037",
+          "1.9071"
+        ]
+      },
+      "progl": {
+        "input_bytes": 71646,
+        "rates": [
+          "1.31293",
+          "1.18313",
+          "1.18338",
+          "1.1813",
+          "1.18015"
+        ]
+      },
+      "progp": {
+        "input_bytes": 49379,
+        "rates": [
+          "1.31669",
+          "1.1508",
+          "1.15065",
+          "1.14757",
+          "1.14614"
+        ]
+      },
+      "trans": {
+        "input_bytes": 93695,
+        "rates": [
+          "1.1021",
+          "0.99169",
+          "0.99045",
+          "0.98857",
+          "0.98845"
+        ]
+      }
+    },
+    "published_means": [
+      "1.93382",
+      "1.72964",
+      "1.72698",
+      "1.7248",
+      "1.72328"
+    ],
+    "thesis_match": true,
+    "tuning": "bib",
+    "non_bib_count": 13,
+    "non_bib_input_bytes": 3030361,
+    "contrasts": [
+      {
+        "control": "paq8l-8",
+        "candidate": "paq8-8-tuned",
+        "non_bib_lower": 13,
+        "non_bib_equal": 0,
+        "non_bib_higher": {},
+        "mean_rate_drop": "0.002234615",
+        "input_size_weighted_rate_drop": "0.000706710",
+        "measured_byte_difference": null
+      },
+      {
+        "control": "paq8-8-tuned",
+        "candidate": "paq8-8-ekf",
+        "non_bib_lower": 11,
+        "non_bib_equal": 0,
+        "non_bib_higher": {
+          "geo": "0.00848",
+          "obj1": "0.00321"
+        },
+        "mean_rate_drop": "0.001417692",
+        "input_size_weighted_rate_drop": "0.002736254",
+        "measured_byte_difference": null
+      },
+      {
+        "control": "paq8l-8",
+        "candidate": "paq8-8-ekf",
+        "non_bib_lower": 12,
+        "non_bib_equal": 0,
+        "non_bib_higher": {
+          "geo": "0.00719"
+        },
+        "mean_rate_drop": "0.003652308",
+        "input_size_weighted_rate_drop": "0.003442964",
+        "measured_byte_difference": null
+      }
+    ],
+    "obj1_check": [
+      {
+        "rate": "2.77407",
+        "scaled_modulus": 800000,
+        "scaled_distance": 239872,
+        "half_step_numerator": 10752,
+        "compatible": false
+      },
+      {
+        "rate": "2.76531",
+        "scaled_modulus": 800000,
+        "scaled_distance": 122624,
+        "half_step_numerator": 10752,
+        "compatible": false
+      },
+      {
+        "rate": "2.76852",
+        "scaled_modulus": 800000,
+        "scaled_distance": 174592,
+        "half_step_numerator": 10752,
+        "compatible": false
+      }
+    ],
+    "peak_bytes": 7168000,
+    "swap_bytes": 0
+  },
+  "method": "Positive = control rate minus candidate rate. Mean over non-bib files and mean weighted by Table 2 input bytes, rounded at 9 decimal places. For obj1: distance from printed rate times 100000 times input length to nearest multiple of 800000; reject nearest rounding of 8*integer/input length if distance exceeds half the input length.",
+  "search": {
+    "queries": [
+      {
+        "query": "\"paq8-8-ekf\" \"paq8-8-tuned\" Knoll Calgary bytes code",
+        "ids": [
+          3,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "query": "\"Byron Knoll\" PAQ8 EKF source paq8l Kalman GitHub download",
+        "ids": [
+          10,
+          6,
+          11,
+          12,
+          13,
+          3,
+          14
+        ]
+      },
+      {
+        "query": "\"paq8l\" \"EKF\" Calgary dataset \"Knoll\" initialization 150 bytes thesis",
+        "ids": [
+          8,
+          3,
+          6,
+          7,
+          9,
+          10
+        ]
+      },
+      {
+        "query": "\"paq8l\" Kalman second layer matched initialization \"paq8\" ablation compressed size site:cs.ubc.ca OR site:byronknoll.com OR site:github.com",
+        "ids": [
+          10,
+          15,
+          16,
+          17,
+          18,
+          12,
+          19
+        ]
+      }
+    ],
+    "url_by_id": {
+      "1": "https://arxiv.org/pdf/1108.3298v1",
+      "2": "https://www.mattmahoney.net/dc/paq.html",
+      "3": "https://arxiv.org/pdf/1108.3298",
+      "4": "https://www.mattmahoney.net/dc/paq8l.zip",
+      "5": "https://mattmahoney.net/dc/paq8l.zip",
+      "6": "https://ar5iv.labs.arxiv.org/html/1108.3298",
+      "7": "https://arxiv.org/html/1108.3298.pdf",
+      "8": "https://www.cs.ubc.ca/projects/knoll/thesis.pdf",
+      "9": "https://arxiv-vanity.com/papers/1108.3298",
+      "10": "https://www.byronknoll.com/thesis.pdf",
+      "11": "https://github.com/byronknoll/paqclass",
+      "12": "https://github.com/byronknoll/cmix",
+      "13": "https://github.com/kaitz/fx2-cmix",
+      "14": "https://arxiv.org/html/1108.3298v1",
+      "15": "https://github.com/JohannesBuchner/paq/blob/master/paq8l/paq8l.cpp",
+      "16": "https://github.com/byronknoll/paqclass/blob/master/PAQclass.cpp",
+      "17": "https://github.com/JohannesBuchner/paq",
+      "18": "https://github.com/byronknoll/cmix/blob/master/src/models/paq8.cpp",
+      "19": "https://github.com/JohannesBuchner/paq/tree/master/paq8l",
+      "20": "https://raw.githubusercontent.com/byronknoll/paqclass/master/PAQclass.cpp",
+      "21": "https://raw.githubusercontent.com/JohannesBuchner/paq/master/paq8l/paq8l.cpp"
+    },
+    "disposition": {
+      "paper_renderings": [
+        3,
+        6,
+        7,
+        9,
+        14
+      ],
+      "thesis_403": [
+        8
+      ],
+      "thesis_checked": [
+        10
+      ],
+      "classifier_source_checked": [
+        11,
+        16
+      ],
+      "different_compressors_not_evidence": [
+        12,
+        13,
+        18
+      ],
+      "baseline_mirror_checked": [
+        15,
+        17,
+        19
+      ]
+    }
+  },
+  "local": [
+    {
+      "path": "build/wt-integration/second-layer-update-confound-gate-1WlGs9cK/byron.pdf",
+      "bytes": 6398839,
+      "sha256": "aa6232b960d789a7120bf132ea8db7ea045a48952453707ab820245201ef2e11"
+    },
+    {
+      "path": "build/wt-integration/second-layer-update-confound-gate-1WlGs9cK/byron.txt",
+      "bytes": 89732,
+      "sha256": "9edb5e6b55900e18fdf302681d3288e07e2aa0eb7f407e7d2c1365a8c31263d4"
+    },
+    {
+      "path": "build/wt-integration/second-layer-update-confound-gate-1WlGs9cK/mirror.cpp",
+      "bytes": 123437,
+      "sha256": "03273911dae5f5385ba7f058b29808f9d488550037ee7423e6bb51ea1fb4baa8"
+    },
+    {
+      "path": "build/wt-integration/second-layer-update-confound-gate-1WlGs9cK/class.cpp",
+      "bytes": 122784,
+      "sha256": "1d85f2924c826dc48f286e3b8bb2ab1b91130a8f202a0d58a3299f5bd69a12c2"
+    },
+    {
+      "path": "build/wt-integration/second-layer-update-confound-gate-1WlGs9cK/paper-raw.txt",
+      "bytes": 8707,
+      "sha256": "815dfb64dd016cbae1f17eb96633128a457d16ee5cd512c736602b70e1f190a3"
+    },
+    {
+      "path": "build/wt-integration/second-layer-update-confound-gate-1WlGs9cK/discovery.json",
+      "bytes": 10618,
+      "sha256": "af0b85504b31b22e69ff708881d50c7b4161a513e597d01efce2fb3d0e6e8797"
+    },
+    {
+      "path": "build/wt-integration/second-layer-update-confound-gate-1WlGs9cK/citations.json",
+      "bytes": 5595,
+      "sha256": "fe8c6886504252c5a52b20dfb3541c956332cd800eb84c4db0eb90e72fc34623"
+    },
+    {
+      "path": "build/wt-integration/second-layer-update-confound-gate-1WlGs9cK/init.png",
+      "bytes": 35625,
+      "sha256": "b875c1b071f3a83e0a1ff58752c5a1bc33edf0c039ab1388ed97f8e2ab792e44"
+    }
+  ]
+}
