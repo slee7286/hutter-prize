@@ -1,0 +1,321 @@
+{
+  "study": "postprefix-vote-residual-screen",
+  "plan_sha256": "1366271d55e07edecc081003e6e4e9865720d056257a50beea839ce8a9674396",
+  "code_checkpoint": "531ee90e76bdf4be82e391e5007931e78b26e6c8",
+  "scoring_files": [
+    {
+      "path": "research/tools/vote_screen.py",
+      "bytes": 6912,
+      "sha256": "113a70530c92f0b4efe90a9aae8c67f2588c4a4a4fb874e8ce2aaeea5a71a912"
+    },
+    {
+      "path": "tests/test_vote_screen.py",
+      "bytes": 5826,
+      "sha256": "9870abad3b2204857f6423086a72d8a9b97c9b411ebe5ae9efbfdfab61fc4499"
+    },
+    {
+      "path": "research/tools/confidence_score.py",
+      "bytes": 2769,
+      "sha256": "8d092a2e9b17c679b697fe17ffbc7b12d8a71fee35092871348100c89538e432"
+    },
+    {
+      "path": "research/tools/donor_extension.py",
+      "bytes": 1862,
+      "sha256": "5ecae750a7306ca491584618a18b8a07d69e541e8af4ed3a89b864e5f6efe313"
+    }
+  ],
+  "trial": "build/wt-integration/postprefix-vote-residual-screen-E9EsSmVK",
+  "command_receipts": [
+    {
+      "path": "build/wt-integration/postprefix-vote-residual-screen-E9EsSmVK/preflight.json",
+      "bytes": 134,
+      "sha256": "a20766f9a468db14bfbea55b9c8ba08f1426945ae5f61249f5714c6c9e1d6be5"
+    },
+    {
+      "path": "build/wt-integration/postprefix-vote-residual-screen-E9EsSmVK/isolation.json",
+      "bytes": 4650,
+      "sha256": "1590003bed0e93c8eb5e6cab4469cb1466419f5df81cb089d05cb408eec972cb"
+    },
+    {
+      "path": "build/wt-integration/postprefix-vote-residual-screen-E9EsSmVK/validation.json",
+      "bytes": 11353,
+      "sha256": "471106a46ae1296caae4b4f51d402fc87e81fe7402f196efdfc4d7d2061d1c62"
+    },
+    {
+      "path": "build/wt-integration/postprefix-vote-residual-screen-E9EsSmVK/semantics.json",
+      "bytes": 5549,
+      "sha256": "3fd78d6eea739cf6b2b2f351a77bf8c27a27aa847bd27a91ee86d3d0909f8307"
+    },
+    {
+      "path": "build/wt-integration/postprefix-vote-residual-screen-E9EsSmVK/controls.json",
+      "bytes": 6191,
+      "sha256": "5530d05a7114054b5c95b7e48e2fc435f4d3ca28e9848ba0cb9d3195b482bbbc"
+    },
+    {
+      "path": "build/wt-integration/postprefix-vote-residual-screen-E9EsSmVK/synthetic.json",
+      "bytes": 5232,
+      "sha256": "224eb74ea9aebc2b707e91ed70e2ea015136747ae18ea204b16efdb36e6fefb8"
+    },
+    {
+      "path": "build/wt-integration/postprefix-vote-residual-screen-E9EsSmVK/replay.json",
+      "bytes": 12302,
+      "sha256": "d51364af6a0440bd6b521b2230b26a5148d64945385c0736e5848f156a393daf"
+    }
+  ],
+  "scope_measurements": {
+    "isolation": {
+      "exit_code": 0,
+      "cpu_s": 0.050615,
+      "scope_peak_bytes": 17285120,
+      "swap_peak": 0,
+      "elapsed_s": 0.05109
+    },
+    "validation": {
+      "exit_code": 0,
+      "cpu_s": 2.930131,
+      "scope_peak_bytes": 410247168,
+      "swap_peak": 0,
+      "elapsed_s": 2.93566
+    },
+    "semantics": {
+      "exit_code": 0,
+      "cpu_s": 0.068318,
+      "scope_peak_bytes": 21815296,
+      "swap_peak": 0,
+      "elapsed_s": 0.07612
+    },
+    "controls": {
+      "exit_code": 0,
+      "cpu_s": 0.071715,
+      "scope_peak_bytes": 21889024,
+      "swap_peak": 0,
+      "elapsed_s": 0.07183
+    },
+    "synthetic": {
+      "exit_code": 0,
+      "cpu_s": 2.3606,
+      "scope_peak_bytes": 248623104,
+      "swap_peak": 0,
+      "elapsed_s": 2.3624
+    },
+    "replay": {
+      "exit_code": 0,
+      "cpu_s": 1.712524,
+      "scope_peak_bytes": 45494272,
+      "swap_peak": 0,
+      "elapsed_s": 1.714
+    }
+  },
+  "sampling": {
+    "offsets_within_each_window": "128 + 256*j, j=0..255",
+    "quarter_bytes": 16384,
+    "independent_mass_checks_per_window": 2048
+  },
+  "controls": {
+    "synthetic_tests_passed": 9,
+    "constant_stream": {
+      "expected_halt": "blocked",
+      "checks": [
+        256,
+        256
+      ],
+      "known_gain_verified": true
+    },
+    "rejected_edits": {
+      "donor": "body offset 15793: donor 160, replay 161",
+      "native": "native mismatch",
+      "grid": "prefix grid at bit 0"
+    }
+  },
+  "definitions": {
+    "p": "pre-update grid / 65536",
+    "q": "conditional one mass / surviving mass, 8:4:2:1 newest first, no reranking",
+    "r": "0.99*p + 0.01*q if eligible, else p",
+    "disagreements": "p and q strictly opposite sides of 0.5; corrected and spoiled compare q to p",
+    "gain_bits": "sum log2 of observed-label probability under r divided by that under p; positive is better",
+    "ideal_bytes": "gain_bits / 8, not compressed bytes"
+  },
+  "replay": {
+    "study": "postprefix-vote-residual-screen",
+    "plan_sha256": "1366271d55e07edecc081003e6e4e9865720d056257a50beea839ce8a9674396",
+    "implementation": {
+      "bytes": 6912,
+      "sha256": "113a70530c92f0b4efe90a9aae8c67f2588c4a4a4fb874e8ce2aaeea5a71a912"
+    },
+    "inputs": {
+      "bytes": 6450,
+      "sha256": "0c7b0ce7fbc4e5ae33e7136b831364eeacef2c847750d966eadcdb1ae17af9be"
+    },
+    "history": {
+      "bytes": 200704,
+      "sha256": "22f0f1a0a1a3c575d508c7eec51a662200adcdc4dbbbe13d8ef112a29f2b5595"
+    },
+    "records": {
+      "bytes": 11239424,
+      "sha256": "210e66281271ece538af3510078c39ead37e96cde069c8bbfda2f9da6e835ab5"
+    },
+    "scored_once": true,
+    "score_s": 1.6179416137747467,
+    "windows": [
+      {
+        "start": 65536,
+        "end": 131072,
+        "bits": 524288,
+        "checked_bytes": 256,
+        "eligible_bytes": 11472,
+        "eligible_bits": 89967,
+        "disagreements": 734,
+        "corrected": 54,
+        "spoiled": 680,
+        "disagreement_loss_bits": 155.18212052395094,
+        "incumbent_bits": 42251.659937502554,
+        "blended_bits": 42257.96093396148,
+        "gain_bits": -6.300996458927726,
+        "ideal_bytes": -0.7876245573659657,
+        "positive_quarters": 0,
+        "quarters": [
+          {
+            "start": 65536,
+            "end": 81920,
+            "bits": 131072,
+            "checked_bytes": 64,
+            "eligible_bytes": 2846,
+            "eligible_bits": 22330,
+            "disagreements": 183,
+            "corrected": 11,
+            "spoiled": 172,
+            "disagreement_loss_bits": 29.28484876652867,
+            "incumbent_bits": 10708.30051970055,
+            "blended_bits": 10710.05071605277,
+            "gain_bits": -1.750196352221016
+          },
+          {
+            "start": 81920,
+            "end": 98304,
+            "bits": 131072,
+            "checked_bytes": 64,
+            "eligible_bytes": 2890,
+            "eligible_bits": 22672,
+            "disagreements": 169,
+            "corrected": 13,
+            "spoiled": 156,
+            "disagreement_loss_bits": 36.175470727763994,
+            "incumbent_bits": 11010.369380636392,
+            "blended_bits": 11011.56150959367,
+            "gain_bits": -1.1921289572769573
+          },
+          {
+            "start": 98304,
+            "end": 114688,
+            "bits": 131072,
+            "checked_bytes": 64,
+            "eligible_bytes": 3012,
+            "eligible_bits": 23721,
+            "disagreements": 171,
+            "corrected": 12,
+            "spoiled": 159,
+            "disagreement_loss_bits": 37.20344991476268,
+            "incumbent_bits": 10169.73157536301,
+            "blended_bits": 10171.082718748332,
+            "gain_bits": -1.3511433853225479
+          },
+          {
+            "start": 114688,
+            "end": 131072,
+            "bits": 131072,
+            "checked_bytes": 64,
+            "eligible_bytes": 2724,
+            "eligible_bits": 21244,
+            "disagreements": 211,
+            "corrected": 18,
+            "spoiled": 193,
+            "disagreement_loss_bits": 52.5183511148956,
+            "incumbent_bits": 10363.258461802603,
+            "blended_bits": 10365.265989566711,
+            "gain_bits": -2.0075277641072042
+          }
+        ]
+      },
+      {
+        "start": 131072,
+        "end": 196608,
+        "bits": 524288,
+        "checked_bytes": 256,
+        "eligible_bytes": 11437,
+        "eligible_bits": 89428,
+        "disagreements": 828,
+        "corrected": 60,
+        "spoiled": 768,
+        "disagreement_loss_bits": 166.00993890588208,
+        "incumbent_bits": 37423.982145697155,
+        "blended_bits": 37431.85666483668,
+        "gain_bits": -7.874519139523056,
+        "ideal_bytes": -0.984314892440382,
+        "positive_quarters": 0,
+        "quarters": [
+          {
+            "start": 131072,
+            "end": 147456,
+            "bits": 131072,
+            "checked_bytes": 64,
+            "eligible_bytes": 2675,
+            "eligible_bits": 20884,
+            "disagreements": 219,
+            "corrected": 11,
+            "spoiled": 208,
+            "disagreement_loss_bits": 41.10734975312526,
+            "incumbent_bits": 9552.868543954433,
+            "blended_bits": 9555.092602217801,
+            "gain_bits": -2.2240582633671337
+          },
+          {
+            "start": 147456,
+            "end": 163840,
+            "bits": 131072,
+            "checked_bytes": 64,
+            "eligible_bytes": 3147,
+            "eligible_bits": 24641,
+            "disagreements": 212,
+            "corrected": 12,
+            "spoiled": 200,
+            "disagreement_loss_bits": 36.41803585461759,
+            "incumbent_bits": 8171.906638797755,
+            "blended_bits": 8174.131552138617,
+            "gain_bits": -2.224913340861447
+          },
+          {
+            "start": 163840,
+            "end": 180224,
+            "bits": 131072,
+            "checked_bytes": 64,
+            "eligible_bytes": 2751,
+            "eligible_bits": 21504,
+            "disagreements": 197,
+            "corrected": 17,
+            "spoiled": 180,
+            "disagreement_loss_bits": 35.90505967570434,
+            "incumbent_bits": 10521.59586037542,
+            "blended_bits": 10523.537732784553,
+            "gain_bits": -1.9418724091324915
+          },
+          {
+            "start": 180224,
+            "end": 196608,
+            "bits": 131072,
+            "checked_bytes": 64,
+            "eligible_bytes": 2864,
+            "eligible_bits": 22399,
+            "disagreements": 200,
+            "corrected": 20,
+            "spoiled": 180,
+            "disagreement_loss_bits": 52.57949362243488,
+            "incumbent_bits": 9177.611102569548,
+            "blended_bits": 9179.094777695711,
+            "gain_bits": -1.4836751261619838
+          }
+        ]
+      }
+    ],
+    "decision": "fail"
+  }
+}

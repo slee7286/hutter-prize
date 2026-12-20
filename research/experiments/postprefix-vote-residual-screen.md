@@ -25,3 +25,29 @@ The [prior design](causal-multimatch-novelty-gate.md#paper-test-does-order-matte
 The [public FXCM source](https://github.com/kaitz/fx2-cmix/blob/04c5806f99b9b0fa8572be8c8063b4324ec405de/src/models/fxcmv1.cpp#L3544-L3560) and retained `src/models/fxcmv1.cpp:3466,3555–3571` choose **one** best candidate. Both sparse routes cancel prefix mismatches (public line 1727, retained line 1738). Neither is the rank vote. The [public encoder](https://github.com/kaitz/fx2-cmix/blob/04c5806f99b9b0fa8572be8c8063b4324ec405de/src/coder/encoder.cpp#L10-L23) matches the retained encoder byte for byte. Both retained coders split on the 16-bit grid before `Perceive`, consistent with `confidence_score.py:23–30`. This confirms the probability convention, not independence from other mixer inputs.
 
 [Vote and independent scan](../tools/vote_screen.py) · [synthetic controls](../../tests/test_vote_screen.py). The two paper histories give final-bit one masses 4/15 and 1/15. A same-slot collision removes the old votes. Changing the last bit and later bytes cannot change the prediction for that bit or any earlier one. The scanner receives only completed bytes and uses string prefixes to reconstruct each eligible mass independently.
+
+## One replay, two losses
+
+[Window and quarter receipts](postprefix-vote-residual-screen-scores.json). The blend needed to save at least 8 bits in each window. It instead **cost 6.301 and 7.875 bits**. Every quarter got worse. The vote was often available, but on the bits where it took the opposite side it usually contradicted a correct incumbent.
+
+| Intermediate bytes | `[65536,131072)` | `[131072,196608)` |
+|---|---:|---:|
+| Eligible bytes / 65,536 | 11,472 | 11,437 |
+| Eligible bits / 524,288 | 89,967 | 89,428 |
+| Strict p vs q disagreements | 734 | 828 |
+| Incumbent errors corrected by q | 54 | 60 |
+| Correct incumbent decisions spoiled by q | 680 | 768 |
+| Incumbent loss on disagreements (bits) | 155.182121 | 166.009939 |
+| Incumbent loss on all bits | 42,251.659938 | 37,423.982146 |
+| Blended loss on all bits | 42,257.960934 | 37,431.856665 |
+| Gain (bits, positive is better) | −6.300996 | −7.874519 |
+| Ideal byte equivalent | −0.787625 | −0.984315 |
+
+| Gain in bits per 16,384 B | Q1 | Q2 | Q3 | Q4 |
+|---|---:|---:|---:|---:|
+| First window | −1.750196 | −1.192129 | −1.351143 | −2.007528 |
+| Second window | −2.224058 | −2.224913 | −1.941872 | −1.483675 |
+
+One continuous state, no guard scoring. The independent scan matched the table at all 256 sampled positions in each window, including all 2,048 bit-mass checks per window. Integer-mass log ratios and separately summed losses agreed within 1e−8 bits per quarter and window. All nine synthetic tests passed. A separate constant-stream control correctly blocked for lack of strict disagreements despite positive log gain. No scoring retry or alternate blend.
+
+The isolated scoring command took 1.714 s wall and 1.713 s scope CPU, peaking at 45,494,272 B. The largest measured scope was input verification at 410,247,168 B. All scopes exited zero with zero swap. Local commands and outputs are pinned in the receipts. The trial used 69,632 B allocated on disk plus private temporary storage capped at 32 MiB per sequential command. These are diagnostic costs, not compressor costs.
