@@ -21,3 +21,7 @@ In the retained source, `src/runner.cpp:839–852,904–922` creates the predict
 ## Literature
 
 [Two primary papers and the implementation lead](causal-multimatch-novelty-gate-papers.md). The useful comparison is a cache of earlier text added to an existing predictor, not a free index of the training corpus. Neither paper establishes how often several continuations disagree in this intermediate stream or whether fx2 already captures their information. That is the distinction to trace in source.
+
+## What fx2 already does
+
+[Source trace](causal-multimatch-novelty-gate-trace.md) · [registration cross-check](causal-multimatch-novelty-gate-registration.json). FXCM already tracks up to four match candidates but selects one winner per bit. Other inputs include order-eight bit histories, PPMd suffix frequencies and even four packed follower bytes under a shorter key. The proposed combination of exact key and rank-weighted votes is not an explicit mixer input. Whether it adds useful information beyond the existing mixture remains open.
