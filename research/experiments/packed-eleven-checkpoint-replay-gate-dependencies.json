@@ -1,0 +1,246 @@
+{
+  "study": "packed-eleven-checkpoint-replay-gate",
+  "plan_sha256": "a0a6af7c8350269f8a5f63e8cae72f2bad289d82b7b8b529590f2b1b9227cbc8",
+  "inputs": {
+    "bytes": 20140,
+    "sha256": "dc3ebfe3e4c64fb435bc60c40baca2ab2b53b4141a0ccff7e7f835b19ad6e687"
+  },
+  "asserted_lines": {
+    "build/wt-integration/packed11-release-dco5pu5p/src/src/runner.cpp": {
+      "845": "Predictor p(",
+      "852": "Compress(",
+      "912": "Predictor p(",
+      "922": "Decompress(",
+      "1004": "selfextract_decomp();",
+      "1013": ".tfweights",
+      "1028": "enwik9_uncompressed",
+      "1052": "selfextract_comp();",
+      "1071": ".tfweights",
+      "1086": ".tfweights"
+    },
+    "build/wt-integration/packed11-release-dco5pu5p/src/src/predictor.cpp": {
+      "224": "!ppmd_only_",
+      "230": "TransformerOpt",
+      "573": "transformer_->step(",
+      "695": "TransformerByteUpdate();"
+    },
+    "build/wt-integration/packed11-release-dco5pu5p/src/src/coder/decoder.cpp": {
+      "21": "p_->Predict()",
+      "31": "Perceive("
+    },
+    "build/wt-integration/packed11-release-dco5pu5p/src/src/coder/encoder.cpp": {
+      "15": "p_->Predict()",
+      "23": "Perceive("
+    },
+    "build/wt-integration/packed11-release-dco5pu5p/src/cpp_infer/src/opt/arena_build.cpp": {
+      "50": "FX2TFT11",
+      "51": "load_compressed("
+    },
+    "build/wt-integration/packed11-release-dco5pu5p/src/cpp_infer/src/opt/model_opt.cpp": {
+      "271": "M.load(path)"
+    },
+    "build/wt-integration/packed11-release-dco5pu5p/src/src/readalike_prepr/self_extract.h": {
+      "196": ".tfweights",
+      "201": "RestoreArticleOrder()",
+      "247": ".tfweights",
+      "251": ".ready4cmix_decomp"
+    },
+    "build/weight-research-src/make_training_data.sh": {
+      "7": "--ppmd-only"
+    },
+    "build/weight-research-src/training_recipes/cooldown.py": {
+      "118": "6m-q4.tch",
+      "129": "ppmd-bytes.uint8",
+      "130": "ppmd-probs.float16",
+      "131": "article-boundaries.int32",
+      "188": "train("
+    },
+    "build/weight-research-src/pysrc/data.py": {
+      "70": "np.fromfile",
+      "79": "n_tokens",
+      "97": "np.memmap"
+    }
+  },
+  "phase": "dependencies",
+  "start_epoch": 1797735266.3277698,
+  "wall_s": 0.26939,
+  "memory_max": 8912896000,
+  "memory_peak": 212140032,
+  "swap_max": 0,
+  "events": [
+    "low 0",
+    "high 0",
+    "max 0",
+    "oom 0",
+    "oom_kill 0",
+    "oom_group_kill 0",
+    "sock_throttled 0"
+  ],
+  "status": [
+    {
+      "child-pid": 3540855,
+      "cgroup-namespace": 4026535178,
+      "ipc-namespace": 4026535175,
+      "mnt-namespace": 4026532953,
+      "net-namespace": 4026535179,
+      "pid-namespace": 4026535177,
+      "uts-namespace": 4026533467
+    },
+    {
+      "exit-code": 0
+    }
+  ],
+  "wrapper_exit": 0,
+  "cpu": [
+    0
+  ],
+  "network": "net:[4026535179]",
+  "uid": 1000,
+  "interfaces": [
+    "lo"
+  ],
+  "home": false,
+  "tmpfs": 268435456,
+  "result": {
+    "programs": {
+      "cmix": {
+        "physical": {
+          "code": 167504,
+          "dictionary": 100096,
+          "order": 187694,
+          "weights": 2903278,
+          "footer": 16
+        },
+        "external": [
+          "corpus"
+        ],
+        "incumbent_steps": [
+          [
+            "dict",
+            "model"
+          ],
+          [
+            "predictor"
+          ]
+        ],
+        "optimistic_replay_with_q4": [
+          [
+            "dict"
+          ],
+          [
+            "transformed"
+          ],
+          [
+            "PPMd_inputs"
+          ],
+          [
+            "final_state"
+          ],
+          [
+            "model"
+          ],
+          [
+            "predictor"
+          ]
+        ],
+        "optimistic_inputs_close": true
+      },
+      "archive9": {
+        "physical": {
+          "code": 167504,
+          "dictionary": 100096,
+          "payload": 93768588,
+          "weights": 2903278,
+          "footer": 16
+        },
+        "external": [],
+        "incumbent_steps": [
+          [
+            "dict",
+            "model"
+          ],
+          [
+            "predictor"
+          ],
+          [
+            "decode_stream"
+          ],
+          [
+            "restored_corpus"
+          ],
+          [
+            "corpus"
+          ]
+        ],
+        "optimistic_replay_with_q4": [
+          [
+            "dict"
+          ]
+        ],
+        "optimistic_inputs_close": false
+      }
+    },
+    "incumbent": true,
+    "controls": {
+      "extractor_order": "not present even though footer stores size",
+      "future_corpus": "blocked even granting q4 and order",
+      "independently_supplied_examples": "break dependency only; charge and computation still required"
+    },
+    "dependencies": {
+      "common": {
+        "dict": [
+          "dictionary",
+          "code"
+        ],
+        "decode_stream": [
+          "predictor",
+          "payload",
+          "dict"
+        ],
+        "restored_corpus": [
+          "decode_stream",
+          "code"
+        ],
+        "predictor": [
+          "model",
+          "code",
+          "dict"
+        ]
+      },
+      "incumbent": {
+        "model": [
+          "weights",
+          "code"
+        ]
+      },
+      "replay": {
+        "transformed": [
+          "corpus",
+          "order",
+          "dict",
+          "code"
+        ],
+        "PPMd_inputs": [
+          "transformed"
+        ],
+        "final_state": [
+          "q4",
+          "PPMd_inputs"
+        ],
+        "model": [
+          "final_state",
+          "code"
+        ]
+      },
+      "archive_only": {
+        "corpus": [
+          "restored_corpus"
+        ]
+      }
+    },
+    "header_bytes": 37,
+    "transformed_tokens": 586459020,
+    "vocabulary": 205,
+    "raw_prior_bytes_if_materialized": 240448198200
+  }
+}
