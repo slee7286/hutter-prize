@@ -1,0 +1,372 @@
+{
+  "study": "packed-eleven-causal-weight-context-screen",
+  "plan_sha256": "45838b29f63e1a2e55ef71fb205411293e9fd87f9c909afe67747de356f7a568",
+  "inputs": {
+    "bytes": 9602,
+    "sha256": "15d00d708fc6c5a070f6138a5ef4d2172a5f67e45508f5be5463eddfe9bbff29"
+  },
+  "control": {
+    "bytes": 13714,
+    "sha256": "68affa1ea21140a6f75da4e0f8695f2a237eb87f8b76e3f24869a6d52133ff05"
+  },
+  "implementation": {
+    "research/tools/weight_context.py": {
+      "bytes": 4396,
+      "sha256": "0279fef267ad0f71486de50e4a0941ecd3fb6e1b1d36720cadcec331b0fa8bd5"
+    },
+    "research/tools/weight_adaptive.py": {
+      "bytes": 1335,
+      "sha256": "1885e50211876a17595287c5bc4912035416c3f0fd2dd09ef86d3bcdfa56f91e"
+    },
+    "research/tools/weight_tables/weight_context.hpp": {
+      "bytes": 1902,
+      "sha256": "78ae53973dd87aac43258884ec78ed703097829141422370fccaba8b1038bf9a"
+    }
+  },
+  "implementation_commit": "06e40e38748556154cbbb242372416cfc1d5569d",
+  "settings": {
+    "B": "FX2TFC0B",
+    "C": "FX2TFC0C",
+    "C_only": "select second tree if previous decoded weight was zero",
+    "initial_previous_zero": false,
+    "counts_initial": [
+      1,
+      1
+    ],
+    "rescale_at": 32768,
+    "rescale": "per-count ceil(n/2) after increment",
+    "probability_zero": "round half up to 11-bit units, clamp 1 to 2047",
+    "state": "reset per quantized tensor; 2x16 Counter with one unused node per tree",
+    "max_tree_bytes": 256,
+    "order": "weight + 7, all four bits MSB first",
+    "framing": "8 byte magic, le32 tensor count, v2 range stream including 5 final shifts"
+  },
+  "builds": [
+    {
+      "phase": "write_B",
+      "start": 1797731481.353399,
+      "wall_s": 1.3537,
+      "memory_max": 8912896000,
+      "swap_max": 0,
+      "memory_peak": 114241536,
+      "memory_events": [
+        "low 0",
+        "high 0",
+        "max 0",
+        "oom 0",
+        "oom_kill 0",
+        "oom_group_kill 0",
+        "sock_throttled 0"
+      ],
+      "wrapper_exit": 0,
+      "status": [
+        {
+          "child-pid": 3447515,
+          "cgroup-namespace": 4026535422,
+          "ipc-namespace": 4026535420,
+          "mnt-namespace": 4026535304,
+          "net-namespace": 4026535423,
+          "pid-namespace": 4026535421,
+          "uts-namespace": 4026535305
+        },
+        {
+          "exit-code": 0
+        }
+      ],
+      "isolation": {
+        "cpu": [
+          0
+        ],
+        "uid": 1000,
+        "network": "net:[4026535423]",
+        "interfaces": [
+          "lo"
+        ],
+        "home": false,
+        "tmpfs_bytes": 268435456
+      },
+      "result": {
+        "export": {
+          "bytes": 35032,
+          "sha256": "fa52943241c3288ba803083d55e5b10145097fc603b0c8af3f5e64a96804e3fd"
+        },
+        "compiler": [
+          "g++",
+          "-std=c++17",
+          "-Os",
+          "-s",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-Wl,--gc-sections",
+          "-DRECODE",
+          "-I",
+          "/r/build/weight-research-src/cpp_infer/src",
+          "unit.cpp",
+          "/r/build/weight-research-src/cpp_infer/src/weights_io.cpp",
+          "main.cpp",
+          "-o",
+          "codec"
+        ],
+        "exit": 0,
+        "units": {
+          "unit.cpp": {
+            "bytes": 14210,
+            "sha256": "9716c30ed284c66db0355509fb5ad69ab5d78d513d5d65d3c777b9a6f12ee418"
+          },
+          "main.cpp": {
+            "bytes": 1433,
+            "sha256": "75d92c0effe836ebc9025757a537e30a0200426b31ced5853f233488ce51b1bf"
+          },
+          "transcode.hpp": {
+            "bytes": 1346,
+            "sha256": "c02157432d2edeecda76680168ac87d4f047ceef030c85a33431a1ca9e2611bf"
+          }
+        }
+      }
+    },
+    {
+      "phase": "read_B",
+      "start": 1797731483.1984158,
+      "wall_s": 1.3496,
+      "memory_max": 8912896000,
+      "swap_max": 0,
+      "memory_peak": 109559808,
+      "memory_events": [
+        "low 0",
+        "high 0",
+        "max 0",
+        "oom 0",
+        "oom_kill 0",
+        "oom_group_kill 0",
+        "sock_throttled 0"
+      ],
+      "wrapper_exit": 0,
+      "status": [
+        {
+          "child-pid": 3447729,
+          "cgroup-namespace": 4026535426,
+          "ipc-namespace": 4026535423,
+          "mnt-namespace": 4026534987,
+          "net-namespace": 4026535481,
+          "pid-namespace": 4026535424,
+          "uts-namespace": 4026534990
+        },
+        {
+          "exit-code": 0
+        }
+      ],
+      "isolation": {
+        "cpu": [
+          0
+        ],
+        "uid": 1000,
+        "network": "net:[4026535481]",
+        "interfaces": [
+          "lo"
+        ],
+        "home": false,
+        "tmpfs_bytes": 268435456
+      },
+      "result": {
+        "export": {
+          "bytes": 35032,
+          "sha256": "ceeed838d5ccca88d360b52ccd7b817d696a0f5cc169fb46391dd024198f7497"
+        },
+        "compiler": [
+          "g++",
+          "-std=c++17",
+          "-Os",
+          "-s",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-Wl,--gc-sections",
+          "-I",
+          "/r/build/weight-research-src/cpp_infer/src",
+          "unit.cpp",
+          "/r/build/weight-research-src/cpp_infer/src/weights_io.cpp",
+          "main.cpp",
+          "-o",
+          "codec"
+        ],
+        "exit": 0,
+        "units": {
+          "unit.cpp": {
+            "bytes": 13964,
+            "sha256": "baf2d775e38656ec15bf97f6748113601189db1814476a3ec9d2d52521ba4aae"
+          },
+          "main.cpp": {
+            "bytes": 1565,
+            "sha256": "b73d81254241ccad29855267491543b3587a501e58cb0c308be5a6a09ee03bf0"
+          },
+          "transcode.hpp": {
+            "bytes": 1974,
+            "sha256": "71dac45c7402d435ee65141c706dc2773cffd6314fdfd4a15fb4e8a0e8a0fc72"
+          }
+        }
+      }
+    },
+    {
+      "phase": "write_C",
+      "start": 1797731485.0588436,
+      "wall_s": 1.2999,
+      "memory_max": 8912896000,
+      "swap_max": 0,
+      "memory_peak": 114446336,
+      "memory_events": [
+        "low 0",
+        "high 0",
+        "max 0",
+        "oom 0",
+        "oom_kill 0",
+        "oom_group_kill 0",
+        "sock_throttled 0"
+      ],
+      "wrapper_exit": 0,
+      "status": [
+        {
+          "child-pid": 3447786,
+          "cgroup-namespace": 4026535426,
+          "ipc-namespace": 4026535423,
+          "mnt-namespace": 4026534987,
+          "net-namespace": 4026535481,
+          "pid-namespace": 4026535424,
+          "uts-namespace": 4026534990
+        },
+        {
+          "exit-code": 0
+        }
+      ],
+      "isolation": {
+        "cpu": [
+          0
+        ],
+        "uid": 1000,
+        "network": "net:[4026535481]",
+        "interfaces": [
+          "lo"
+        ],
+        "home": false,
+        "tmpfs_bytes": 268435456
+      },
+      "result": {
+        "export": {
+          "bytes": 35032,
+          "sha256": "14e745456e15904cfdf9e30c4bea6f399b8af810b25126cbb01af6d182b5c7d1"
+        },
+        "compiler": [
+          "g++",
+          "-std=c++17",
+          "-Os",
+          "-s",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-Wl,--gc-sections",
+          "-DRECODE",
+          "-I",
+          "/r/build/weight-research-src/cpp_infer/src",
+          "unit.cpp",
+          "/r/build/weight-research-src/cpp_infer/src/weights_io.cpp",
+          "main.cpp",
+          "-o",
+          "codec"
+        ],
+        "exit": 0,
+        "units": {
+          "unit.cpp": {
+            "bytes": 14210,
+            "sha256": "9716c30ed284c66db0355509fb5ad69ab5d78d513d5d65d3c777b9a6f12ee418"
+          },
+          "main.cpp": {
+            "bytes": 1433,
+            "sha256": "92c3a0b7cd61aa54f5f8a72e94f053572c0147708ac1a67ce1c74141ca00e8a9"
+          },
+          "transcode.hpp": {
+            "bytes": 1345,
+            "sha256": "8fa0d750b3553b65b44eae250292408ca25a3cd09a43fc63f255e05d3b087870"
+          }
+        }
+      }
+    },
+    {
+      "phase": "read_C",
+      "start": 1797731486.927121,
+      "wall_s": 1.351,
+      "memory_max": 8912896000,
+      "swap_max": 0,
+      "memory_peak": 110039040,
+      "memory_events": [
+        "low 0",
+        "high 0",
+        "max 0",
+        "oom 0",
+        "oom_kill 0",
+        "oom_group_kill 0",
+        "sock_throttled 0"
+      ],
+      "wrapper_exit": 0,
+      "status": [
+        {
+          "child-pid": 3447973,
+          "cgroup-namespace": 4026535531,
+          "ipc-namespace": 4026535529,
+          "mnt-namespace": 4026535304,
+          "net-namespace": 4026535532,
+          "pid-namespace": 4026535530,
+          "uts-namespace": 4026535526
+        },
+        {
+          "exit-code": 0
+        }
+      ],
+      "isolation": {
+        "cpu": [
+          0
+        ],
+        "uid": 1000,
+        "network": "net:[4026535532]",
+        "interfaces": [
+          "lo"
+        ],
+        "home": false,
+        "tmpfs_bytes": 268435456
+      },
+      "result": {
+        "export": {
+          "bytes": 35032,
+          "sha256": "930e37a425f82788ef990a5be7ab45d70588761ecb910c7d2d6ab889b66c28f1"
+        },
+        "compiler": [
+          "g++",
+          "-std=c++17",
+          "-Os",
+          "-s",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-Wl,--gc-sections",
+          "-I",
+          "/r/build/weight-research-src/cpp_infer/src",
+          "unit.cpp",
+          "/r/build/weight-research-src/cpp_infer/src/weights_io.cpp",
+          "main.cpp",
+          "-o",
+          "codec"
+        ],
+        "exit": 0,
+        "units": {
+          "unit.cpp": {
+            "bytes": 13963,
+            "sha256": "82e95b757951be71b2782f25e4379c22a28b5c692488456f9281ce1cca0f2865"
+          },
+          "main.cpp": {
+            "bytes": 1565,
+            "sha256": "b73d81254241ccad29855267491543b3587a501e58cb0c308be5a6a09ee03bf0"
+          },
+          "transcode.hpp": {
+            "bytes": 1974,
+            "sha256": "71dac45c7402d435ee65141c706dc2773cffd6314fdfd4a15fb4e8a0e8a0fc72"
+          }
+        }
+      }
+    }
+  ]
+}
