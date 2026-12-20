@@ -45,6 +45,8 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Continuous donor extension](continuous-donor-extension-gate.md) · [grade](continuous-donor-extension-gate-result.json) — **pass for acquisition**. Both later windows aligned on 1,048,576 bits. The isolated encoder matched 16,118 original body bytes without flushing, covering all 15,794 required. Early diagnostic only; no compression gain measured.
 
+[Post-prefix vote screen](postprefix-vote-residual-screen.md) — **registered**. Test one fixed 1% continuation vote against the recorded incumbent on both checked windows. No codec run.
+
 ## What not to repeat without new evidence
 
 | Hypothesis | Outcome | What would change the decision? |
