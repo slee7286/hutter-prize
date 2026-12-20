@@ -17,3 +17,18 @@ Baseline `78d08a57a972dbbf65a2af9ee41eb4693c824abc`. Local trial `build/wt-integ
 ## Control
 
 [Fixture checks](packed-eleven-exact-tensor-reuse-census-inputs.json). The independently produced canonical dumps of both program slices matched the original dump byte for byte. The name-sorted dump was joined to the original v2 traversal, not assumed to be in loader order. All 434 entries matched the frozen ordered manifest and all 434 intervals matched both prior reader traces. Each model has a 16 B header, 2,137 B of tables (including two zero padding bits), 2,901,120 normalization bytes and five final shifts. Both physical slices matched the same pinned object with no residual bytes.
+
+## What repeats
+
+[Scan receipt](packed-eleven-exact-tensor-reuse-census-scan.json) · [every ordinal](packed-eleven-exact-tensor-reuse-census-classes.tsv) · [classifier](../tools/tensor_reuse.py). The model bytes and loader are identical in the two programs. The following counts are **per copy**:
+
+| Class | Tensors | Materialized bytes | Attributed normalization bytes |
+|---|---:|---:|---:|
+| Retain | 389 | 6,034,288 | 2,900,494 |
+| Already implicit | 2 | 33,554,432 | 30 |
+| Backward copy | 43 | 86 | 596 |
+| Repeated scalar fill | 0 | 0 | 0 |
+
+All 43 matches are individual two-byte BF16 scales referencing 22 earlier retained entries. None of the 111 quantized matrices qualifies. The reader materializes a signed byte per quantized value, not two nibbles per byte; the packed bits belong to the probability tables and the range stream. Singletons can be copies, not repetitions within one tensor.
+
+`cpp_infer/src/weights_io_compressed.cpp:298–300,310–350,373–405` in the pinned release tree creates one map before traversal, materializes each value, and inserts it before processing the next. It already reads an earlier entry to generate rotary tables. No entry is evicted. A copy can therefore read its representative at insertion time in that same program. The ordinal lookup and altered decoder are not priced by this observation. Names, shape fields and adaptive state are not duplicated merely because two values match.
