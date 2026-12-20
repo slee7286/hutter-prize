@@ -1,0 +1,121 @@
+{
+  "study": "packed-eleven-release-data-ownership",
+  "plan_sha256": "feeab1f3f433552f76df7ed3e8784d4cf778236be0d6a78895497e740cfcabee",
+  "verdict": "pass",
+  "finding": "All four files reconcile. The independent reader and writer views agree, 18 nonpayload spans matched their expected hashes and both negative controls were detected. Each program needs its own 2,903,278-byte model and 100,096-byte dictionary: the compressor predicts before creating the archive, and the archive starts without the compressor. Only the compressor stores the 187,694-byte order stream. Reject simple deletion: 0 bytes evidenced removable as whole copies. Packed11 still costs 100,298,070 bytes including 6,529,482 nonpayload bytes (5,806,556 model and 722,926 other), 877,646 above target before options. The existing 1,862-byte advantage is 1,942 fewer model bytes minus 80 more code bytes. No codec ran and no new saving was measured. Prioritize a genuinely different representation or regeneration feasibility; price both copies and all replacement costs.",
+  "evidence": [
+    {
+      "path": "research/experiments/packed-eleven-release-data-ownership-inputs.json",
+      "bytes": 15405,
+      "sha256": "0745fbfcde6bc9de56abe4c9e04c493876f72f2b0a5f543c6855b04390c0f24c"
+    },
+    {
+      "path": "research/experiments/packed-eleven-release-data-ownership-assembly.json",
+      "bytes": 6847,
+      "sha256": "a68ff80c467abb8875b1f38f759c13b847f200c378a8ade066bb37a7464be094"
+    },
+    {
+      "path": "research/experiments/packed-eleven-release-data-ownership-readers.json",
+      "bytes": 8432,
+      "sha256": "4ec3e1bc1ba3ebb66c54c94483563b511acc47f0731f4c978e4b7d24959379d9"
+    },
+    {
+      "path": "research/experiments/packed-eleven-release-data-ownership-check.json",
+      "bytes": 4445,
+      "sha256": "0b9ce974872344dedcc61049a36c9574905b52c0384ff02371fef3a91ae98d07"
+    }
+  ],
+  "local_commands": {
+    "path": "build/wt-integration/packed-eleven-release-data-ownership-nd0bBCwd/commands.json",
+    "bytes": 76997,
+    "sha256": "5de0f8b3b4049c6ef83db319fa59c4173910b4b171aac07c19d98ca4b3bc5e70"
+  },
+  "accounting": {
+    "repaired": {
+      "cmix": 3359519,
+      "archive9": 96940413,
+      "roles": {
+        "code": 334928,
+        "dictionary": 200192,
+        "order": 187694,
+        "weights": 5808498,
+        "footer": 32,
+        "payload": 93768588
+      },
+      "machinery": 6531344,
+      "total": 100299932
+    },
+    "packed11": {
+      "cmix": 3358588,
+      "archive9": 96939482,
+      "roles": {
+        "code": 335008,
+        "dictionary": 200192,
+        "order": 187694,
+        "weights": 5806556,
+        "footer": 32,
+        "payload": 93768588
+      },
+      "machinery": 6529482,
+      "total": 100298070
+    },
+    "saving_by_role": {
+      "code": -80,
+      "dictionary": 0,
+      "order": 0,
+      "weights": 1942,
+      "footer": 0,
+      "payload": 0
+    },
+    "pair_saving": 1862,
+    "target": 99420424,
+    "gap_before_options": 877646,
+    "option_bytes": null,
+    "regenerated_payload_change": null
+  },
+  "negative_controls": {
+    "boundary": "reader/writer boundary: dictionary",
+    "missing_copy": "wrong component set"
+  },
+  "proven_required_whole_assets_bytes": 6194442,
+  "ownership": {
+    "cmix": [
+      "weights",
+      "dictionary",
+      "order"
+    ],
+    "archive9": [
+      "weights",
+      "dictionary"
+    ],
+    "scope": "Standalone native modes, not byte-level minimality. Order size in the archive is footer metadata. External probability playback is not an independent fallback.",
+    "unresolved": [
+      "internal packed code",
+      "alternative representations and regeneration"
+    ]
+  },
+  "evidenced_whole_copy_deletion_ceiling_bytes": 0,
+  "new_saving_bytes": null,
+  "replacement_cost_bytes": null,
+  "licensing": null,
+  "eligibility": null,
+  "full_restoration": null,
+  "codec_runs": 0,
+  "builds": 0,
+  "optional_workers": 0,
+  "parent_usage": null,
+  "diagnostic": {
+    "start_epoch": 1797730068,
+    "isolated_process_wall_s": 0.7059,
+    "peak_scope_bytes": 20086784,
+    "trial_disk_bytes": 86016,
+    "report_epoch": 1797730788,
+    "seconds_to_report_by_step": [
+      160,
+      112,
+      209,
+      165,
+      74
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "model": "gpt-6.3-astra",
+  "usage": {
+    "input": 12561,
+    "output": 1462,
+    "total": 14023,
+    "cache_read": 7990,
+    "cache_write": 0
+  },
+  "queries": [
+    {
+      "query": "Hutter Prize fx2 compression github neural network model weights packing source code",
+      "urls": [
+        "https://github.com/blucca/fx2-cmix-transformer-v1",
+        "https://github.com/RileyLeff/cmix-neif-brainfreeze"
+      ]
+    },
+    {
+      "query": "lossless neural network weight compression DeepCABAC context adaptive neighboring weights implementation github",
+      "urls": [
+        "https://iphome.hhi.de/samek/pdf/WieJSTSP20.pdf",
+        "https://www.researchgate.net/publication/333260186_DeepCABAC_Context-adaptive_binary_arithmetic_coding_for_deep_neural_network_compression"
+      ]
+    }
+  ],
+  "proposal": {
+    "study": "packed-eleven-causal-weight-context-screen",
+    "ranked": [
+      {
+        "title": "Screen one causal adaptive weight coder against a matched context-free control",
+        "why": "The two mandatory model copies account for 5,806,556 charged bytes. Closing the gap through them alone requires at least 438,823 bytes per copy before replacement overhead, about 15.1%. Test whether local weight dependence supplies predictability missed by static partitions. A paired lossless coding screen can reject this mechanism cheaply. Net savings are unknown; positive intermediate savings alone cannot qualify a release."
+      },
+      {
+        "title": "Audit exact model regeneration dependencies and charged bootstrap cost",
+        "why": "Regeneration has a theoretical gross ceiling of 5,806,556 bytes across both copies, but no evidence yet establishes a compact deterministic generator or independently available inputs at both startup points. A source-only dependency audit is inexpensive and could rule it out, but cannot establish reproducibility or runtime feasibility. Rank below the directly measurable representation screen."
+      },
+      {
+        "title": "Audit whether article order can be reconstructed from existing compressor inputs",
+        "why": "The verified single order copy limits gross savings to 187,694 bytes before generator code and metadata, leaving at least 689,952 bytes of the gap. This differs from the rejected adjacent deltas, which increased compressed cost by 8,329 bytes. Exact reconstruction and resource feasibility remain unknown; even complete success cannot independently meet the target."
+      }
+    ],
+    "lead": "https://iphome.hhi.de/samek/pdf/WieJSTSP20.pdf",
+    "relevance": "Check whether the suggested adaptive binary coding mechanism exploits causal dependence in already quantized weights without requiring requantization, trained side information or expensive context initialization. The search result is an unverified lead, not evidence of gains on packed11. If the reported benefits depend on changing weights, discard that evidence and judge the fixed lossless screen solely on local measurements.",
+    "control": "Freeze the authenticated packed11 pair at 3,358,588 and 96,939,482 bytes, total 100,298,070 versus repaired 100,299,932 and target 99,420,424. Require the passed ownership ledger, both 2,903,278-byte model ranges, independent original receipts for all 434 tensors, pinned unpacking and packing source, and the verified 93,768,588-byte donor payload including its 37-byte header. Preserve both 100,096-byte dictionaries and the single 187,694-byte order stream. Compare identical tensor symbols in identical original order using the incumbent representation, a context-free adaptive binary arithmetic coder and its single causal-context variant. Hold tensor boundaries, symbol mapping, framing, termination and coder implementation fixed between experimental arms. No payload or predictor changes; the 65,536-byte intermediate prefix and 5,830 settled bytes are not model-compression samples.",
+    "test": "1. In four minutes authenticate both model ranges, independent tensor receipts, source revisions and ownership ledger. Confirm the retained reader exposes exact integer weight symbols and their reversible mapping, and that an existing independently checkable binary arithmetic coding harness is available. Otherwise stop. 2. In five minutes reproduce the incumbent model from the retained tensors byte for byte and independently unpack both retained copies. Require all 434 tensor identities, shapes, symbol values and ordering to agree. Run one deliberate single-symbol corruption through the independent comparison and require detection before proceeding. 3. In six minutes configure one fixed matched pair using the existing harness. Encode each integer symbol in its original fixed-width reversible bit representation, most significant bit first. Both arms use separate adaptive counts by bit position and current symbol bit prefix, initialized to one per outcome, halving counts with upward rounding at total 32768. Reset at each tensor. Only the candidate additionally conditions on whether the preceding decoded weight in that tensor was zero, initializing that flag false. No parameter search or fitted tables. Require bounded context storage before allocation. 4. In eight minutes encode and decode the complete set of 434 tensors once per arm, including actual framing, termination, mapping metadata and any required retained model fields. Use independent original tensor receipts and a separate structural reader to verify decoded values, boundaries and complete input consumption; require a deliberately altered decoded symbol to fail verification. 5. In five minutes record actual complete model lengths B for the context-free arm and C for the causal arm, paired tensor costs, and the optimistic gross pair saving 2 times the difference between 2,903,278 and C. Report the maximum affordable combined incremental executable, bootstrap and option cost as that gross saving minus 877,646. Do not assume those costs vanish or claim a measured release saving. Reserve two minutes for cleanup and receipts. Enforce one CPU, 8500 MiB RAM, no swap, 5 GB scratch, offline isolated codecs, 240 seconds per codec phase and 30 minutes cumulative wall time. No corpus run, training, release build or parameter sweep.",
+    "budget": 30,
+    "pass": "All independent checks and negative controls pass, C is strictly smaller than B, and C is strictly below 2,464,455 bytes per complete model copy. This leaves positive combined overhead headroom against the 877,646-byte gap under unchanged payload accounting. Advance only to a separate source and executable-cost assessment; actual net charged savings, option costs, full-stream equivalence and resource qualification remain unknown.",
+    "fail": "With valid controls and complete measurements, reject this causal mechanism if C is at least B. If C improves on B but is at least 2,464,455 bytes, reject it as a standalone gap-closing representation with positive overhead allowance, retaining any smaller measured margin separately. If B alone clears the size threshold, reconsider the simpler coder rather than crediting causal context. Otherwise prioritize the regeneration dependency audit. No result generalizes to all adaptive coders.",
+    "stop": "Block as inconclusive on missing authenticated inputs, ambiguous symbol mapping, absent suitable existing coding harness, inability to bound context storage or complete the matched phases within the caps, incumbent reproduction mismatch, any independent verification disagreement, undetected mutation, malformed framing, resource breach or timeout. Stop at the first failed prerequisite or control without running subsequent candidate phases. Record the missing prerequisite or failing receipt, not zero savings. This proposal authorizes no execution, scheduling, external contact or publication."
+  },
+  "closed": "2026-12-20T01:40:43.907654+00:00",
+  "workers": [],
+  "planner_attempts": 1,
+  "evidence_bytes": 6695,
+  "result_sha256": "95aab34e2c94ae3b138e6649bcc0c2dbe12e30e835ff6ca66a7b360bf8f64293",
+  "plan_sha256": "feeab1f3f433552f76df7ed3e8784d4cf778236be0d6a78895497e740cfcabee",
+  "context_sha256": "a5d73ee9b4a192df2b7afa50ff5f3544bdb3b7df37ed7e0b75f87437fccac2f2",
+  "sources_sha256": "fa9e46a990b6be9e5c686301d0aa79d17d12f31e34ec5a43a80ab28fbdc29dc0"
+}

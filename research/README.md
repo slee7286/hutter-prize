@@ -1,8 +1,8 @@
-# Research handoff · 19 December 2026
+# Research handoff · 20 December 2026
 
 **[Current proposal](next.md)** · [Completed plans and search decisions](experiments/archive/README.md) · [How to finish a study](agent-lab.md#finish-the-active-study-not-just-its-last-command)
 
-The [donor boundary audit](experiments/packed-eleven-donor-boundary-audit.md) **passed**. Both research archives match the portable donor across all 93,768,588 payload bytes. The existing 1,862 B improvement is entirely packaging: 1,942 B less model data across both copies, offset by 80 B more code. This confirms the ledger, not regeneration or restoration. A release-data inventory can now use the verified boundaries. The [fixed confidence correction](experiments/packed-eleven-confidence-screen.md) remains rejected on the tested prefix.
+The [release-data ownership audit](experiments/packed-eleven-release-data-ownership.md) **passed**. Both programs need their own model and dictionary. Only the compressor stores the article order. Simple deletion cannot recover any of those five ranges. The [inherited payload](experiments/packed-eleven-donor-boundary-audit.md) is unchanged; the pair still totals 100,298,070 B, 877,646 B above target before options. Prioritize a different representation or test whether regeneration is feasible. Neither has a measured saving yet.
 
 ## What we have
 

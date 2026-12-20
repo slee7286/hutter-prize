@@ -52,3 +52,21 @@ Each model includes a 16-byte header and a 2,901,125-byte range stream. Between 
 On one in-memory copy of the packed11 archive map, moving the dictionary/model boundary from 267,600 to 267,601 preserved coverage and total length but failed the dictionary boundary check. Removing the archive model entry on another copy failed the component-set check. Neither mutation touched a release file.
 
 The four offline processes took 0.7059 s combined wall time, excluding source review and lab operations. Peak scoped memory was 20,086,784 B. The local trial, including `commands.json`, occupied 86,016 B on disk at measurement. Host: Ryzen 7 5700X3D, Linux 7.0.0-44-generic x86_64. Each receipt records its scope and termination checks.
+
+## Decision
+
+[Pass: ownership resolved; reject simple deletion](packed-eleven-release-data-ownership-result.json). The compressor needs its model before it creates the archive. The standalone archive cannot depend on the compressor. Both need their own verified dictionary, and the compressor alone needs the order stream. These five ranges total 6,194,442 B in packed11. No existing standalone path supplies a missing object.
+
+| Charged bytes across the pair | Repaired | Packed11 | Saving |
+|---|---:|---:|---:|
+| Packed code | 334,928 | 335,008 | −80 |
+| Dictionaries | 200,192 | 200,192 | 0 |
+| Order | 187,694 | 187,694 | 0 |
+| Models | 5,808,498 | 5,806,556 | 1,942 |
+| Footers | 32 | 32 | 0 |
+| Inherited payload | 93,768,588 | 93,768,588 | 0 |
+| **Total** | **100,299,932** | **100,298,070** | **1,862** |
+
+Packed11's 6,529,482 nonpayload bytes include 722,926 B outside the models. The ceiling for evidenced whole-copy deletion under the unchanged entry points is **0 B**. This is not a proof of byte-level minimality. Internal packed-code use and possible replacements remain unresolved. No unpriced replacement receives credit. Test a different representation or the feasibility of regeneration instead.
+
+The existing pair remains 877,646 B above target before options. This static study made no new pair, ran no codec and demonstrated no new saving. Option charges, regeneration costs and payload changes, licensing, eligibility and full restoration remain unknown.
