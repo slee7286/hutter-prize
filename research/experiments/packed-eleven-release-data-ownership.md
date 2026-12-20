@@ -13,3 +13,18 @@ Frozen key: `packed-eleven-release-data-ownership:feeab1f3f433552f76df7ed3e8784d
 ## Inputs
 
 [Authentication and file pins](packed-eleven-release-data-ownership-inputs.json). Both trees are based on `83f2603f3f7751da5f429fd32669807eb8510494`. Unchanged readers matched Git blobs. The complete packed11 diff matched the previous pin. Three retained label builds had the same diff and core identity; the receipt selects one. The [repaired loader patch](../tools/weight_tables/release-loader.patch) reverse-checks there, order restoration is identical in both trees, and applying the [11-bit loader transformation](../tools/packed11.py) and dispatch substitution in memory gives the exact packed11 reader files. Both repaired identities agree with the original repair and native recheck, not their equal-size predecessors. The independently pinned program and component receipts and prior maps agree. This is source correspondence through retained build evidence, not a fresh reproducible build.
+
+## Writer view, frozen before tracing the readers
+
+The [forward ledger](packed-eleven-release-data-ownership-assembly.json) records absolute half-open spans, sizes and expected identities. Its [calculator](../tools/release_assembly.py) received component receipts, not the binaries, reader source or earlier maps. [Label integration](../tools/label_integration.py) stores order only in the compressor. [Repair](../tools/repaired_pair.py) replaces the dictionary. [Packed11](../tools/packed11_release.py) replaces code and weights. [Assembly](../tools/weight_integration.py) concatenates components without alignment, then appends four little-endian 32-bit counts. Both footers carry the order size. The archive alone contains the framed payload, charged once. Packed code is an opaque whole, including internal headers and any internal alignment.
+
+| Packed11 region | cmix | archive9 |
+|---|---:|---:|
+| Packed code | [0, 167504) | [0, 167504) |
+| Dictionary | [167504, 267600) | [167504, 267600) |
+| Order | [267600, 455294) | absent |
+| Model | [455294, 3358572) | [267600, 3170878) |
+| Inherited stream | absent | [3170878, 96939466) |
+| Footer | [3358572, 3358588) | [96939466, 96939482) |
+
+Each model includes a 16-byte header and a 2,901,125-byte range stream. Between them, the 1,554 table values occupy 3,108 B in the repaired control and 2,137 B in packed11. The two high padding bits of the final packed table byte are not two removable bytes. The model subdivisions and 37-byte payload header are not additional charges.

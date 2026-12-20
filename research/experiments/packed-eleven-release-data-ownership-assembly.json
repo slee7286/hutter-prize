@@ -1,0 +1,265 @@
+{
+  "study": "packed-eleven-release-data-ownership",
+  "plan_sha256": "feeab1f3f433552f76df7ed3e8784d4cf778236be0d6a78895497e740cfcabee",
+  "inputs": {
+    "bytes": 15405,
+    "sha256": "0745fbfcde6bc9de56abe4c9e04c493876f72f2b0a5f543c6855b04390c0f24c"
+  },
+  "implementation": {
+    "bytes": 3603,
+    "sha256": "10e0008bdd997c7657d53e2cb9f9e33f15e8dd3c7d6ce042d8537e57a8b4b2cd"
+  },
+  "unit": "Half-open absolute physical bytes; model detail subdivides weights. Only archive contains payload. No external padding.",
+  "phase": "writer",
+  "start": 1797730340.8611474,
+  "wall_s": 0.0632,
+  "memory_max": 8912896000,
+  "swap_max": 0,
+  "memory_peak": 17006592,
+  "memory_events": [
+    "low 0",
+    "high 0",
+    "max 0",
+    "oom 0",
+    "oom_kill 0",
+    "oom_group_kill 0",
+    "sock_throttled 0"
+  ],
+  "wrapper_exit": 0,
+  "status": [
+    {
+      "child-pid": 3402219,
+      "cgroup-namespace": 4026535187,
+      "ipc-namespace": 4026535185,
+      "mnt-namespace": 4026534991,
+      "net-namespace": 4026535188,
+      "pid-namespace": 4026535186,
+      "uts-namespace": 4026535125
+    },
+    {
+      "exit-code": 0
+    }
+  ],
+  "isolation": {
+    "cpu": [
+      0
+    ],
+    "uid": 1000,
+    "network": "net:[4026535188]",
+    "interfaces": [
+      "lo"
+    ],
+    "home": false,
+    "tmpfs_bytes": 268435456
+  },
+  "result": {
+    "repaired/cmix": {
+      "regions": {
+        "code": {
+          "start": 0,
+          "end": 167464,
+          "bytes": 167464,
+          "sha256": "3c8bd6690d8ec799333347289a451a2d3258cb8f9031e5d1d92f32fef719f8e7"
+        },
+        "dictionary": {
+          "start": 167464,
+          "end": 267560,
+          "bytes": 100096,
+          "sha256": "e2fc4bf0b0ad6bbb99c394a4d0b3386a121c53726718a71a080639d8910b59cc"
+        },
+        "order": {
+          "start": 267560,
+          "end": 455254,
+          "bytes": 187694,
+          "sha256": "a42016bf957d395a15e9a6516570cdb886b7813defbf863b528050289e47caba"
+        },
+        "weights": {
+          "start": 455254,
+          "end": 3359503,
+          "bytes": 2904249,
+          "sha256": "0de34e42cdb028cce2dbf413d5c2068ebf1aca858971365ecc6801a714ab57fa"
+        },
+        "footer": {
+          "start": 3359503,
+          "end": 3359519,
+          "bytes": 16,
+          "sha256": "9850621adbbcd2a1f3232e0563f6b431e6bb13c8584b82bae0f2e66e1792c1b2"
+        }
+      },
+      "total": 3359519,
+      "nonpayload": 3359519,
+      "gap_bytes": 0,
+      "model": {
+        "header": [
+          455254,
+          455270
+        ],
+        "tables": [
+          455270,
+          458378
+        ],
+        "range_stream": [
+          458378,
+          3359503
+        ],
+        "padding_bits": 0
+      }
+    },
+    "repaired/archive9": {
+      "regions": {
+        "code": {
+          "start": 0,
+          "end": 167464,
+          "bytes": 167464,
+          "sha256": "3c8bd6690d8ec799333347289a451a2d3258cb8f9031e5d1d92f32fef719f8e7"
+        },
+        "dictionary": {
+          "start": 167464,
+          "end": 267560,
+          "bytes": 100096,
+          "sha256": "e2fc4bf0b0ad6bbb99c394a4d0b3386a121c53726718a71a080639d8910b59cc"
+        },
+        "weights": {
+          "start": 267560,
+          "end": 3171809,
+          "bytes": 2904249,
+          "sha256": "0de34e42cdb028cce2dbf413d5c2068ebf1aca858971365ecc6801a714ab57fa"
+        },
+        "payload": {
+          "start": 3171809,
+          "end": 96940397,
+          "bytes": 93768588,
+          "sha256": "23790928a63e4a33c918176a09ff0f7b16a047c4f0d4a7bb491975930fd9d710"
+        },
+        "footer": {
+          "start": 96940397,
+          "end": 96940413,
+          "bytes": 16,
+          "sha256": "d117e762f4a8cd99469fec95471eb2cb4f78039b633a20fc1ec800dec7727dce"
+        }
+      },
+      "total": 96940413,
+      "nonpayload": 3171825,
+      "gap_bytes": 0,
+      "model": {
+        "header": [
+          267560,
+          267576
+        ],
+        "tables": [
+          267576,
+          270684
+        ],
+        "range_stream": [
+          270684,
+          3171809
+        ],
+        "padding_bits": 0
+      }
+    },
+    "packed11/cmix": {
+      "regions": {
+        "code": {
+          "start": 0,
+          "end": 167504,
+          "bytes": 167504,
+          "sha256": "33a460e3e29b5ef06f9d28bb03dcb15f9f7718b23696c90a2b9ca195f59386ae"
+        },
+        "dictionary": {
+          "start": 167504,
+          "end": 267600,
+          "bytes": 100096,
+          "sha256": "e2fc4bf0b0ad6bbb99c394a4d0b3386a121c53726718a71a080639d8910b59cc"
+        },
+        "order": {
+          "start": 267600,
+          "end": 455294,
+          "bytes": 187694,
+          "sha256": "a42016bf957d395a15e9a6516570cdb886b7813defbf863b528050289e47caba"
+        },
+        "weights": {
+          "start": 455294,
+          "end": 3358572,
+          "bytes": 2903278,
+          "sha256": "9802a0e4e4deb00a761e435ba114e24dd284cd68b96ac6ad2281d92ab8b57877"
+        },
+        "footer": {
+          "start": 3358572,
+          "end": 3358588,
+          "bytes": 16,
+          "sha256": "4926904f99e2619c271c095a5b1576e8a5c38f2d5f0692e9298fde16a474c134"
+        }
+      },
+      "total": 3358588,
+      "nonpayload": 3358588,
+      "gap_bytes": 0,
+      "model": {
+        "header": [
+          455294,
+          455310
+        ],
+        "tables": [
+          455310,
+          457447
+        ],
+        "range_stream": [
+          457447,
+          3358572
+        ],
+        "padding_bits": 2
+      }
+    },
+    "packed11/archive9": {
+      "regions": {
+        "code": {
+          "start": 0,
+          "end": 167504,
+          "bytes": 167504,
+          "sha256": "33a460e3e29b5ef06f9d28bb03dcb15f9f7718b23696c90a2b9ca195f59386ae"
+        },
+        "dictionary": {
+          "start": 167504,
+          "end": 267600,
+          "bytes": 100096,
+          "sha256": "e2fc4bf0b0ad6bbb99c394a4d0b3386a121c53726718a71a080639d8910b59cc"
+        },
+        "weights": {
+          "start": 267600,
+          "end": 3170878,
+          "bytes": 2903278,
+          "sha256": "9802a0e4e4deb00a761e435ba114e24dd284cd68b96ac6ad2281d92ab8b57877"
+        },
+        "payload": {
+          "start": 3170878,
+          "end": 96939466,
+          "bytes": 93768588,
+          "sha256": "23790928a63e4a33c918176a09ff0f7b16a047c4f0d4a7bb491975930fd9d710"
+        },
+        "footer": {
+          "start": 96939466,
+          "end": 96939482,
+          "bytes": 16,
+          "sha256": "6205d268b3e9189b4862ad489574efa767b3aa17ba2a18708ee61d8a04b6424e"
+        }
+      },
+      "total": 96939482,
+      "nonpayload": 3170894,
+      "gap_bytes": 0,
+      "model": {
+        "header": [
+          267600,
+          267616
+        ],
+        "tables": [
+          267616,
+          269753
+        ],
+        "range_stream": [
+          269753,
+          3170878
+        ],
+        "padding_bits": 2
+      }
+    }
+  }
+}
