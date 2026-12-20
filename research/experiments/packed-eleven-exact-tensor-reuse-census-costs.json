@@ -1,0 +1,157 @@
+{
+  "study": "packed-eleven-exact-tensor-reuse-census",
+  "plan_sha256": "f24e8924c1d32b5c01b0b54480dbe917e7ab557bef7a74f70982c87d78e37a47",
+  "inputs": [
+    {
+      "path": "research/experiments/packed-eleven-exact-tensor-reuse-census-inputs.json",
+      "bytes": 10073,
+      "sha256": "fb888afdb50567f499d3a432b9d3399bf35c2cfc2c5f09d70e61f061af48c60b"
+    },
+    {
+      "path": "research/experiments/packed-eleven-exact-tensor-reuse-census-scan.json",
+      "bytes": 2396,
+      "sha256": "1b427ce9787436c333bc762b7f45e79ef4b3b56cb24eb3026dc2e393077316b4"
+    },
+    {
+      "path": "research/experiments/packed-eleven-exact-tensor-reuse-census-classes.tsv",
+      "bytes": 30902,
+      "sha256": "68d07bf53ce0d17faac9454042618f4bcb703c96d36e0e923f4882fcd7065c91"
+    },
+    {
+      "path": "research/experiments/packed-eleven-exact-tensor-reuse-census-inverse.json",
+      "bytes": 3827,
+      "sha256": "93d93fe37c654750a6a5c4c4ea754757908b5f3a221c7722988ec602b2dd27c4"
+    },
+    {
+      "path": "research/tools/tensor_bound.py",
+      "bytes": 1792,
+      "sha256": "c822e2ccb0012d87223a60987ddffbfe9a2ccac85b335e52f33438dcd609b31f"
+    },
+    {
+      "path": "build/wt-integration/packed11-release-dco5pu5p/src/cpp_infer/src/weights_io_compressed.cpp",
+      "bytes": 14477,
+      "sha256": "e19f2c73d4909048b91f0a08db6b2d8481208df55c60d8ef91ffaa10e5632324"
+    },
+    {
+      "path": "research/tools/weight_tables/transcode.hpp",
+      "bytes": 1974,
+      "sha256": "71dac45c7402d435ee65141c706dc2773cffd6314fdfd4a15fb4e8a0e8a0fc72"
+    },
+    {
+      "path": "research/tools/weight_tables/main.cpp",
+      "bytes": 1565,
+      "sha256": "b73d81254241ccad29855267491543b3587a501e58cb0c308be5a6a09ee03bf0"
+    }
+  ],
+  "local_invocations": [
+    {
+      "path": "build/wt-integration/packed-eleven-exact-tensor-reuse-census-sqQysw0w/commands.json",
+      "bytes": 47352,
+      "sha256": "e3e02af011da6cd5368c99f958e31db20b9f8560246489635ac66d062c5a1142"
+    }
+  ],
+  "cost_scope": "Fixed packed11 probabilities, one normalized range stream per model. Lower bound on unchanged matrix cost only. All other model costs waived. Null = unknown, not zero.",
+  "phase": "bound",
+  "start_epoch": 1797753168.1876364,
+  "wall_s": 0.49325,
+  "memory_max": 8912896000,
+  "memory_peak": 96174080,
+  "swap_max": 0,
+  "events": [
+    "low 0",
+    "high 0",
+    "max 0",
+    "oom 0",
+    "oom_kill 0",
+    "oom_group_kill 0",
+    "sock_throttled 0"
+  ],
+  "status": [
+    {
+      "child-pid": 3934547,
+      "cgroup-namespace": 4026534135,
+      "ipc-namespace": 4026534133,
+      "mnt-namespace": 4026532958,
+      "net-namespace": 4026534136,
+      "pid-namespace": 4026534134,
+      "uts-namespace": 4026532961
+    },
+    {
+      "exit-code": 0
+    }
+  ],
+  "wrapper_exit": 0,
+  "cpu": [
+    0
+  ],
+  "network": "net:[4026534136]",
+  "uid": 1000,
+  "interfaces": [
+    "lo"
+  ],
+  "home": false,
+  "tmpfs": 268435456,
+  "result": {
+    "unchanged_matrices": 111,
+    "symbols": 5868864,
+    "split_events": 23218749,
+    "table_words": 1554,
+    "distinct_splits_checked": 682,
+    "units_per_bit": 256,
+    "contraction_units": 5668352972,
+    "programs": {
+      "cmix": {
+        "model": 2903278,
+        "eligible_raw": 86,
+        "attributed_normalization": 596,
+        "independently_removable": null,
+        "bitmap": 55,
+        "ops": 43,
+        "ordinals": 86,
+        "literals": 0,
+        "reference_cost": 184,
+        "minimum_normalizations": 2767750,
+        "ceiling_free_references": 135528,
+        "ceiling_after_explicit_references": 135344,
+        "unknown": [
+          "decoder",
+          "alignment",
+          "framing and adaptive state changes",
+          "options"
+        ]
+      },
+      "archive9": {
+        "model": 2903278,
+        "eligible_raw": 86,
+        "attributed_normalization": 596,
+        "independently_removable": null,
+        "bitmap": 55,
+        "ops": 43,
+        "ordinals": 86,
+        "literals": 0,
+        "reference_cost": 184,
+        "minimum_normalizations": 2767750,
+        "ceiling_free_references": 135528,
+        "ceiling_after_explicit_references": 135344,
+        "unknown": [
+          "decoder",
+          "alignment",
+          "framing and adaptive state changes",
+          "options"
+        ]
+      }
+    },
+    "pair": {
+      "required": 877646,
+      "free_reference_ceiling": 271056,
+      "minimum_shortfall": 606590,
+      "reference_bytes": 368,
+      "ceiling_after_explicit_references": 270688,
+      "nonmodel_nonpayload": 722926,
+      "shortfall_if_other_free": 154720,
+      "payload": 93768588,
+      "payload_percent_needed": 0.9359701566584323,
+      "model_percent_needed": 15.114742714958746
+    }
+  }
+}

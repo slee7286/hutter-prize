@@ -38,3 +38,30 @@ All 43 matches are individual two-byte BF16 scales referencing 22 earlier retain
 [Two isolated checks](packed-eleven-exact-tensor-reuse-census-inverse.json). A second parser joined each program's earlier dump to the wire trace, skipping the 43 marked values. Its reader received only the specifications, the 391 unmarked values (including two unchanged rotary controls) and the 184-byte instruction string. It consumed a low-bit-first bitmap with zero padding, then `C` and a little-endian 16-bit zero-based ordinal for each copy. No fill literals were needed. It required a retained, strictly earlier source of matching type, encoding, shape and length.
 
 Only then did the grader load the original. In each program all 434 values matched byte for byte, the ordered digest matched the prior receipt, and all source ordinals agreed with the census. Changing one bit of the sole BF16 element at ordinal 16 on a private comparison copy produced exactly one mismatch, at 16. Replacing its source 12 with 20, an in-range compatible retained value, failed specifically because 20 is not earlier. This checks the proposed instructions, not a modified executable.
+
+## What could actually disappear?
+
+[Cost receipt](packed-eleven-exact-tensor-reuse-census-costs.json) · [integer bound](../tools/tensor_bound.py). The 596 B attributed to matching entries include metadata and count normalization shifts, not independent byte slices. Skipping a value could alter later BF16 probabilities, range and pending output. Instead of assuming those effects cancel, bound what the unchanged matrices must still cost, even if everything else in each model were free.
+
+| Bytes | Compressor | Self-extractor |
+|---|---:|---:|
+| Current model | 2,903,278 | 2,903,278 |
+| Eligible raw values | 86 | 86 |
+| Original attributed normalization | 596 | 596 |
+| Independently removable bytes | unknown | unknown |
+| Bitmap + operations + ordinals + literals | 55 + 43 + 86 + 0 | 55 + 43 + 86 + 0 |
+| Required by unchanged matrix events, at least | 2,767,750 | 2,767,750 |
+| Gross saving, at most, with free references | 135,528 | 135,528 |
+| Saving ceiling after illustrative references | 135,344 | 135,344 |
+| Decoder, alignment, framing/state changes, options | unknown | unknown |
+
+**Why the bound holds.** The [writer](../tools/weight_tables/transcode.hpp) uses 14 fixed splits per matrix. The pinned reader at `weights_io_compressed.cpp:334–350` consumes 11-bit probabilities and discards updates. Removing BF16 duplicates changes neither the matrix symbols nor those splits. With node 15 deterministic, 5,868,864 signed weights require 23,218,749 binary splits. Counting the paths top down reproduced all 1,554 side-table words and agreed with the bottom-up histogram calculation for every matrix. No bitstream was generated.
+
+1. Immediately before a split the integer range `R` is at least `2^24` and below `2^32`. The zero child is `floor(R/2048) * p`. Its fraction is at most `p/2048`; the one child gains less than `p` range units from rounding, so its fraction is at most `(2048-p)/2048 + p/2^24`.
+2. Write each upper fraction as `m/2^24`. Take the largest integer `k` such that `m^256 * 2^k <= 2^(24*256)`. This guarantees at least `k/256` bits of contraction. The integer inequalities were checked for both outcomes of all 682 distinct probabilities. The sum of `k` weighted by the branch counts is 5,668,352,972. Other splits cannot expand the range before normalization.
+3. Each normalization shift multiplies the range by 256. For `N` shifts the final range satisfies `2^24 <= R_final < 2^32 * 2^(-5668352972/256) * 256^N`. Thus `N >= floor(5668352972/2048) = 2,767,750`. Apply the initial range allowance once per stream, not once per tensor.
+4. In `Encoder::shift`, emitted bytes plus pending bytes start at one and increase by one on every shift, including carries. Four shifts leave the 32-bit low part zero. The fifth flush drains pending bytes and leaves one cached. The [writer finishes with five shifts](../tools/weight_tables/main.cpp#L23), so output length is `N + 5`, even though output can lag at an individual boundary. Credit only `N` as required: give away finalization, side tables, framing and all nonmatrix events. This bound is specific to one continuous packed11 stream per program with unchanged matrix coding.
+
+Even this generous ceiling is **271,056 B** for both programs, at least **606,590 B short**. The illustrative references cost 368 B together, lowering the ceiling to 270,688 B before other charges. None of these ceilings is a measured saving.
+
+Five read-only processes on a Ryzen 7 5700X3D used 1.72542 s total wall time with a maximum scoped peak of 166,281,216 B. The local trial occupied 61,440 B (`du -sB1`), plus at most one 256 MiB transient tmpfs. Its `commands.json` records the exact command and each JSON stdin in order, including the original study key and deadlines. `instructions.json` holds the local reference stream. Review and handoff operations are separate. Parent model usage is unknown.
