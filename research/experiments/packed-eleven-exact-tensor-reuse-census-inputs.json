@@ -1,0 +1,267 @@
+{
+  "study": "packed-eleven-exact-tensor-reuse-census",
+  "plan_sha256": "f24e8924c1d32b5c01b0b54480dbe917e7ab557bef7a74f70982c87d78e37a47",
+  "trial": "build/wt-integration/packed-eleven-exact-tensor-reuse-census-sqQysw0w",
+  "baseline": "78d08a57a972dbbf65a2af9ee41eb4693c824abc",
+  "preflight": {
+    "bytes": 142,
+    "sha256": "836dd4338be8da7e80c160311525bf5ae2e8625fcabc3365cc2698588e45b324"
+  },
+  "source_revision": "83f2603f3f7751da5f429fd32669807eb8510494",
+  "verified_pins": {
+    "research/experiments/packed-eleven-checkpoint-replay-gate-inputs.json": {
+      "bytes": 20140,
+      "sha256": "dc3ebfe3e4c64fb435bc60c40baca2ab2b53b4141a0ccff7e7f835b19ad6e687"
+    },
+    "research/experiments/packed-eleven-checkpoint-replay-gate-dependencies.json": {
+      "bytes": 5740,
+      "sha256": "64f3fb68194837aea7dec2a4d1b0567923153e85b2ceee2ff6a77396f04eef1c"
+    },
+    "research/experiments/packed-eleven-checkpoint-replay-gate-export.json": {
+      "bytes": 4459,
+      "sha256": "e680e74dda95787841ec1c36fc9ef4b43a724c55ee9e0910ef2155ad80de68f1"
+    },
+    "research/experiments/packed-eleven-checkpoint-replay-gate-costs.json": {
+      "bytes": 4609,
+      "sha256": "6781a5cab769ce9c9a323bee16786ead77fec22eb9647111de018163f874ca71"
+    },
+    "research/experiments/packed-eleven-causal-weight-context-screen-inputs.json": {
+      "bytes": 9602,
+      "sha256": "15d00d708fc6c5a070f6138a5ef4d2172a5f67e45508f5be5463eddfe9bbff29"
+    },
+    "research/experiments/packed-eleven-causal-weight-context-screen-control.json": {
+      "bytes": 13714,
+      "sha256": "68affa1ea21140a6f75da4e0f8695f2a237eb87f8b76e3f24869a6d52133ff05"
+    },
+    "research/experiments/packed-eleven-causal-weight-context-screen-configuration.json": {
+      "bytes": 9995,
+      "sha256": "6a1e3eba3856e3855eff71d64c5d20bdfe670653878acade634fa78464c8f1df"
+    },
+    "research/experiments/packed-eleven-causal-weight-context-screen-runs.json": {
+      "bytes": 11217,
+      "sha256": "73643566c8e6cb7b049a3a94fb657d5535777bc8a7a485e1f24d9c63e784b1cf"
+    },
+    "research/experiments/packed-eleven-causal-weight-context-screen-tensors.tsv": {
+      "bytes": 28203,
+      "sha256": "5e232f447ba57d58318de9a0fabd050087dfc0cce68c8ce2371e0882807094ce"
+    },
+    "research/experiments/packed-eleven-release-data-ownership-inputs.json": {
+      "bytes": 15405,
+      "sha256": "0745fbfcde6bc9de56abe4c9e04c493876f72f2b0a5f543c6855b04390c0f24c"
+    },
+    "research/experiments/packed-eleven-release-data-ownership-assembly.json": {
+      "bytes": 6847,
+      "sha256": "a68ff80c467abb8875b1f38f759c13b847f200c378a8ade066bb37a7464be094"
+    },
+    "research/experiments/packed-eleven-release-data-ownership-readers.json": {
+      "bytes": 8432,
+      "sha256": "4ec3e1bc1ba3ebb66c54c94483563b511acc47f0731f4c978e4b7d24959379d9"
+    },
+    "research/experiments/packed-eleven-release-data-ownership-check.json": {
+      "bytes": 4445,
+      "sha256": "0b9ce974872344dedcc61049a36c9574905b52c0384ff02371fef3a91ae98d07"
+    },
+    "research/experiments/packed-eleven-donor-boundary-audit-inputs.json": {
+      "bytes": 10234,
+      "sha256": "25188c7b26a87e5bef0019eab4513aaa577e25aaa06e0643717ef9183ad1c1f6"
+    },
+    "research/experiments/packed-eleven-donor-boundary-audit-ranges.json": {
+      "bytes": 6642,
+      "sha256": "ad3f285629800083014808a4de7a7e76c45d5abc2990bcd03d439dd888a118ff"
+    },
+    "research/experiments/packed-eleven-donor-boundary-audit-comparison.json": {
+      "bytes": 6113,
+      "sha256": "e2f9075173f588bd00f4c9f2cb8f54b9d253430c7cfb0e8f6706009f640a1933"
+    },
+    "research/experiments/packed-eleven-checkpoint-replay-gate-result.json": {
+      "bytes": 6490,
+      "sha256": "13a7b1d83b7a182e23fdf4d250fbc7e3d361495c49b9e9bbb3c38cfba37bb0a6"
+    },
+    "research/experiments/packed-eleven-causal-weight-context-screen-result.json": {
+      "bytes": 4636,
+      "sha256": "b2f5c1e2306d372776f35455c2c13869080c84473f738b3639d8718e8f96403b"
+    },
+    "research/experiments/packed-eleven-release-data-ownership-result.json": {
+      "bytes": 4227,
+      "sha256": "95aab34e2c94ae3b138e6649bcc0c2dbe12e30e835ff6ca66a7b360bf8f64293"
+    },
+    "research/experiments/packed-eleven-donor-boundary-audit-result.json": {
+      "bytes": 4739,
+      "sha256": "d002855a5bc5b11937e777e308fa13d6f624fc9e8033f14107f9ba7df948fe8d"
+    },
+    "research/tools/weight_context.py": {
+      "bytes": 4396,
+      "sha256": "0279fef267ad0f71486de50e4a0941ecd3fb6e1b1d36720cadcec331b0fa8bd5"
+    },
+    "build/weight-tables/original.dump": {
+      "bytes": 39617261,
+      "sha256": "91f65976c6bce8b9253b6940426a57d470c2077ab7bf02cccf11ed129ece27f5"
+    },
+    "build/wt-integration/packed-eleven-causal-weight-context-screen-LJjl7gt1/fresh_table.tsv": {
+      "bytes": 25096,
+      "sha256": "fc09951b10ed56ac6a3bb21e52349c361554b4bda9125352059fbed817db8ce4"
+    },
+    "build/wt-integration/packed11-release-dco5pu5p/src/cpp_infer/src/weights_io_compressed.cpp": {
+      "bytes": 14477,
+      "sha256": "e19f2c73d4909048b91f0a08db6b2d8481208df55c60d8ef91ffaa10e5632324"
+    },
+    "research/tools/weight_tables/transcode.hpp": {
+      "bytes": 1974,
+      "sha256": "71dac45c7402d435ee65141c706dc2773cffd6314fdfd4a15fb4e8a0e8a0fc72"
+    },
+    "research/tools/weight_tables/main.cpp": {
+      "bytes": 1565,
+      "sha256": "b73d81254241ccad29855267491543b3587a501e58cb0c308be5a6a09ee03bf0"
+    },
+    "research/tools/packed11.py": {
+      "bytes": 4205,
+      "sha256": "0eb150d8990ec332128e881114511b567f3b1f583367f6da42d8535a5da088cd"
+    },
+    "research/tools/weight_tables.py": {
+      "bytes": 7756,
+      "sha256": "27b50fae59e39b58e8a798ca9acfe7b45498490cdf23cc014289742e441e6ffe"
+    },
+    "research/experiments/packed11-asset.json": {
+      "bytes": 887,
+      "sha256": "0cf115ce0c6685f36d14a4ed1c1ce72b2221f1529c1389295db56044cf02ff7e"
+    },
+    "build/wt-integration/packed11-vhvrxktb/packed.bin": {
+      "bytes": 2903278,
+      "sha256": "9802a0e4e4deb00a761e435ba114e24dd284cd68b96ac6ad2281d92ab8b57877"
+    },
+    "build/wt-integration/packed11-release-dco5pu5p/cmix": {
+      "bytes": 3358588,
+      "sha256": "b939d4e7a09685b4ece522e1de3619429531d0ecf559d7b9ab3be1533fdc7833"
+    },
+    "build/wt-integration/packed11-release-dco5pu5p/archive9": {
+      "bytes": 96939482,
+      "sha256": "9be3266ab9da7fbd0094fc97fac10730ec99bff9fe7a74bfedddab2396fedf33"
+    },
+    "research/experiments/transformer-weight-tables-result.json": {
+      "bytes": 949,
+      "sha256": "b9c5f83355bd09b3c5c529b74616e5327b14d73d7ebb460c9fd47c6728481ada"
+    },
+    "build/weight-tables/v2.bin": {
+      "bytes": 2930652,
+      "sha256": "7f4db6c8c843a7e6264b6a48ed4805e9e431f543df7a9a0ecb37a35a5e4b8860"
+    },
+    "build/weight-tables/static.bin": {
+      "bytes": 2904249,
+      "sha256": "0de34e42cdb028cce2dbf413d5c2068ebf1aca858971365ecc6801a714ab57fa"
+    },
+    "build/weight-research-src/cpp_infer/src/weights_io_compressed.cpp": {
+      "bytes": 13740,
+      "sha256": "d13fb385f7938ff84b2a5b2a34e09e17c14af3b6c321f020262e96e97c5c41a6"
+    },
+    "build/wt-integration/packed-eleven-causal-weight-context-screen-LJjl7gt1/dump_cmix": {
+      "bytes": 39617261,
+      "sha256": "91f65976c6bce8b9253b6940426a57d470c2077ab7bf02cccf11ed129ece27f5"
+    },
+    "build/wt-integration/packed-eleven-causal-weight-context-screen-LJjl7gt1/dump_cmix.tsv": {
+      "bytes": 25079,
+      "sha256": "7f7f98160ee86668db6af6554daf621251a409269828406b1be0829d69833895"
+    },
+    "build/wt-integration/packed-eleven-causal-weight-context-screen-LJjl7gt1/dump_archive9": {
+      "bytes": 39617261,
+      "sha256": "91f65976c6bce8b9253b6940426a57d470c2077ab7bf02cccf11ed129ece27f5"
+    },
+    "build/wt-integration/packed-eleven-causal-weight-context-screen-LJjl7gt1/dump_archive9.tsv": {
+      "bytes": 25079,
+      "sha256": "7f7f98160ee86668db6af6554daf621251a409269828406b1be0829d69833895"
+    }
+  },
+  "ordered_digest_definition": "Compact ASCII JSON list in authenticated wire order of [name, type, shape, sha256(canonical value bytes)]; each length also checked against type and shape.",
+  "phase": "fixtures",
+  "start_epoch": 1797752638.4923654,
+  "wall_s": 0.54465,
+  "memory_max": 8912896000,
+  "memory_peak": 166281216,
+  "swap_max": 0,
+  "events": [
+    "low 0",
+    "high 0",
+    "max 0",
+    "oom 0",
+    "oom_kill 0",
+    "oom_group_kill 0",
+    "sock_throttled 0"
+  ],
+  "status": [
+    {
+      "child-pid": 3915843,
+      "cgroup-namespace": 4026535424,
+      "ipc-namespace": 4026535422,
+      "mnt-namespace": 4026535246,
+      "net-namespace": 4026535426,
+      "pid-namespace": 4026535423,
+      "uts-namespace": 4026535249
+    },
+    {
+      "exit-code": 0
+    }
+  ],
+  "wrapper_exit": 0,
+  "cpu": [
+    0
+  ],
+  "network": "net:[4026535426]",
+  "uid": 1000,
+  "interfaces": [
+    "lo"
+  ],
+  "home": false,
+  "tmpfs": 268435456,
+  "result": {
+    "entries": 434,
+    "ordered_manifest_sha256": "1f8feb46994fca8275421a4593736f0121c1d4ff54f34ac222603b10ad19fa5d",
+    "wire_order_sha256": "b5c7a46dceb5e311139703273efffd69770a203ee019b1663871eb93aee71b1d",
+    "types": {
+      "0": 111,
+      "1": 230,
+      "2": 91,
+      "3": 2
+    },
+    "programs": {
+      "cmix": {
+        "model_span": [
+          455294,
+          3358572
+        ],
+        "header": 16,
+        "table": 2137,
+        "high_padding_bits": 2,
+        "normalization": 2901120,
+        "final_shifts": 5,
+        "unaccounted": 0
+      },
+      "archive9": {
+        "model_span": [
+          267600,
+          3170878
+        ],
+        "header": 16,
+        "table": 2137,
+        "high_padding_bits": 2,
+        "normalization": 2901120,
+        "final_shifts": 5,
+        "unaccounted": 0
+      }
+    },
+    "prior_dumps_identical": true,
+    "intervals_matched": 434,
+    "pair": {
+      "cmix": 3358588,
+      "archive9": 96939482,
+      "roles": {
+        "code": 335008,
+        "dictionary": 200192,
+        "order": 187694,
+        "weights": 5806556,
+        "footer": 32,
+        "payload": 93768588
+      },
+      "machinery": 6529482,
+      "total": 100298070
+    }
+  }
+}
