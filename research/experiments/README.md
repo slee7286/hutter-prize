@@ -39,7 +39,7 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Exact tensor reuse](packed-eleven-exact-tensor-reuse-census.md) · [grade](packed-eleven-exact-tensor-reuse-census-result.json) — **reject**. Both readers recovered 434 entries and detected both controls. Only 43 BF16 scales repeat per model. The unchanged matrices alone limit combined savings to at most 271,056 B with free references, against 877,646 B needed. No release saving measured.
 
-[Causal multi-match review](causal-multimatch-novelty-gate.md) — preregistered comparison of two papers and an eight-byte continuation vote with the pinned fx2 mixture.
+[Causal multi-match review](causal-multimatch-novelty-gate.md) · [grade](causal-multimatch-novelty-gate-result.json) — **blocked**. FXCM selects one of up to four candidates. Voting differed on matched histories and passed both paper controls, but the literature does not establish useful coverage, incremental gain over fx2 or full resource headroom. No codec run.
 
 ## What not to repeat without new evidence
 

@@ -2,7 +2,7 @@
 
 **[Current proposal](next.md)** · [Completed plans and search decisions](experiments/archive/README.md) · [How to finish a study](agent-lab.md#finish-the-active-study-not-just-its-last-command)
 
-The [exact tensor census](experiments/packed-eleven-exact-tensor-reuse-census.md) found 43 repeated two-byte scales per model, no constant fills and no reusable matrix. Even free references leave at least 606,590 B of the gap under fixed packed11 coding. The retained pair is unchanged. **Read the literature before running another experiment.** Look for a causal text predictor that adds something missing from the existing mixture, can be reproduced by the standalone decoder, and could plausibly save 0.936% of the payload after charges. An independent loader audit remains useful for smaller savings, not as a standalone solution.
+The [two-paper review and fx2 trace](experiments/causal-multimatch-novelty-gate.md) found that fx2 already tracks four match candidates but selects one per bit. A weighted vote across continuations is distinct on paper. **Feasibility is unresolved.** At 1% byte coverage it would need about 1.20 bits of net improvement per affected byte before overhead. Neither that coverage nor whole-process resource headroom has been established. Prioritize evidence about the actual intermediate stream, not another broad literature search or a predictor implementation. A prefix result cannot establish corpus-wide gains. The retained pair is unchanged.
 
 ## What we have
 

@@ -1,0 +1,130 @@
+{
+  "study": "causal-multimatch-novelty-gate",
+  "plan_sha256": "f38e3507b2e8768b53feb997252254f1dd1376712b8bc01e90dd8b22ff480596",
+  "verdict": "blocked",
+  "finding": "Blocked, not rejected. Two primary papers and the pinned fx2 source confirm a distinction: FXCM retains four match candidates but chooses one per bit. The exact eight-byte suffix vote differs on matched histories and passes single-match and future-exclusion paper controls. Shorter-key histories and PPMd already capture some of the information. At 1% hypothetical coverage it needs 1.197 bits per affected intermediate byte before charges. Neither useful coverage and residual loss nor full resource headroom are established. No codec run or saving measured. The pair remains 877,646 B over target. Prioritize checking for authenticated local intermediate histories, aligned incumbent loss traces and resource receipts before implementing or benchmarking a predictor. Distinguish coverage after eviction and actual disagreement from suffix hits. The 65,536-byte prefix alone is not representative and the donor stream is compressed, not decoded history.",
+  "evidence": [
+    {
+      "path": "research/experiments/causal-multimatch-novelty-gate-inputs.json",
+      "bytes": 4957,
+      "sha256": "ff454e070f454c066c4cf0fd195752c7ca5dee17f0ad736a0b8fd4f2dfd4d2ad"
+    },
+    {
+      "path": "research/experiments/causal-multimatch-novelty-gate-papers.md",
+      "bytes": 3952,
+      "sha256": "9d131af6ea4f281799c99549157709cd3b8d5d9aaa11d126ce78127f174156f8"
+    },
+    {
+      "path": "research/experiments/causal-multimatch-novelty-gate-trace.md",
+      "bytes": 8432,
+      "sha256": "7a335f36405fbf3d4dcab23c937cfd281331d0aa280a90be111828cffd51fe7e"
+    },
+    {
+      "path": "research/experiments/causal-multimatch-novelty-gate-registration.json",
+      "bytes": 3327,
+      "sha256": "90dfd1b4615a7d3942324e6657cbd6237b90dfd0ba15bcb500643bd21b6435f0"
+    },
+    {
+      "path": "research/experiments/causal-multimatch-novelty-gate-requirements.json",
+      "bytes": 3359,
+      "sha256": "6fe286b7158799cce7ebb5c740f7d25f84a4db482458e6df2fd1f308338b7204"
+    }
+  ],
+  "local_receipts": [
+    {
+      "path": "build/wt-integration/causal-multimatch-novelty-gate-ph75s6RW/preflight.json",
+      "bytes": 133,
+      "sha256": "5043f0342a22d5c3b170d9da0c0a53a82ea821f7896c77e54c79764bfdb66dcf"
+    },
+    {
+      "path": "build/wt-integration/causal-multimatch-novelty-gate-ph75s6RW/identity-command.json",
+      "bytes": 4872,
+      "sha256": "e9de6671da58266f3000f991e9b14b68de020f0826e38f3ba02125557b373aa7"
+    },
+    {
+      "path": "build/wt-integration/causal-multimatch-novelty-gate-ph75s6RW/registration-command.json",
+      "bytes": 9903,
+      "sha256": "6fc5bb2a589fa9573e1bbdc32528c2030dc009de0745db2f24d79b80811fe52d"
+    },
+    {
+      "path": "build/wt-integration/causal-multimatch-novelty-gate-ph75s6RW/ledger.json",
+      "bytes": 2310,
+      "sha256": "89330c2261891e878be6ba112dd726b822af35865e7b50418e6c07e2efed3255"
+    },
+    {
+      "path": "build/wt-integration/causal-multimatch-novelty-gate-ph75s6RW/cited.json",
+      "bytes": 1911,
+      "sha256": "eb39c01e36e3f3d1754b680b0093cebf226459842bb37807a4b4b2e6c3692a5f"
+    },
+    {
+      "path": "build/wt-integration/causal-multimatch-novelty-gate-ph75s6RW/mahoney.pdf",
+      "bytes": 85060,
+      "sha256": "faafd0eb462c207b911982504d9b48e79c16bbebf69c16755d823a21c17c30e3"
+    },
+    {
+      "path": "build/wt-integration/causal-multimatch-novelty-gate-ph75s6RW/knn.pdf",
+      "bytes": 451453,
+      "sha256": "99ac2f40e34dd6f571943364774e585c9bb447468b80996d691d4ebcf64be228"
+    },
+    {
+      "path": "build/wt-integration/causal-multimatch-novelty-gate-ph75s6RW/lead.html",
+      "bytes": 277313,
+      "sha256": "894a9c0d83d6fea95333547831cfb1242d9f9adbab79a97c103492c955c67e1b"
+    },
+    {
+      "path": "build/wt-integration/causal-multimatch-novelty-gate-ph75s6RW/mahoney.raw",
+      "bytes": 28894,
+      "sha256": "b1bb9fe7731fe061c55bbbd6ddef140c7fa4af29e8c9293ac1af15ad675777c9"
+    },
+    {
+      "path": "build/wt-integration/causal-multimatch-novelty-gate-ph75s6RW/knn.txt",
+      "bytes": 56149,
+      "sha256": "2ba0d63015edbd702d598e871b6447ca159f6c925d9d02397ade23127cf145cd"
+    },
+    {
+      "path": "build/wt-integration/causal-multimatch-novelty-gate-ph75s6RW/knn-abstract.html",
+      "bytes": 42987,
+      "sha256": "a48229286ba80eb39d0f7980de80f7e4cbad72ffd09c45242162c120747ba65b"
+    }
+  ],
+  "baseline": "27fa9ed74df0a89a96560911a28d304c00044a54",
+  "source_revision": "83f2603f3f7751da5f429fd32669807eb8510494",
+  "primary_papers": 2,
+  "public_implementation_leads": 1,
+  "first_layer_ports": 461,
+  "paper_controls": {
+    "reordered_older_followers": [
+      "4/15",
+      "1/15"
+    ],
+    "single_follower_agrees": true,
+    "future_excluded": true,
+    "shorter_key_collision_distinguished": true
+  },
+  "retained_pair_bytes": 100298070,
+  "gap_before_options": 877646,
+  "required_ideal_bits_before_overhead": 7021168,
+  "intermediate_bytes": 586459020,
+  "measured_coverage": null,
+  "measured_savings": null,
+  "whole_process_headroom": null,
+  "resource_receipt": {
+    "start_epoch": 1797753525,
+    "report_epoch": 1797754330,
+    "phase_elapsed_s": [
+      82,
+      169,
+      293,
+      76,
+      185
+    ],
+    "identity_scope_peak_bytes": 207589376,
+    "registration_scope_peak_bytes": 11550720,
+    "trial_allocated_bytes": 1032192,
+    "review_peak_bytes": null
+  },
+  "codec_runs": 0,
+  "full_replays": 0,
+  "optional_workers": 0,
+  "parent_usage": null
+}
