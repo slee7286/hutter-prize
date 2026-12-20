@@ -1,0 +1,798 @@
+{
+  "study": "continuous-donor-extension-gate",
+  "plan_sha256": "f570ee553b879262d5e9f7b9a026027cbbee545f4fa04d66246732c75cace393",
+  "trial": "build/wt-integration/continuous-donor-extension-gate-4RyTqmWW",
+  "identity_file": {
+    "path": "research/experiments/continuous-donor-extension-gate-inputs.json",
+    "bytes": 7346,
+    "sha256": "a755477d4897afc4a8fce65751336a20d30c9e32a398f8f812c75021b36aab4a"
+  },
+  "tools": [
+    {
+      "path": "research/tools/continuous_replay.py",
+      "bytes": 6456,
+      "sha256": "411d3900956a3e593543c333e1abbd9014a4ab265aae83ef7feef9912a25ecd9"
+    },
+    {
+      "path": "research/tools/donor_extension.py",
+      "bytes": 1862,
+      "sha256": "5ecae750a7306ca491584618a18b8a07d69e541e8af4ed3a89b864e5f6efe313"
+    },
+    {
+      "path": "research/tools/verify_extension.py",
+      "bytes": 6115,
+      "sha256": "074b50ff4a406488cea8f9d901969ae2df7acc56bda7044f24f70770b2360de3"
+    },
+    {
+      "path": "research/tools/supervised_encode.py",
+      "bytes": 8666,
+      "sha256": "dc474bc06e1e6a003433f3d2277efb0d2cfd6d95dc7cf01b0b59654ce6d57afd"
+    },
+    {
+      "path": "research/tools/donor-extension.patch",
+      "bytes": 3696,
+      "sha256": "4f6be87e3e29d1882b7d20698e0a4ef77f2a3dbb954a805f17a58a75b9a03643"
+    },
+    {
+      "path": "research/tools/encoder-control.patch",
+      "bytes": 2597,
+      "sha256": "a15b7a2abdf62721df7d4377b6ef697b7c61cbc954bf8643bb77a8acecc8b59f"
+    },
+    {
+      "path": "research/tools/encoder_replay.py",
+      "bytes": 9896,
+      "sha256": "6bf102f7fd849b6c71f9b8380c158f003c833447b6a9d038afcabc07ee7b7f2a"
+    },
+    {
+      "path": "research/tools/packed11_requalify.py",
+      "bytes": 6816,
+      "sha256": "2d79410ea1062997561573821264c1523b83a96403f17b82f4bb14c4b77254b7"
+    }
+  ],
+  "local_receipts": [
+    {
+      "path": "build/wt-integration/continuous-donor-extension-gate-4RyTqmWW/preflight.json",
+      "bytes": 134,
+      "sha256": "dcdd7587a6f809598d31f56bed600b1fc9aaec6193f3d43b7159dcf7772ae6cf"
+    },
+    {
+      "path": "build/wt-integration/continuous-donor-extension-gate-4RyTqmWW/verify.json",
+      "bytes": 17911,
+      "sha256": "3700d93f64bedc65b42519a618fd78801e1bfb0cc63eea4ad6d0e10b3ae939d8"
+    },
+    {
+      "path": "build/wt-integration/continuous-donor-extension-gate-4RyTqmWW/outside-checks.json",
+      "bytes": 24380,
+      "sha256": "6349b8ba5311ef5b0d4a7888f15ddc88db95c2878ba5dc8db2fabe6499582ab8"
+    },
+    {
+      "path": "build/wt-integration/continuous-donor-extension-gate-4RyTqmWW/build/receipt.json",
+      "bytes": 3108,
+      "sha256": "37597e78b6c8f760fc3e2ae1b96bf231360a054029f2ab2e0558b4897dc5c3e0"
+    },
+    {
+      "path": "build/wt-integration/continuous-donor-extension-gate-4RyTqmWW/decode/receipt.json",
+      "bytes": 3874,
+      "sha256": "5d7447f28b137d689c08bd65d86782638d05de4580503b6a349414958420a5f0"
+    },
+    {
+      "path": "build/wt-integration/continuous-donor-extension-gate-4RyTqmWW/encode/receipt.json",
+      "bytes": 4008,
+      "sha256": "bf972beda4e8acb8a4878b72b74abb215a74f6307e47bf6fba993276bdf63e3c"
+    }
+  ],
+  "commands": {
+    "build": "systemd-run --quiet --user --scope -p MemoryMax=8500M -p MemorySwapMax=0 taskset -c 0 timeout 179 /usr/bin/python3 -B -m research.tools.continuous_replay continuous-donor-extension-gate:f570ee553b879262d5e9f7b9a026027cbbee545f4fa04d66246732c75cace393 build/wt-integration/continuous-donor-extension-gate-4RyTqmWW build 1797756965",
+    "decode": "systemd-run --quiet --user --scope -p MemoryMax=8500M -p MemorySwapMax=0 taskset -c 0 timeout 255 /usr/bin/python3 -B -m research.tools.continuous_replay continuous-donor-extension-gate:f570ee553b879262d5e9f7b9a026027cbbee545f4fa04d66246732c75cace393 build/wt-integration/continuous-donor-extension-gate-4RyTqmWW decode 1797757369",
+    "encode": "systemd-run --quiet --user --scope -p MemoryMax=8500M -p MemorySwapMax=0 taskset -c 0 timeout 255 /usr/bin/python3 -B -m research.tools.continuous_replay continuous-donor-extension-gate:f570ee553b879262d5e9f7b9a026027cbbee545f4fa04d66246732c75cace393 build/wt-integration/continuous-donor-extension-gate-4RyTqmWW encode 1797757369",
+    "verify": "systemd-run --quiet --user --scope -p MemoryMax=8500M -p MemorySwapMax=0 taskset -c 0 timeout 45 /usr/bin/python3 -B -m research.tools.verify_extension build/wt-integration/continuous-donor-extension-gate-4RyTqmWW"
+  },
+  "command_exit": {
+    "build": 0,
+    "decode": 0,
+    "encode": 0,
+    "verify": 0
+  },
+  "format": "Continuous intermediate at decode/restored. Each direction: records <IHB (absolute bit, grid denominator 65536, MSB-first label); counts (intermediate end, body end), both exclusive, header excluded.",
+  "before_codec": {
+    "prefix_reconstruction": {
+      "prefix_settled": {
+        "bytes": 5830,
+        "sha256": "00a78292d961c6b03e6f4fba91008de879709a42e650a66e998e3916fabbb2ac"
+      },
+      "prefix_records": {
+        "bytes": 3670016,
+        "sha256": "51905c7f8fdcc11331c0384aea17a1e68592c8f580e6c4a18e9c16273925a685"
+      },
+      "grid_rotated_one_bit": "prefix grid at bit 0",
+      "reference_flip": "native mismatch",
+      "donor_flip": "body offset 5829: donor 184, replay 185"
+    },
+    "sparse_and_exit": {
+      "child_pid": 4050344,
+      "child_exit": 0,
+      "wrapper_pid": 4050343,
+      "wrapper_exit": 0,
+      "wall_s": 0.072,
+      "isolation": {
+        "cpu": [
+          0
+        ],
+        "uid": 1000,
+        "network": "net:[4026535257]",
+        "interfaces": [
+          "lo"
+        ],
+        "home": false
+      },
+      "memory_max": 8912896000,
+      "swap_max": 0,
+      "scope_peak": 16646144,
+      "memory_events": [
+        "low 0",
+        "high 0",
+        "max 0",
+        "oom 0",
+        "oom_kill 0",
+        "oom_group_kill 0",
+        "sock_throttled 0"
+      ],
+      "scratch_caps": [
+        536870912,
+        16777216
+      ],
+      "samples": 3,
+      "scratch_sample_max": 16384,
+      "rejected_7": "unsuccessful wrapper"
+    },
+    "cpu_control": {
+      "requested_busy_s": 0.3,
+      "before": {
+        "wall": 0.372,
+        "waited_children": 0.0034599999999999995,
+        "outer_scope": 0.366584
+      },
+      "after": {
+        "wall": 0.372,
+        "inner_scope": 0.357029,
+        "outer_scope": 0.36658799999999997
+      }
+    }
+  },
+  "build": {
+    "child_pid": 4055530,
+    "child_exit": 0,
+    "wrapper_pid": 4055529,
+    "wrapper_exit": 0,
+    "wall_s": 23.32,
+    "isolation": {
+      "cpu": [
+        0
+      ],
+      "uid": 1000,
+      "network": "net:[4026535426]",
+      "interfaces": [
+        "lo"
+      ],
+      "home": false
+    },
+    "memory_max": 8912896000,
+    "swap_max": 0,
+    "scope_peak": 469544960,
+    "memory_events": [
+      "low 0",
+      "high 0",
+      "max 0",
+      "oom 0",
+      "oom_kill 0",
+      "oom_group_kill 0",
+      "sock_throttled 0"
+    ],
+    "scratch_caps": [
+      536870912,
+      16777216
+    ],
+    "samples": 482,
+    "scratch_sample_max": 2277376,
+    "start": 1797756790.4402087,
+    "argv": [
+      "make",
+      "-j1",
+      "CFLAGS_DEFINES=-DSEED=923 -DUPDATE_LIMIT=3000 -include stdint.h",
+      "prof_use"
+    ],
+    "mounts": [
+      "cpp_infer",
+      "makefile",
+      "pgo_data",
+      "src"
+    ],
+    "timeout": 169.55979704856873,
+    "swap_peak": 0,
+    "trial_allocated_before": 334704640,
+    "trial_allocated_after": 335200256,
+    "files": {
+      "allocations.json": {
+        "bytes": 10474,
+        "sha256": "98f747d3c6de70a8d3c8391327d1709a50966c9c635da9c366b3b4ea671e857d"
+      },
+      "child.status": {
+        "bytes": 221,
+        "sha256": "f83dd92dd990ddf622982eb7b913073b54514cf0127242b2375312821840902f"
+      },
+      "cmix": {
+        "bytes": 454984,
+        "sha256": "c0c3cd485a41f08bbf4c2e50ab9fdd8aa875bebc7367b16a9d943701490a5749"
+      },
+      "command.json": {
+        "bytes": 2245,
+        "sha256": "e317f163f9686485d1c8eb79ebe146505975bfe73f00dd183a3b96a9e3582de0"
+      },
+      "memory.events": {
+        "bytes": 70,
+        "sha256": "0a2d4e7982066cc7dc914627e7b195ccba88b82a5a996201809e529142d2f380"
+      },
+      "phase.log": {
+        "bytes": 5335,
+        "sha256": "05b81328fdb8596c6d17461d6cc67f78744ecdbae76635ef748d27765403d77c"
+      },
+      "wait.json": {
+        "bytes": 57,
+        "sha256": "bc9515d0b6ae663aecddc0821d51d99ecb1a07879693c2cf7aa1cb505c7651c0"
+      }
+    },
+    "patch": {
+      "bytes": 3696,
+      "sha256": "4f6be87e3e29d1882b7d20698e0a4ef77f2a3dbb954a805f17a58a75b9a03643"
+    },
+    "sources": {
+      "src/coder/decoder.cpp": {
+        "bytes": 924,
+        "sha256": "e1e9d83ef9c64d74df7aadaf5e84f0a185579a80eac90b76a3b6c49d7e0af745"
+      },
+      "src/coder/encoder.cpp": {
+        "bytes": 971,
+        "sha256": "b4de6bf6371165a9da3d4ba46dda6a030f6af07474740785d371eb4fe37aadc7"
+      },
+      "src/coder/encoder.h": {
+        "bytes": 503,
+        "sha256": "c00d88ae43160c2c7cc7c3c405cc22a05651e4510514b321c27b06d3bc0018a9"
+      },
+      "src/coder/decoder.h": {
+        "bytes": 377,
+        "sha256": "f140c366f8380648b806738053f6bdeb416119113e2e364ad059e531ca8d586d"
+      },
+      "src/runner.cpp": {
+        "bytes": 47575,
+        "sha256": "a36ffe03711a0eefd778354cc3602c8f7b91905e054b7ef9747d197b29c97028"
+      },
+      "makefile": {
+        "bytes": 7922,
+        "sha256": "6e0566ae0af8f5622571e2a52358f943bcedd086a562301badc94c6ac5aafce2"
+      }
+    },
+    "study": "continuous-donor-extension-gate",
+    "plan_sha256": "f570ee553b879262d5e9f7b9a026027cbbee545f4fa04d66246732c75cace393",
+    "completed": 1797756813.792909,
+    "cpu_s": null,
+    "cpu_accounting": "Build wrapper missed descendant CPU. Discarded; both codec measurements use separate cgroup cpu.stat deltas.",
+    "driver_before_cpu_fix": {
+      "bytes": 6207,
+      "sha256": "de26284c3db4bd9ea859dc1be8ddd17bc8e1757ce09d18b5b8f68334f150ccbb"
+    }
+  },
+  "decode": {
+    "child_pid": 4059817,
+    "child_exit": 0,
+    "wrapper_pid": 4059816,
+    "wrapper_exit": 0,
+    "wall_s": 49.137,
+    "isolation": {
+      "cpu": [
+        0
+      ],
+      "uid": 1000,
+      "network": "net:[4026535532]",
+      "interfaces": [
+        "lo"
+      ],
+      "home": false
+    },
+    "memory_max": 8912896000,
+    "swap_max": 0,
+    "scope_peak": 5836800000,
+    "memory_events": [
+      "low 0",
+      "high 0",
+      "max 0",
+      "oom 0",
+      "oom_kill 0",
+      "oom_group_kill 0",
+      "sock_throttled 0"
+    ],
+    "scratch_caps": [
+      536870912,
+      16777216
+    ],
+    "samples": 1231,
+    "scratch_sample_max": 15478784,
+    "start": 1797756890.3966823,
+    "argv": [
+      "./codec",
+      "decode"
+    ],
+    "mounts": [
+      ".dict",
+      ".tfweights",
+      "codec",
+      "native",
+      "prior",
+      "stream"
+    ],
+    "timeout": 240,
+    "cpu_before": {
+      "usage_usec": 764357,
+      "user_usec": 416194,
+      "system_usec": 348163,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0
+    },
+    "cpu_after": {
+      "usage_usec": 49895609,
+      "user_usec": 46119017,
+      "system_usec": 3776592,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0
+    },
+    "cpu_s": 49.131252,
+    "cpu_user_s": 45.702823,
+    "cpu_system_s": 3.428429,
+    "swap_peak": 0,
+    "trial_allocated_before": 428978176,
+    "trial_allocated_after": 440664064,
+    "files": {
+      "allocations.json": {
+        "bytes": 26923,
+        "sha256": "e8fe7c5f0b9a02fe5e928eb637028d5d4b7885b482cad1a918c881393a48313c"
+      },
+      "child.status": {
+        "bytes": 221,
+        "sha256": "73ed267064b96125ecf341c81e6952f4e4766c2c0b3d315ce7f7b9e5285c5349"
+      },
+      "command.json": {
+        "bytes": 2127,
+        "sha256": "796012aa72b84c114fd49a3321a01a8fe09f8d0d5f28468535feb869b4b42685"
+      },
+      "counts": {
+        "bytes": 50,
+        "sha256": "1541fc019cccd532a1b47e6a0fe750630403d1f1693b0f76d3804d39adb91696"
+      },
+      "memory.events": {
+        "bytes": 70,
+        "sha256": "0a2d4e7982066cc7dc914627e7b195ccba88b82a5a996201809e529142d2f380"
+      },
+      "phase.log": {
+        "bytes": 195348,
+        "sha256": "d847df2206bc3f285ed7c4dfe856da87e9d3c27c8bf72db408e3d474492f77a3"
+      },
+      "records": {
+        "bytes": 11239424,
+        "sha256": "210e66281271ece538af3510078c39ead37e96cde069c8bbfda2f9da6e835ab5"
+      },
+      "restored": {
+        "bytes": 200704,
+        "sha256": "22f0f1a0a1a3c575d508c7eec51a662200adcdc4dbbbe13d8ef112a29f2b5595"
+      },
+      "wait.json": {
+        "bytes": 55,
+        "sha256": "af691bb292fea91bcb09043e19cc33bea7b66043057145e1a3c7e702a462afc8"
+      }
+    },
+    "patch": {
+      "bytes": 3696,
+      "sha256": "4f6be87e3e29d1882b7d20698e0a4ef77f2a3dbb954a805f17a58a75b9a03643"
+    },
+    "inputs": {
+      ".dict": {
+        "bytes": 411996,
+        "sha256": "4c8568cca9343b9a6212477880f56f8efd162f8784224a25edd043097d36215a"
+      },
+      ".tfweights": {
+        "bytes": 2903278,
+        "sha256": "9802a0e4e4deb00a761e435ba114e24dd284cd68b96ac6ad2281d92ab8b57877"
+      },
+      "codec": {
+        "bytes": 454984,
+        "sha256": "c0c3cd485a41f08bbf4c2e50ab9fdd8aa875bebc7367b16a9d943701490a5749"
+      },
+      "native": {
+        "bytes": 65536,
+        "sha256": "9fbddcfcb1973957b92e2d5d1fe3c0d3f59fa11d1fbcc788224b166a141b000d"
+      },
+      "prior": {
+        "bytes": 1048576,
+        "sha256": "85af514594558c61fac4b767b5dead3246d8691146916781dd3b946c3182017c"
+      },
+      "stream": {
+        "bytes": 93768588,
+        "sha256": "23790928a63e4a33c918176a09ff0f7b16a047c4f0d4a7bb491975930fd9d710"
+      }
+    },
+    "processed": 200704,
+    "records": 1605632,
+    "counts": [
+      5834,
+      11116,
+      15794,
+      16122
+    ],
+    "independently_settled": [
+      5830,
+      11112,
+      15790,
+      16118
+    ],
+    "reconstructed_body": {
+      "bytes": 16118,
+      "sha256": "c50e7c29ff0cb5e35684a25a96f0403bb75a50d5fd79f85f4f07c9ee5f610975"
+    },
+    "study": "continuous-donor-extension-gate",
+    "plan_sha256": "f570ee553b879262d5e9f7b9a026027cbbee545f4fa04d66246732c75cace393",
+    "completed": 1797756940.308238
+  },
+  "encode": {
+    "child_pid": 4061485,
+    "child_exit": 0,
+    "wrapper_pid": 4061484,
+    "wrapper_exit": 0,
+    "wall_s": 48.331,
+    "isolation": {
+      "cpu": [
+        0
+      ],
+      "uid": 1000,
+      "network": "net:[4026535187]",
+      "interfaces": [
+        "lo"
+      ],
+      "home": false
+    },
+    "memory_max": 8912896000,
+    "swap_max": 0,
+    "scope_peak": 5748932608,
+    "memory_events": [
+      "low 0",
+      "high 0",
+      "max 0",
+      "oom 0",
+      "oom_kill 0",
+      "oom_group_kill 0",
+      "sock_throttled 0"
+    ],
+    "scratch_caps": [
+      536870912,
+      16777216
+    ],
+    "samples": 1213,
+    "scratch_sample_max": 15294464,
+    "start": 1797756958.8270905,
+    "argv": [
+      "./codec",
+      "encode"
+    ],
+    "mounts": [
+      ".dict",
+      ".tfweights",
+      "codec",
+      "header",
+      "history",
+      "native",
+      "prior"
+    ],
+    "timeout": 240,
+    "cpu_before": {
+      "usage_usec": 662183,
+      "user_usec": 383106,
+      "system_usec": 279077,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0
+    },
+    "cpu_after": {
+      "usage_usec": 49008944,
+      "user_usec": 45291252,
+      "system_usec": 3717692,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0
+    },
+    "cpu_s": 48.346761,
+    "cpu_user_s": 44.908146,
+    "cpu_system_s": 3.438615,
+    "swap_peak": 0,
+    "trial_allocated_before": 440672256,
+    "trial_allocated_after": 452173824,
+    "files": {
+      "allocations.json": {
+        "bytes": 26445,
+        "sha256": "b6bd2b7c479942fee0d54918754833f7486b86bf1c621a871d036c37f5b2bc14"
+      },
+      "body": {
+        "bytes": 16118,
+        "sha256": "c50e7c29ff0cb5e35684a25a96f0403bb75a50d5fd79f85f4f07c9ee5f610975"
+      },
+      "child.status": {
+        "bytes": 221,
+        "sha256": "700197adcc7af9cf50aa3cf2861ee1d4aeb4afb5511b15c412740d0153cbc25e"
+      },
+      "command.json": {
+        "bytes": 2254,
+        "sha256": "c5d01e4f1d757c96fcbe53b84599339592359d4d1262a67e3cf7e64b8dfed8ec"
+      },
+      "counts": {
+        "bytes": 50,
+        "sha256": "3b58c26075b84f2789acd8103cafb4ebd1e0142d75e728f521822a4f0894a710"
+      },
+      "memory.events": {
+        "bytes": 70,
+        "sha256": "0a2d4e7982066cc7dc914627e7b195ccba88b82a5a996201809e529142d2f380"
+      },
+      "phase.log": {
+        "bytes": 195348,
+        "sha256": "6731452fa5132089a566e0aac6a43df71c0e943ffbdc6fdd6ec55d94057d474f"
+      },
+      "records": {
+        "bytes": 11239424,
+        "sha256": "210e66281271ece538af3510078c39ead37e96cde069c8bbfda2f9da6e835ab5"
+      },
+      "wait.json": {
+        "bytes": 56,
+        "sha256": "98d37715e0ee345e0e0ebde77dc08c8d485505d355499183481008e24ef5acf3"
+      }
+    },
+    "patch": {
+      "bytes": 3696,
+      "sha256": "4f6be87e3e29d1882b7d20698e0a4ef77f2a3dbb954a805f17a58a75b9a03643"
+    },
+    "inputs": {
+      ".dict": {
+        "bytes": 411996,
+        "sha256": "4c8568cca9343b9a6212477880f56f8efd162f8784224a25edd043097d36215a"
+      },
+      ".tfweights": {
+        "bytes": 2903278,
+        "sha256": "9802a0e4e4deb00a761e435ba114e24dd284cd68b96ac6ad2281d92ab8b57877"
+      },
+      "codec": {
+        "bytes": 454984,
+        "sha256": "c0c3cd485a41f08bbf4c2e50ab9fdd8aa875bebc7367b16a9d943701490a5749"
+      },
+      "native": {
+        "bytes": 65536,
+        "sha256": "9fbddcfcb1973957b92e2d5d1fe3c0d3f59fa11d1fbcc788224b166a141b000d"
+      },
+      "prior": {
+        "bytes": 1048576,
+        "sha256": "85af514594558c61fac4b767b5dead3246d8691146916781dd3b946c3182017c"
+      },
+      "header": {
+        "bytes": 37,
+        "sha256": "3d204b7c20a7857c8e78203e4de529da8341b68edb1592091b716a9210cf8ff1"
+      },
+      "history": {
+        "bytes": 200704,
+        "sha256": "22f0f1a0a1a3c575d508c7eec51a662200adcdc4dbbbe13d8ef112a29f2b5595"
+      }
+    },
+    "processed": 200704,
+    "records": 1605632,
+    "counts": [
+      5830,
+      11112,
+      15790,
+      16118
+    ],
+    "independently_settled": [
+      5830,
+      11112,
+      15790,
+      16118
+    ],
+    "reconstructed_body": {
+      "bytes": 16118,
+      "sha256": "c50e7c29ff0cb5e35684a25a96f0403bb75a50d5fd79f85f4f07c9ee5f610975"
+    },
+    "study": "continuous-donor-extension-gate",
+    "plan_sha256": "f570ee553b879262d5e9f7b9a026027cbbee545f4fa04d66246732c75cace393",
+    "completed": 1797757007.777078
+  },
+  "comparison": {
+    "spans": [
+      {
+        "start_byte": 0,
+        "end_byte": 65536,
+        "start_bit": 0,
+        "records": 524288,
+        "intermediate": {
+          "bytes": 65536,
+          "sha256": "9fbddcfcb1973957b92e2d5d1fe3c0d3f59fa11d1fbcc788224b166a141b000d"
+        },
+        "aligned_rows": {
+          "bytes": 3670016,
+          "sha256": "51905c7f8fdcc11331c0384aea17a1e68592c8f580e6c4a18e9c16273925a685"
+        }
+      },
+      {
+        "start_byte": 65536,
+        "end_byte": 131072,
+        "start_bit": 524288,
+        "records": 524288,
+        "intermediate": {
+          "bytes": 65536,
+          "sha256": "a0d6776c4c2d248c3f500b05e5960cc937f54714bae6f87875fa75ebe03c8986"
+        },
+        "aligned_rows": {
+          "bytes": 3670016,
+          "sha256": "155495a4b6ee5467673d50fd0829c473db0c277c3c8352ee6a3b05bc9bf54c21"
+        }
+      },
+      {
+        "start_byte": 131072,
+        "end_byte": 196608,
+        "start_bit": 1048576,
+        "records": 524288,
+        "intermediate": {
+          "bytes": 65536,
+          "sha256": "60f8b24096aa8de1794740aa35df78aa00332c05f4d4128250249f83ad2bc616"
+        },
+        "aligned_rows": {
+          "bytes": 3670016,
+          "sha256": "f65d512ebc095f4fa561fa4a3c168b46601990717fe71a83d177090b98560013"
+        }
+      },
+      {
+        "start_byte": 196608,
+        "end_byte": 200704,
+        "start_bit": 1572864,
+        "records": 32768,
+        "intermediate": {
+          "bytes": 4096,
+          "sha256": "3f3ddb98698691ac1584af0027952d51feacc0618a628730b8f4cea8991693e1"
+        },
+        "aligned_rows": {
+          "bytes": 229376,
+          "sha256": "e62eff78dbca172aa5d0dd91723d9ff156bc2e17ed2d50308903888fba62ca81"
+        }
+      }
+    ],
+    "aligned_later": 1048576,
+    "decoder_body_end": [
+      5834,
+      11116,
+      15794,
+      16122
+    ],
+    "encoder_body_end": [
+      5830,
+      11112,
+      15790,
+      16118
+    ],
+    "archive_body_offset": 3225621,
+    "required": 15794,
+    "compared": 16118,
+    "beyond_required": 324,
+    "rejected": "body offset 15793: donor 160, replay 161"
+  },
+  "independent_checks": {
+    "physical": {
+      "cmix": [
+        167504,
+        100096,
+        187694,
+        2903278,
+        0
+      ],
+      "archive9": [
+        167504,
+        100096,
+        0,
+        2903278,
+        93768588
+      ]
+    },
+    "phases": {
+      "build": {
+        "receipt": {
+          "bytes": 3108,
+          "sha256": "37597e78b6c8f760fc3e2ae1b96bf231360a054029f2ab2e0558b4897dc5c3e0"
+        },
+        "events": [
+          {
+            "child-pid": 4055530,
+            "cgroup-namespace": 4026535424,
+            "ipc-namespace": 4026535422,
+            "mnt-namespace": 4026535174,
+            "net-namespace": 4026535426,
+            "pid-namespace": 4026535423,
+            "uts-namespace": 4026535178
+          },
+          {
+            "exit-code": 0
+          }
+        ],
+        "wait": {
+          "pid": 4055529,
+          "exit": 0,
+          "wall_s": 23.320075202034786
+        }
+      },
+      "decode": {
+        "receipt": {
+          "bytes": 3874,
+          "sha256": "5d7447f28b137d689c08bd65d86782638d05de4580503b6a349414958420a5f0"
+        },
+        "events": [
+          {
+            "child-pid": 4059817,
+            "cgroup-namespace": 4026535531,
+            "ipc-namespace": 4026535529,
+            "mnt-namespace": 4026535303,
+            "net-namespace": 4026535532,
+            "pid-namespace": 4026535530,
+            "uts-namespace": 4026535420
+          },
+          {
+            "exit-code": 0
+          }
+        ],
+        "wait": {
+          "pid": 4059816,
+          "exit": 0,
+          "wall_s": 49.1365143598523
+        }
+      },
+      "encode": {
+        "receipt": {
+          "bytes": 4008,
+          "sha256": "bf972beda4e8acb8a4878b72b74abb215a74f6307e47bf6fba993276bdf63e3c"
+        },
+        "events": [
+          {
+            "child-pid": 4061485,
+            "cgroup-namespace": 4026535186,
+            "ipc-namespace": 4026535184,
+            "mnt-namespace": 4026534181,
+            "net-namespace": 4026535187,
+            "pid-namespace": 4026535185,
+            "uts-namespace": 4026534184
+          },
+          {
+            "exit-code": 0
+          }
+        ],
+        "wait": {
+          "pid": 4061484,
+          "exit": 0,
+          "wall_s": 48.33114135800861
+        }
+      }
+    },
+    "controls": {
+      "shift grid by one prediction": "prefix grid at bit 0",
+      "change final native byte": "native mismatch",
+      "drop one bit at first window": "bit 524288: decode (524288, 7, 0), encode (524289, 7, 0), label 0",
+      "no guard": "short donor or insufficient guard"
+    },
+    "allocated": 452177920,
+    "scope_peak": 233095168,
+    "swap_peak": 0
+  },
+  "component_order": [
+    "core",
+    "dictionary",
+    "order",
+    "weights",
+    "payload"
+  ],
+  "footer_bytes": 16,
+  "allocated_after_receipts": 452202496
+}
