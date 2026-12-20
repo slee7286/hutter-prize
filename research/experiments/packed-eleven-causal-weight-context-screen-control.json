@@ -1,0 +1,549 @@
+{
+  "study": "packed-eleven-causal-weight-context-screen",
+  "plan_sha256": "45838b29f63e1a2e55ef71fb205411293e9fd87f9c909afe67747de356f7a568",
+  "inputs": {
+    "bytes": 9602,
+    "sha256": "15d00d708fc6c5a070f6138a5ef4d2172a5f67e45508f5be5463eddfe9bbff29"
+  },
+  "implementation": {
+    "bytes": 4396,
+    "sha256": "0279fef267ad0f71486de50e4a0941ecd3fb6e1b1d36720cadcec331b0fa8bd5"
+  },
+  "attempts": [
+    {
+      "phase": "encode_table",
+      "start": 1797731302.4324105,
+      "wall_s": 1.4474,
+      "memory_max": 8912896000,
+      "swap_max": 0,
+      "memory_peak": 141778944,
+      "memory_events": [
+        "low 0",
+        "high 0",
+        "max 0",
+        "oom 0",
+        "oom_kill 0",
+        "oom_group_kill 0",
+        "sock_throttled 0"
+      ],
+      "wrapper_exit": 0,
+      "status": [
+        {
+          "child-pid": 3441623,
+          "cgroup-namespace": 4026535584,
+          "ipc-namespace": 4026535582,
+          "mnt-namespace": 4026535525,
+          "net-namespace": 4026535585,
+          "pid-namespace": 4026535583,
+          "uts-namespace": 4026535528
+        },
+        {
+          "exit-code": 0
+        }
+      ],
+      "isolation": {
+        "cpu": [
+          0
+        ],
+        "uid": 1000,
+        "network": "net:[4026535585]",
+        "interfaces": [
+          "lo"
+        ],
+        "home": false,
+        "tmpfs_bytes": 268435456
+      },
+      "result": {
+        "export": {
+          "bytes": 35032,
+          "sha256": "23243e7f2fb8fee57b4045b86c78c3b122df1407a0dfc01cdb01ed461a594da2"
+        },
+        "compiler": [
+          "g++",
+          "-std=c++17",
+          "-Os",
+          "-s",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-Wl,--gc-sections",
+          "-DRECODE",
+          "-I",
+          "/r/build/weight-research-src/cpp_infer/src",
+          "unit.cpp",
+          "/r/build/weight-research-src/cpp_infer/src/weights_io.cpp",
+          "main.cpp",
+          "-o",
+          "codec"
+        ],
+        "exit": 0,
+        "units": {
+          "unit.cpp": {
+            "bytes": 14210,
+            "sha256": "9716c30ed284c66db0355509fb5ad69ab5d78d513d5d65d3c777b9a6f12ee418"
+          },
+          "main.cpp": {
+            "bytes": 1565,
+            "sha256": "b73d81254241ccad29855267491543b3587a501e58cb0c308be5a6a09ee03bf0"
+          },
+          "transcode.hpp": {
+            "bytes": 1974,
+            "sha256": "71dac45c7402d435ee65141c706dc2773cffd6314fdfd4a15fb4e8a0e8a0fc72"
+          }
+        }
+      }
+    },
+    {
+      "phase": "read_packed",
+      "start": 1797731304.2264745,
+      "wall_s": 1.3458,
+      "memory_max": 8912896000,
+      "swap_max": 0,
+      "memory_peak": 109588480,
+      "memory_events": [
+        "low 0",
+        "high 0",
+        "max 0",
+        "oom 0",
+        "oom_kill 0",
+        "oom_group_kill 0",
+        "sock_throttled 0"
+      ],
+      "wrapper_exit": 0,
+      "status": [
+        {
+          "child-pid": 3441680,
+          "cgroup-namespace": 4026535584,
+          "ipc-namespace": 4026535582,
+          "mnt-namespace": 4026535525,
+          "net-namespace": 4026535585,
+          "pid-namespace": 4026535583,
+          "uts-namespace": 4026535528
+        },
+        {
+          "exit-code": 0
+        }
+      ],
+      "isolation": {
+        "cpu": [
+          0
+        ],
+        "uid": 1000,
+        "network": "net:[4026535585]",
+        "interfaces": [
+          "lo"
+        ],
+        "home": false,
+        "tmpfs_bytes": 268435456
+      },
+      "result": {
+        "export": {
+          "bytes": 35032,
+          "sha256": "7334f2947eceffea4eb30ba3561e6fafac4f3f19eca9851d60b14e4f9acf4613"
+        },
+        "compiler": [
+          "g++",
+          "-std=c++17",
+          "-Os",
+          "-s",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-Wl,--gc-sections",
+          "-I",
+          "/r/build/weight-research-src/cpp_infer/src",
+          "unit.cpp",
+          "/r/build/weight-research-src/cpp_infer/src/weights_io.cpp",
+          "main.cpp",
+          "-o",
+          "codec"
+        ],
+        "exit": 0,
+        "units": {
+          "unit.cpp": {
+            "bytes": 14729,
+            "sha256": "6ae5b8b1e34b8bcb0c27836bb3bdfb327c0879c95216d52004056041ec228aa8"
+          },
+          "main.cpp": {
+            "bytes": 1565,
+            "sha256": "b73d81254241ccad29855267491543b3587a501e58cb0c308be5a6a09ee03bf0"
+          },
+          "transcode.hpp": {
+            "bytes": 1974,
+            "sha256": "71dac45c7402d435ee65141c706dc2773cffd6314fdfd4a15fb4e8a0e8a0fc72"
+          }
+        }
+      }
+    },
+    {
+      "phase": "fresh_table",
+      "start": 1797731322.2876887,
+      "wall_s": 0.6197,
+      "memory_max": 8912896000,
+      "swap_max": 0,
+      "memory_peak": 96759808,
+      "memory_events": [
+        "low 0",
+        "high 0",
+        "max 0",
+        "oom 0",
+        "oom_kill 0",
+        "oom_group_kill 0",
+        "sock_throttled 0"
+      ],
+      "wrapper_exit": 0,
+      "status": [
+        {
+          "child-pid": 3442015,
+          "cgroup-namespace": 4026534561,
+          "ipc-namespace": 4026534188,
+          "mnt-namespace": 4026533191,
+          "net-namespace": 4026534562,
+          "pid-namespace": 4026534560,
+          "uts-namespace": 4026533195
+        },
+        {
+          "exit-code": 0
+        }
+      ],
+      "isolation": {
+        "cpu": [
+          0
+        ],
+        "uid": 1000,
+        "network": "net:[4026534562]",
+        "interfaces": [
+          "lo"
+        ],
+        "home": false,
+        "tmpfs_bytes": 268435456
+      },
+      "result": {
+        "export": {
+          "bytes": 2904249,
+          "sha256": "0de34e42cdb028cce2dbf413d5c2068ebf1aca858971365ecc6801a714ab57fa"
+        },
+        "trace_n": 25096,
+        "exit": 0,
+        "args": [
+          "/tmp/codec",
+          "build/weight-tables/v2.bin",
+          "tables"
+        ],
+        "trace": {
+          "bytes": 25096,
+          "sha256": "fc09951b10ed56ac6a3bb21e52349c361554b4bda9125352059fbed817db8ce4"
+        }
+      }
+    },
+    {
+      "phase": "reproduced",
+      "start": 1797731360.2963197,
+      "wall_s": 0.1,
+      "memory_max": 8912896000,
+      "swap_max": 0,
+      "memory_peak": 32956416,
+      "memory_events": [
+        "low 0",
+        "high 0",
+        "max 0",
+        "oom 0",
+        "oom_kill 0",
+        "oom_group_kill 0",
+        "sock_throttled 0"
+      ],
+      "wrapper_exit": 0,
+      "status": [
+        {
+          "child-pid": 3443017,
+          "cgroup-namespace": 4026535532,
+          "ipc-namespace": 4026535530,
+          "mnt-namespace": 4026534610,
+          "net-namespace": 4026535533,
+          "pid-namespace": 4026535531,
+          "uts-namespace": 4026534613
+        },
+        {
+          "exit-code": 0
+        }
+      ],
+      "isolation": {
+        "cpu": [
+          0
+        ],
+        "uid": 1000,
+        "network": "net:[4026535533]",
+        "interfaces": [
+          "lo"
+        ],
+        "home": false,
+        "tmpfs_bytes": 268435456
+      },
+      "result": {
+        "export": {
+          "bytes": 2903278,
+          "sha256": "9802a0e4e4deb00a761e435ba114e24dd284cd68b96ac6ad2281d92ab8b57877"
+        },
+        "original_exact": true,
+        "program_copies_exact": true,
+        "tensor_order_sha256": "b5c7a46dceb5e311139703273efffd69770a203ee019b1663871eb93aee71b1d"
+      }
+    },
+    {
+      "phase": "dump_cmix",
+      "start": 1797731360.6956015,
+      "wall_s": 0.6196,
+      "memory_max": 8912896000,
+      "swap_max": 0,
+      "memory_peak": 136171520,
+      "memory_events": [
+        "low 0",
+        "high 0",
+        "max 0",
+        "oom 0",
+        "oom_kill 0",
+        "oom_group_kill 0",
+        "sock_throttled 0"
+      ],
+      "wrapper_exit": 0,
+      "status": [
+        {
+          "child-pid": 3443079,
+          "cgroup-namespace": 4026535532,
+          "ipc-namespace": 4026535530,
+          "mnt-namespace": 4026534610,
+          "net-namespace": 4026535533,
+          "pid-namespace": 4026535531,
+          "uts-namespace": 4026534613
+        },
+        {
+          "exit-code": 0
+        }
+      ],
+      "isolation": {
+        "cpu": [
+          0
+        ],
+        "uid": 1000,
+        "network": "net:[4026535533]",
+        "interfaces": [
+          "lo"
+        ],
+        "home": false,
+        "tmpfs_bytes": 268435456
+      },
+      "result": {
+        "export": {
+          "bytes": 39617261,
+          "sha256": "91f65976c6bce8b9253b6940426a57d470c2077ab7bf02cccf11ed129ece27f5"
+        },
+        "trace_n": 25079,
+        "exit": 0,
+        "args": [
+          "/tmp/codec",
+          "build/wt-integration/packed-eleven-causal-weight-context-screen-LJjl7gt1/model_cmix"
+        ],
+        "trace": {
+          "bytes": 25079,
+          "sha256": "7f7f98160ee86668db6af6554daf621251a409269828406b1be0829d69833895"
+        }
+      }
+    },
+    {
+      "phase": "verify_cmix",
+      "start": 1797731361.9826646,
+      "wall_s": 0.2546,
+      "memory_max": 8912896000,
+      "swap_max": 0,
+      "memory_peak": 157388800,
+      "memory_events": [
+        "low 0",
+        "high 0",
+        "max 0",
+        "oom 0",
+        "oom_kill 0",
+        "oom_group_kill 0",
+        "sock_throttled 0"
+      ],
+      "wrapper_exit": 0,
+      "status": [
+        {
+          "child-pid": 3443166,
+          "cgroup-namespace": 4026535532,
+          "ipc-namespace": 4026535530,
+          "mnt-namespace": 4026534610,
+          "net-namespace": 4026535533,
+          "pid-namespace": 4026535531,
+          "uts-namespace": 4026534613
+        },
+        {
+          "exit-code": 0
+        }
+      ],
+      "isolation": {
+        "cpu": [
+          0
+        ],
+        "uid": 1000,
+        "network": "net:[4026535533]",
+        "interfaces": [
+          "lo"
+        ],
+        "home": false,
+        "tmpfs_bytes": 268435456
+      },
+      "result": {
+        "dump": {
+          "bytes": 39617261,
+          "sha256": "91f65976c6bce8b9253b6940426a57d470c2077ab7bf02cccf11ed129ece27f5"
+        },
+        "mutation_offset": 3348,
+        "detected": true,
+        "tensors": 434,
+        "matrices": 111,
+        "weights": 5868864,
+        "order_exact": true,
+        "boundaries_exact": true,
+        "complete_bytes": 2903278,
+        "header_bytes": 2153,
+        "normalization_bytes": 2901120,
+        "final_shifts": 5,
+        "bytes_by_encoding": {
+          "0": 0,
+          "1": 2775269,
+          "2": 26587,
+          "3": 99234,
+          "4": 15,
+          "5": 15
+        }
+      }
+    },
+    {
+      "phase": "dump_archive9",
+      "start": 1797731362.5117936,
+      "wall_s": 0.6163,
+      "memory_max": 8912896000,
+      "swap_max": 0,
+      "memory_peak": 136298496,
+      "memory_events": [
+        "low 0",
+        "high 0",
+        "max 0",
+        "oom 0",
+        "oom_kill 0",
+        "oom_group_kill 0",
+        "sock_throttled 0"
+      ],
+      "wrapper_exit": 0,
+      "status": [
+        {
+          "child-pid": 3443187,
+          "cgroup-namespace": 4026535532,
+          "ipc-namespace": 4026535530,
+          "mnt-namespace": 4026534610,
+          "net-namespace": 4026535533,
+          "pid-namespace": 4026535531,
+          "uts-namespace": 4026534613
+        },
+        {
+          "exit-code": 0
+        }
+      ],
+      "isolation": {
+        "cpu": [
+          0
+        ],
+        "uid": 1000,
+        "network": "net:[4026535533]",
+        "interfaces": [
+          "lo"
+        ],
+        "home": false,
+        "tmpfs_bytes": 268435456
+      },
+      "result": {
+        "export": {
+          "bytes": 39617261,
+          "sha256": "91f65976c6bce8b9253b6940426a57d470c2077ab7bf02cccf11ed129ece27f5"
+        },
+        "trace_n": 25079,
+        "exit": 0,
+        "args": [
+          "/tmp/codec",
+          "build/wt-integration/packed-eleven-causal-weight-context-screen-LJjl7gt1/model_archive9"
+        ],
+        "trace": {
+          "bytes": 25079,
+          "sha256": "7f7f98160ee86668db6af6554daf621251a409269828406b1be0829d69833895"
+        }
+      }
+    },
+    {
+      "phase": "verify_archive9",
+      "start": 1797731363.804033,
+      "wall_s": 0.2572,
+      "memory_max": 8912896000,
+      "swap_max": 0,
+      "memory_peak": 157433856,
+      "memory_events": [
+        "low 0",
+        "high 0",
+        "max 0",
+        "oom 0",
+        "oom_kill 0",
+        "oom_group_kill 0",
+        "sock_throttled 0"
+      ],
+      "wrapper_exit": 0,
+      "status": [
+        {
+          "child-pid": 3443251,
+          "cgroup-namespace": 4026535532,
+          "ipc-namespace": 4026535530,
+          "mnt-namespace": 4026534610,
+          "net-namespace": 4026535533,
+          "pid-namespace": 4026535531,
+          "uts-namespace": 4026534613
+        },
+        {
+          "exit-code": 0
+        }
+      ],
+      "isolation": {
+        "cpu": [
+          0
+        ],
+        "uid": 1000,
+        "network": "net:[4026535533]",
+        "interfaces": [
+          "lo"
+        ],
+        "home": false,
+        "tmpfs_bytes": 268435456
+      },
+      "result": {
+        "dump": {
+          "bytes": 39617261,
+          "sha256": "91f65976c6bce8b9253b6940426a57d470c2077ab7bf02cccf11ed129ece27f5"
+        },
+        "mutation_offset": 3348,
+        "detected": true,
+        "tensors": 434,
+        "matrices": 111,
+        "weights": 5868864,
+        "order_exact": true,
+        "boundaries_exact": true,
+        "complete_bytes": 2903278,
+        "header_bytes": 2153,
+        "normalization_bytes": 2901120,
+        "final_shifts": 5,
+        "bytes_by_encoding": {
+          "0": 0,
+          "1": 2775269,
+          "2": 26587,
+          "3": 99234,
+          "4": 15,
+          "5": 15
+        }
+      }
+    }
+  ]
+}

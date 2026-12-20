@@ -14,3 +14,9 @@ Frozen key: `packed-eleven-causal-weight-context-screen:45838b29f63e1a2e55ef71fb
 ## Inputs
 
 [Authentication and independent extractions](packed-eleven-causal-weight-context-screen-inputs.json). All 25 file pins passed. The original July v2 file supplies the ordering and tensor values, not a new measurement of the donor stream. Its independent sorted dump is the byte reference. The two 2,903,278 B model slices matched the separately retained asset. `cpp_infer/src/weights_io_compressed.cpp:222–257,330–340` in the pinned upstream tree supplies the binary decoder and inverse mapping; `pysrc/weights_compress.py:347–391,512–570` and the local recoder establish the forward bit order. The retained packed reader matched the lab transformation of the pinned source.
+
+## Control before the new arms
+
+[Control receipt](packed-eleven-causal-weight-context-screen-control.json) · [strict reader and grader](../tools/weight_context.py). Transcoding the July file regenerated the 2,904,249 B static object exactly. Repacking its tables matched both embedded 2,903,278 B objects byte for byte. Each separate reader produced the original 39,617,261 B canonical dump. The 434 wire-order entries and all tensor-end counters matched the writer independently of the canonical sort. Both comparisons detected one legal weight substitution at offset 3,348. These are model checks, not a corpus decode.
+
+The lab reader rejects missing input instead of synthesizing zeroes at EOF and requires an initial zero cache byte, complete consumption and zero residual code. Each tensor's cost is the increase in range normalization bytes, including its metadata. The writer counts pending carries; the reader deducts its five-byte preload. Both must give the same partition. The control has 2,901,120 normalization bytes, five final shifts and 2,153 B of framing and tables.
