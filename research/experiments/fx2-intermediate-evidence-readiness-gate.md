@@ -41,3 +41,16 @@ No authenticated later window with reconstructible history and a corresponding b
 All 524,288 records were present and legal. The independent check grouped the numerator assigned to each observed bit (`i` for one, `65536−i` for zero) and summed `count × (16 − log2(numerator))` without importing the [original scorer](../tools/confidence_score.py). First and second half losses were 25,049.975131 and 21,595.804562 bits; both and the pooled 46,645.779693 agreed with the [sealed result](packed-eleven-confidence-screen-result.json) within 10⁻⁸ bits. This is an alignment check, not an estimate of available savings.
 
 The original metadata passed. Moving only the trace origin by one bit failed the coordinate check with the same record count. Flipping the low bit of reference byte 6 in memory and updating its local digest still failed the independent identity check. The untouched control passed again. No non-prefix loss was calculated.
+
+## Which resource measurements match?
+
+[Resource comparison](fx2-intermediate-evidence-readiness-gate-resources.json). These are retained values, not timings from this audit. Both limits are diagnostic: 8,912,896,000 B per scope, 240 s per codec phase. Each scope enforced a zero swap limit. No separate peak swap counter or per-process peak RSS was retained in these records.
+
+| 65,536 B workload | Elapsed (s) | Time left (s) | Scope peak through phase (B) | Scope margin (B) |
+|---|---:|---:|---:|---:|
+| Control repeat encode | 25.751 | 214.249 | 5,516,836,864 | 3,396,059,136 |
+| Control inverse | 25.657 | 214.343 | 5,709,877,248 | 3,203,018,752 |
+| Separate qualified control encode | 25.535 | 214.465 | 5,608,226,816 | 3,304,669,184 |
+| Logging build, encode only | 25.486 | 214.514 | 6,099,324,928 | 2,813,571,072 |
+
+Only the first two rows form the original matched pair. They used the same program and prefix, and shared a cgroup. The second peak is cumulative, not an isolated decoder RSS. See [repeat supervision](../tools/encoder_replay.py) and [later supervision](../tools/supervised_encode.py). The last row includes the build in its scope and has no matching logged inverse. Subtracting the two encoder peaks would not measure instrumentation cost. No matched whole-workload resource receipt or non-prefix timing was found. Neither full-run margin nor the incremental cost of a vote is known.

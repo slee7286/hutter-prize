@@ -1,0 +1,102 @@
+{
+  "study": "fx2-intermediate-evidence-readiness-gate",
+  "plan_sha256": "e9c64303a87898e4a3571a7a42a0a7d8fdc57616bf51d6512bdbfb8e995be95c",
+  "baseline": "3318aa4872bd0b93fdaccab7f1163d9608670e5e",
+  "local_command_and_output": {
+    "path": "build/wt-integration/fx2-intermediate-evidence-readiness-gate-zljWxPZE/resources.json",
+    "bytes": 10653,
+    "sha256": "3dbe28fa57d078768df0e791f4b0fba16e43d139293994aa91ace01ac18a7928"
+  },
+  "scope_peak_bytes": 18329600,
+  "swap_peak_bytes": 0,
+  "elapsed_s": 0.06264,
+  "source_receipts": [
+    "research/experiments/encoder-control-result.json",
+    "research/experiments/packed-eleven-exit-requalification-capture.json",
+    "research/experiments/packed-eleven-confidence-screen-capture.json"
+  ],
+  "interpretation": "Each margin is against a diagnostic limit on the prefix only. Cgroup memory peaks may include earlier phases and supervision. No new timing sample.",
+  "observations": {
+    "prefix_bytes": 65536,
+    "control": {
+      "bytes": 454952,
+      "sha256": "ed25802833313efc660c693b145676c696dc43118204cad4e9ed836f4294cbc9"
+    },
+    "logged": {
+      "bytes": 454952,
+      "sha256": "4ef19de91cf46dc431ef83aecd18def6d1d73c8d1fdaaa214b354b9ca65f6dea"
+    },
+    "rows": [
+      {
+        "name": "repeat",
+        "direction": "encode",
+        "build": "control",
+        "scope": "repeat plus inverse through encode",
+        "wall_s": 25.751,
+        "time_to_cap_s": 214.249,
+        "scope_peak_bytes": 5516836864,
+        "scope_margin_bytes": 3396059136,
+        "swap_cap_bytes": 0,
+        "measured_swap_peak_bytes": null,
+        "peak_rss_bytes": null
+      },
+      {
+        "name": "inverse",
+        "direction": "decode",
+        "build": "control",
+        "scope": "repeat plus inverse through decode",
+        "wall_s": 25.657,
+        "time_to_cap_s": 214.343,
+        "scope_peak_bytes": 5709877248,
+        "scope_margin_bytes": 3203018752,
+        "swap_cap_bytes": 0,
+        "measured_swap_peak_bytes": null,
+        "peak_rss_bytes": null
+      },
+      {
+        "name": "requalification",
+        "direction": "encode",
+        "build": "control",
+        "scope": "separately supervised encode",
+        "wall_s": 25.535,
+        "time_to_cap_s": 214.465,
+        "scope_peak_bytes": 5608226816,
+        "scope_margin_bytes": 3304669184,
+        "swap_cap_bytes": 0,
+        "measured_swap_peak_bytes": null,
+        "peak_rss_bytes": null
+      },
+      {
+        "name": "logged",
+        "direction": "encode",
+        "build": "instrumented",
+        "scope": "instrumented build plus encode",
+        "wall_s": 25.486,
+        "time_to_cap_s": 214.514,
+        "scope_peak_bytes": 6099324928,
+        "scope_margin_bytes": 2813571072,
+        "swap_cap_bytes": 0,
+        "measured_swap_peak_bytes": null,
+        "peak_rss_bytes": null
+      }
+    ],
+    "shared_scope": {
+      "cpu_ns": 52130923000,
+      "wall_s": 52.23,
+      "memory_peak_bytes": 5709877248
+    },
+    "limits": {
+      "per_phase_s": 240,
+      "memory_bytes": 8912896000,
+      "swap_bytes": 0
+    },
+    "original_first_exit": null,
+    "instrumented_inverse": null,
+    "comparable_control_prefix": true,
+    "individual_rss_available": false,
+    "full_workload_pairs": 0,
+    "full_time_margin_s": null,
+    "full_memory_margin_bytes": null,
+    "incremental_costs": null
+  }
+}
