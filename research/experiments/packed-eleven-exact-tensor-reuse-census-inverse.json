@@ -1,0 +1,152 @@
+{
+  "study": "packed-eleven-exact-tensor-reuse-census",
+  "plan_sha256": "f24e8924c1d32b5c01b0b54480dbe917e7ab557bef7a74f70982c87d78e37a47",
+  "fixture": {
+    "bytes": 10073,
+    "sha256": "fb888afdb50567f499d3a432b9d3399bf35c2cfc2c5f09d70e61f061af48c60b"
+  },
+  "scan": {
+    "bytes": 2396,
+    "sha256": "1b427ce9787436c333bc762b7f45e79ef4b3b56cb24eb3026dc2e393077316b4"
+  },
+  "classification": {
+    "bytes": 30902,
+    "sha256": "68d07bf53ce0d17faac9454042618f4bcb703c96d36e0e923f4882fcd7065c91"
+  },
+  "programs": {
+    "cmix": {
+      "phase": "inverse-cmix",
+      "start_epoch": 1797753015.591345,
+      "wall_s": 0.25638,
+      "memory_max": 8912896000,
+      "memory_peak": 136351744,
+      "swap_max": 0,
+      "events": [
+        "low 0",
+        "high 0",
+        "max 0",
+        "oom 0",
+        "oom_kill 0",
+        "oom_group_kill 0",
+        "sock_throttled 0"
+      ],
+      "status": [
+        {
+          "child-pid": 3928413,
+          "cgroup-namespace": 4026535531,
+          "ipc-namespace": 4026535529,
+          "mnt-namespace": 4026535303,
+          "net-namespace": 4026535532,
+          "pid-namespace": 4026535530,
+          "uts-namespace": 4026535420
+        },
+        {
+          "exit-code": 0
+        }
+      ],
+      "wrapper_exit": 0,
+      "cpu": [
+        0
+      ],
+      "network": "net:[4026535532]",
+      "uid": 1000,
+      "interfaces": [
+        "lo"
+      ],
+      "home": false,
+      "tmpfs": 268435456,
+      "result": {
+        "reader_fixture": {
+          "bytes": 39617261,
+          "sha256": "91f65976c6bce8b9253b6940426a57d470c2077ab7bf02cccf11ed129ece27f5"
+        },
+        "entries_compared": 434,
+        "omitted": 43,
+        "copied": 43,
+        "representatives": 22,
+        "ordered_manifest_sha256": "1f8feb46994fca8275421a4593736f0121c1d4ff54f34ac222603b10ad19fa5d",
+        "one_element": {
+          "dtype": "BF16",
+          "source": 12,
+          "target": 16,
+          "detected_at": [
+            16
+          ]
+        },
+        "forward": {
+          "target": 16,
+          "source": 20,
+          "compatible": true,
+          "rejected": "not earlier"
+        }
+      }
+    },
+    "archive9": {
+      "phase": "inverse-archive9",
+      "start_epoch": 1797753016.3153188,
+      "wall_s": 0.25101,
+      "memory_max": 8912896000,
+      "memory_peak": 136081408,
+      "swap_max": 0,
+      "events": [
+        "low 0",
+        "high 0",
+        "max 0",
+        "oom 0",
+        "oom_kill 0",
+        "oom_group_kill 0",
+        "sock_throttled 0"
+      ],
+      "status": [
+        {
+          "child-pid": 3928448,
+          "cgroup-namespace": 4026535531,
+          "ipc-namespace": 4026535529,
+          "mnt-namespace": 4026535303,
+          "net-namespace": 4026535532,
+          "pid-namespace": 4026535530,
+          "uts-namespace": 4026535420
+        },
+        {
+          "exit-code": 0
+        }
+      ],
+      "wrapper_exit": 0,
+      "cpu": [
+        0
+      ],
+      "network": "net:[4026535532]",
+      "uid": 1000,
+      "interfaces": [
+        "lo"
+      ],
+      "home": false,
+      "tmpfs": 268435456,
+      "result": {
+        "reader_fixture": {
+          "bytes": 39617261,
+          "sha256": "91f65976c6bce8b9253b6940426a57d470c2077ab7bf02cccf11ed129ece27f5"
+        },
+        "entries_compared": 434,
+        "omitted": 43,
+        "copied": 43,
+        "representatives": 22,
+        "ordered_manifest_sha256": "1f8feb46994fca8275421a4593736f0121c1d4ff54f34ac222603b10ad19fa5d",
+        "one_element": {
+          "dtype": "BF16",
+          "source": 12,
+          "target": 16,
+          "detected_at": [
+            16
+          ]
+        },
+        "forward": {
+          "target": 16,
+          "source": 20,
+          "compatible": true,
+          "rejected": "not earlier"
+        }
+      }
+    }
+  }
+}
