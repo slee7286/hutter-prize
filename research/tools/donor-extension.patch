@@ -1,0 +1,103 @@
+--- a/src/coder/decoder.cpp
++++ b/src/coder/decoder.cpp
+@@ -1,0 +2 @@
++#include <cstdlib>
+@@ -12 +13,2 @@
+-  if (!is_->good()) return 0;
++  if (!is_->good()) std::abort();
++  ++reads_;
+@@ -30,0 +33,2 @@
++  extern void Observe(unsigned, int);
++  Observe(p, bit);
+--- a/src/coder/encoder.cpp
++++ b/src/coder/encoder.cpp
+@@ -22,0 +23,2 @@
++  extern void Observe(unsigned, int);
++  Observe(p, bit);
+--- a/src/coder/encoder.h
++++ b/src/coder/encoder.h
+@@ -13,0 +14 @@
++  void SaveSettled() { os_->write(out_.data(), out_.size()); }
+--- a/src/coder/decoder.h
++++ b/src/coder/decoder.h
+@@ -11,0 +12 @@
++  size_t Reads() const { return reads_; }
+@@ -13,0 +15 @@
++  size_t reads_ = 0;
+--- a/src/runner.cpp
++++ b/src/runner.cpp
+@@ -946 +946,27 @@
+-// Diagnostic only: retain the donor state but stop at the fixture bound.
++// Trace the final grid and observed bit at Perceive, not the float predictor.
++static std::ifstream native, prior;
++static std::ofstream records;
++static unsigned position = 0;
++
++void Observe(unsigned p, int bit) {
++  unsigned i = position++;
++  if (!p || p > 65535 || (bit != 0 && bit != 1)) Fail("invalid bit %u", i);
++  if (i < 65536 * 8) {
++    static int byte;
++    if (!(i % 8)) byte = native.get();
++    int lo = prior.get(), hi = prior.get();
++    if (byte < 0 || lo < 0 || hi < 0 || unsigned(lo + 256 * hi) != p ||
++        ((byte >> (7 - i % 8)) & 1) != bit) Fail("control at bit %u", i);
++  }
++  char row[] = {char(i), char(i >> 8), char(i >> 16), char(i >> 24),
++                char(p), char(p >> 8), char(bit)};
++  records.write(row, sizeof row);
++}
++
++static void Boundary(std::ofstream& counts, unsigned n, size_t body) {
++  if (position != 8 * n || !records) Fail("bad trace at %u", n);
++  if (n == 65536 && (native.peek() != EOF || prior.peek() != EOF))
++    Fail("overlong controls");
++  if (n % 65536 == 0 || n == 200704) counts << n << ' ' << body << '\n';
++}
++
+@@ -948 +974 @@
+-  constexpr unsigned long long full = 586459020, limit = 65536;
++  constexpr unsigned long long full = 586459020, limit = 200704;
+@@ -956 +982 @@
+-      length != (encode ? full : limit)) Fail("wrong prefix header");
++      length != full) Fail("wrong prefix header");
+@@ -960 +986 @@
+-  options.num_input_bytes = encode ? length : full;
++  options.num_input_bytes = length;
+@@ -966,0 +993,5 @@
++  native.open("native", std::ios::binary);
++  prior.open("prior", std::ios::binary);
++  records.open("records", std::ios::binary);
++  std::ofstream counts("counts");
++  if (!native || !prior || !records || !counts) Fail("trace setup");
+@@ -968,4 +999,10 @@
+-    std::ifstream raw("prefix", std::ios::binary);
+-    unsigned long long size = 0;
+-    Compress(limit, &raw, &output, &size, &predictor);
+-    if (!raw || raw.peek() != EOF) Fail("wrong prefix size");
++    std::ifstream raw("history", std::ios::binary);
++    Encoder e(&output, &predictor);
++    for (unsigned n = 1; n <= limit; ++n) {
++      int c = raw.get();
++      if (c == EOF) Fail("short capture");
++      for (int j = 7; j >= 0; --j) e.Encode((c >> j) & 1);
++      Boundary(counts, n, e.OutputSize());
++    }
++    if (raw.peek() != EOF) Fail("long capture");
++    e.SaveSettled();
+@@ -973,2 +1010,13 @@
+-    Decompress(length, &input, &output, &predictor);
+-  }
++    Decoder d(&input, &predictor);
++    for (unsigned n = 1; n <= limit; ++n) {
++      int c = 0;
++      for (int j = 0; j < 8; ++j) c = 2 * c + d.Decode();
++      output.put(char(c));
++      if ((n % 65536 == 0 || n == limit) &&
++          input.tellg() != std::streamoff(37 + d.Reads())) Fail("logical offset");
++      Boundary(counts, n, d.Reads());
++    }
++  }
++  counts.close();
++  records.close();
++  if (!counts || !records) Fail("trace write");

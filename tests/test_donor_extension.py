@@ -8,6 +8,18 @@ from research.tools.donor_extension import check_body, replay
 
 
 class Extension(unittest.TestCase):
+    def test_decoder_counts_include_lookahead_at_each_boundary(self):
+        from research.tools.continuous_replay import check_counts
+
+        marks = [5, 13, 20, 24]
+        lines = b"65536 9\n131072 17\n196608 24\n200704 28\n"
+        self.assertEqual(check_counts(lines, marks, "decode"), [9, 17, 24, 28])
+        for bad in (lines[:-3], lines.replace(b"24", b"23"), lines.replace(b"131072", b"131071")):
+            with self.assertRaises(ValueError):
+                check_counts(bad, marks, "decode")
+        with self.assertRaises(ValueError):
+            check_counts(lines, marks, "encode")
+
     def test_grid_position_label_and_reference(self):
         raw = b"\x80"
         grid = pack("<8H", 32768, *([32769] * 7))
