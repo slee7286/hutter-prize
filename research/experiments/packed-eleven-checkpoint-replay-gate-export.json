@@ -1,0 +1,184 @@
+{
+  "study": "packed-eleven-checkpoint-replay-gate",
+  "plan_sha256": "a0a6af7c8350269f8a5f63e8cae72f2bad289d82b7b8b529590f2b1b9227cbc8",
+  "inputs": {
+    "bytes": 20140,
+    "sha256": "dc3ebfe3e4c64fb435bc60c40baca2ab2b53b4141a0ccff7e7f835b19ad6e687"
+  },
+  "source_settings": {
+    "epochs": 16,
+    "article_permutations_seed": 0,
+    "torch_seed": null,
+    "world_size": "LOCAL_RANK and WORLD_SIZE; upstream describes eight GPUs",
+    "optimizer": "new Muon and fused AdamW, not optimizer state from the supplied state dict",
+    "precision": "FP32 with BF16-rounded scales; CUDA/NCCL",
+    "cooldown_equivalence_to_cpu": null,
+    "independent_exact_replay_receipt": null
+  },
+  "metadata": {
+    "phase": "storage_metadata",
+    "start_epoch": 1797735319.4137974,
+    "wall_s": 0.10688,
+    "memory_max": 8912896000,
+    "memory_peak": 41193472,
+    "swap_max": 0,
+    "events": [
+      "low 0",
+      "high 0",
+      "max 0",
+      "oom 0",
+      "oom_kill 0",
+      "oom_group_kill 0",
+      "sock_throttled 0"
+    ],
+    "status": [
+      {
+        "child-pid": 3543227,
+        "cgroup-namespace": 4026535187,
+        "ipc-namespace": 4026535185,
+        "mnt-namespace": 4026534187,
+        "net-namespace": 4026535188,
+        "pid-namespace": 4026535186,
+        "uts-namespace": 4026534561
+      },
+      {
+        "exit-code": 0
+      }
+    ],
+    "wrapper_exit": 0,
+    "cpu": [
+      0
+    ],
+    "network": "net:[4026535188]",
+    "uid": 1000,
+    "interfaces": [
+      "lo"
+    ],
+    "home": false,
+    "tmpfs": 268435456,
+    "result": [
+      {
+        "path": "build/weight-research-src/models/6m-q4.tch",
+        "names": 435,
+        "storage": 429,
+        "unpacked": 23692912,
+        "globals": [
+          "collections OrderedDict",
+          "torch FloatStorage",
+          "torch._utils _rebuild_tensor_v2"
+        ]
+      },
+      {
+        "path": "build/weight-research-src/models/6m-q4-fp32.tch",
+        "names": 435,
+        "storage": 429,
+        "unpacked": 23692912,
+        "globals": [
+          "collections OrderedDict",
+          "torch FloatStorage",
+          "torch._utils _rebuild_tensor_v2"
+        ]
+      }
+    ]
+  },
+  "static_export": {
+    "phase": "export_layout",
+    "start_epoch": 1797735368.7142777,
+    "wall_s": 0.18153,
+    "memory_max": 8912896000,
+    "memory_peak": 57556992,
+    "swap_max": 0,
+    "events": [
+      "low 0",
+      "high 0",
+      "max 0",
+      "oom 0",
+      "oom_kill 0",
+      "oom_group_kill 0",
+      "sock_throttled 0"
+    ],
+    "status": [
+      {
+        "child-pid": 3544565,
+        "cgroup-namespace": 4026535532,
+        "ipc-namespace": 4026535530,
+        "mnt-namespace": 4026535247,
+        "net-namespace": 4026535533,
+        "pid-namespace": 4026535531,
+        "uts-namespace": 4026535421
+      },
+      {
+        "exit-code": 0
+      }
+    ],
+    "wrapper_exit": 0,
+    "cpu": [
+      0
+    ],
+    "network": "net:[4026535533]",
+    "uid": 1000,
+    "interfaces": [
+      "lo"
+    ],
+    "home": false,
+    "tmpfs": 268435456,
+    "result": {
+      "state_tensors": 429,
+      "unchanged_layout": true,
+      "export_counts": {
+        "INT4_as_INT8": 111,
+        "weight_scale": 111,
+        "activation_scale": 119,
+        "raw_FP32": 88,
+        "inverse_frequency": 1,
+        "rotary": 2,
+        "config": 2
+      },
+      "ordered_entries": 434,
+      "order_mismatches": 0,
+      "schema_mismatches": [],
+      "wire_manifest_sha256": "1f8feb46994fca8275421a4593736f0121c1d4ff54f34ac222603b10ad19fa5d",
+      "config": {
+        "config.ints": [
+          205,
+          192,
+          12,
+          64,
+          3,
+          768,
+          1024,
+          64,
+          3,
+          4,
+          10000
+        ],
+        "config.kimi": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "raw_FP32_exact": 88,
+      "raw_noncontiguous_unchecked": 0,
+      "raw_mismatches": [],
+      "original_encoding_counts": {
+        "1": 111,
+        "2": 230,
+        "3": 91,
+        "4": 1,
+        "5": 1
+      }
+    }
+  },
+  "encoding_codes_by_name_checked": 434,
+  "coverage": "The ordered digest describes the independent reference only. Predicted names, types, shapes and order matched all entries; value comparisons from stored checkpoint bytes limited to raw FP32. No quantization, training or codec run."
+}

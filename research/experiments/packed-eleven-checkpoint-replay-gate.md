@@ -29,3 +29,21 @@ Baseline `07415401cc91d926d04e0eccf6ffe2bcba162348`. Trial `build/wt-integration
 - **Extractor:** only its own code, dictionary, weights, payload and footer are present. The 37 B header gives the dictionary flag, length and vocabulary, not tokens. Model-dependent decoding precedes restoration (`runner.cpp:878–931,1001–1028`). The order length in the footer supplies no order bytes. Both negative controls passed: order is absent, and even granting it and the checkpoint leaves a cycle. The predictor needs the updated model, which needs training examples, which need the decoded stream. Supplying independent examples breaks that cycle in the graph but incurs a charge. No such substitute exists in the specified path.
 
 `make_training_data.sh:7` requests tokens, PPMd priors and boundaries. `training_recipes/cooldown.py:128–141` consumes all three. The mapped prior file has one FP16 row per token (`pysrc/data.py:70–101`, `src/predictor.cpp:508–513`). For this header's 586,459,020 transformed tokens and 205 symbols, that representation alone takes 240,448,198,200 B. This is a calculation for the documented file format, not a measurement of training or a lower bound on another representation.
+
+## What the last update and export require
+
+[Storage and export comparison](packed-eleven-checkpoint-replay-gate-export.json). The final update is 16 epochs, not a single optimizer step. `training_recipes/cooldown.py:18–44,96–142,148–192` uses CUDA, NCCL, distributed training, FP32 arithmetic, BF16-rounded scales, a cosine learning rate schedule and one accumulation step. It sets the per-rank microbatch from the world size. `pysrc/data.py:139–143` seeds article permutations with zero. That is not a guarantee of deterministic device arithmetic. No explicit Torch seed was found in the cooldown entry point. `pysrc/train.py:33–79,90–99` makes fresh optimizers, skips scale initialization with this configuration, and backpropagates on token and prior batches. Muon and fused AdamW come from `pysrc/optimizer.py:84–157`. The saved state is the model, not a resumed optimizer.
+
+The static check inspected ZIP directories and tensor descriptors with `pickletools.genops`, never unpickling or invoking upstream code. Both checkpoints have the same 429 ordered FP32 storage layouts. Starting from the final descriptors, apply the naming and shape rules in `pysrc/export_weights.py:231–357`:
+
+| Expected export class | Entries | Representation |
+|---|---:|---|
+| Quantized matrices | 111 | Signed −7…7 in INT8, INT4 path |
+| Row and activation scales | 111 + 119 | BF16 bit patterns |
+| Unquantized state | 88 | FP32 |
+| Inverse frequency and two rotary tables | 3 | FP32 |
+| Configuration vectors | 2 | INT32 |
+
+The source rounds each row scale to BF16, divides in FP32, rounds ties to even and clamps (`export_weights.py:165–187`). Its writer stores names, types and shapes in entry order; `pysrc/weights_compress.py:465–540,638–644` preserves order, selecting the counted encoding for each entry. All 434 names, positions, types, shapes and encoding classes agree with the independent loader evidence. Both configuration vectors agree with the documented constants. All 88 directly copied FP32 storage digests equal the corresponding original value digests. This does not test recomputed weights or new training outputs. Both rotary tables already have implicit values; they provide no new credit.
+
+`cpp_infer/REPORT.md:27–33` reports export versus quantizer equality and a prediction replay, not a repeated cooldown. No independent final-update equality receipt was identified in the pinned sources or prior experiment receipts. Neither the README's GPU scaling advice nor this structural match demonstrates CPU equivalence. Unknown arithmetic equivalence is not the basis for rejection.
