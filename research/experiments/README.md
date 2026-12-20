@@ -53,6 +53,8 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Final-mixer cold start](final-mixer-cold-start-falsification.md) · [grade](final-mixer-cold-start-falsification-result.json) · [trace](final-mixer-cold-start-falsification-trace.json) — **fail**. All 25 weights start at zero. Dictionary pretraining leaves them alone and the single row never resets within a stream. Both prefix controls agree; no codec run.
 
+[Final-mixer rounding](persistent-mixer-rounding-witness.md) — preregistered check for actual weight operands in the archived prefix.
+
 ## What not to repeat without new evidence
 
 | Hypothesis | Outcome | What would change the decision? |
