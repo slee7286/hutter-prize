@@ -32,7 +32,7 @@ Two audit setup errors were resolved before proceeding: the archive reader requi
 | Four `.ready4cmix_decomp` files and one regular `payload.cmix.temp` | The former hold the compressed stream. The 585,808,988 B temporary file belongs to [STARLIT](starlit-order.md), not this transform. No regular file had the declared 586,459,020 B length. The raw corpus is not an intermediate. |
 | Upstream interior and prefix reports | In the local `build/reference-research` checkout, revision `2af3e5baaa5b043d578ea4e417f2d75de3a3adb0`, `research/typed-field-copy-20261122/results/interior1-v26.json` describes 1,048,576 B at offset 293,232,482. `prefix8-v26.json` describes 8,388,608 B from zero. Both explicitly say the prepared, trace and coded binaries were **not published**. Those named files are absent. Separate preparation and training receipts do not supply the missing bytes, predictor state or final grid. No assumption of build equivalence. |
 
-No authenticated later window with reconstructible history and a corresponding bit trace was retained. In particular, two receipt paths containing the trace digest refer to the same encoder run. The available control still needs an independent alignment check.
+No authenticated later window with reconstructible history and a corresponding bit trace was retained. In particular, two receipt paths containing the trace digest refer to the same encoder run.
 
 ## Alignment control
 
@@ -54,3 +54,19 @@ The original metadata passed. Moving only the trace origin by one bit failed the
 | Logging build, encode only | 25.486 | 214.514 | 6,099,324,928 | 2,813,571,072 |
 
 Only the first two rows form the original matched pair. They used the same program and prefix, and shared a cgroup. The second peak is cumulative, not an isolated decoder RSS. See [repeat supervision](../tools/encoder_replay.py) and [later supervision](../tools/supervised_encode.py). The last row includes the build in its scope and has no matching logged inverse. Subtracting the two encoder peaks would not measure instrumentation cost. No matched whole-workload resource receipt or non-prefix timing was found. Neither full-run margin nor the incremental cost of a vote is known.
+
+## Decision
+
+[Fail immediate readiness](fx2-intermediate-evidence-readiness-gate-result.json). The inventory resolved the question: the first missing prerequisite is actual intermediate history beyond the prefix. The archive containing the bytes in compressed form is not a retained history. The absence of eligible observations is a result about the evidence, not a negative result about the predictor.
+
+| Requirement | Result |
+|---|---|
+| Original program, source, invocation and fixture identities | Pass |
+| Prefix labels and aligned final probabilities | Pass, 524,288 of 524,288; both negative controls detected |
+| Independent 65,536 B regions outside the prefix with prior state | Fail, 0 of 2 |
+| Complete incumbent loss or prediction records for those regions | Fail, 0 of 2; loss unknown |
+| Comparable memory and time margins | Positive for the control prefix only; not established for later regions or the complete workload |
+
+Do not repeat this inventory without new artifacts. The useful next step is a separately authorized, capped acquisition test: can the unchanged baseline preserve continuous state beyond the known boundary and supply independently checkable bytes and aligned probabilities? Keep the prefix for verification, require an independent check beyond it and measure each direction separately. A longer early sample would still not be a representative corpus benchmark. Another literature review cannot supply the missing observations.
+
+No codec ran. The pair remains 100,298,070 B, 877,646 B over target before options. Savings are unmeasured. The largest recorded successful audit scope peak was 306,659,328 B with zero swap. `du -sB1` measured 200,704 B of retained trial allocation, not continuous peak space. The local JSON receipts retain commands and outputs; setup included condensing overly long inventory output and separating a Python warning from JSON. Only metadata was re-enumerated. No evidence was generated to fill a missing window. Parent usage and overall audit peak are unknown.

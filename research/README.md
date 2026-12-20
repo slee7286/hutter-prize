@@ -2,7 +2,7 @@
 
 **[Current proposal](next.md)** · [Completed plans and search decisions](experiments/archive/README.md) · [How to finish a study](agent-lab.md#finish-the-active-study-not-just-its-last-command)
 
-The [two-paper review and fx2 trace](experiments/causal-multimatch-novelty-gate.md) found that fx2 already tracks four match candidates but selects one per bit. A weighted vote across continuations is distinct on paper. **Feasibility is unresolved.** At 1% byte coverage it would need about 1.20 bits of net improvement per affected byte before overhead. Neither that coverage nor whole-process resource headroom has been established. Prioritize evidence about the actual intermediate stream, not another broad literature search or a predictor implementation. A prefix result cannot establish corpus-wide gains. The retained pair is unchanged.
+The [evidence audit](experiments/fx2-intermediate-evidence-readiness-gate.md) found **no usable window beyond the prefix**. All 524,288 predictions aligned with the native prefix; a one-bit displacement and an altered reference were both caught. The upstream interior report did not include its binaries. The matched resource measurements cover only 65,536 bytes. Before testing the [weighted vote](experiments/causal-multimatch-novelty-gate.md), obtain independently checkable later intermediate bytes with continuous history, aligned incumbent probabilities and separate resource measurements for both directions. Do not repeat the inventory without new evidence. The retained pair is unchanged.
 
 ## What we have
 

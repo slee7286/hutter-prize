@@ -1,0 +1,128 @@
+{
+  "study": "fx2-intermediate-evidence-readiness-gate",
+  "plan_sha256": "e9c64303a87898e4a3571a7a42a0a7d8fdc57616bf51d6512bdbfb8e995be95c",
+  "verdict": "fail",
+  "finding": "Immediate readiness fails, not the weighted vote. The authenticated inventory has 0 of 2 required non-prefix windows and no later aligned records. Upstream interior1-v26 reports explicitly exclude the binaries; the other local temporary stream is STARLIT. All 524,288 prefix grid records aligned with the independent 65,536 B native fixture; one-bit offset and changed-reference controls rejected. Matched prefix encode/decode took 25.751/25.657 s with shared peak 5,709,877,248 B and zero swap limit. No matched later or full workload headroom established. Pair unchanged, 877,646 B over target before options. No codec or measured saving. Do not repeat the inventory. Prioritize a bounded acquisition test beyond the verified prefix using continuous state from zero, fixed header, pretraining and weights. Require an independent check beyond the prefix, for example settled donor bytes from isolated re-encoding versus the retained compressed payload, not just paired agreement. Record final pre-update grids and separate resource receipts. No candidate or full replay; even a longer early control is not representative coverage.",
+  "baseline": "3318aa4872bd0b93fdaccab7f1163d9608670e5e",
+  "evidence": [
+    {
+      "path": "research/experiments/fx2-intermediate-evidence-readiness-gate-identity.json",
+      "bytes": 6045,
+      "sha256": "3fdd0f673bb7e872dcfa12a48f945e233ec955bdcdb77c4a967d08bf30101fb9"
+    },
+    {
+      "path": "research/experiments/fx2-intermediate-evidence-readiness-gate-inventory.json",
+      "bytes": 8113,
+      "sha256": "1bea4d7b2e45f4234dedb2d0a4e342a7335ed990398749a0ca23c77e2d6c0c20"
+    },
+    {
+      "path": "research/experiments/fx2-intermediate-evidence-readiness-gate-alignment.json",
+      "bytes": 2887,
+      "sha256": "0d6bf42dde075d9ad802024ee1ff8c443aeb395a210cd85007044b3655d23f55"
+    },
+    {
+      "path": "research/experiments/fx2-intermediate-evidence-readiness-gate-resources.json",
+      "bytes": 3362,
+      "sha256": "6344116657416babd9bfbdac03348851010788b82f20aa009e3c82909321f98a"
+    }
+  ],
+  "local_receipts": [
+    {
+      "path": "build/wt-integration/fx2-intermediate-evidence-readiness-gate-zljWxPZE/preflight.json",
+      "bytes": 143,
+      "sha256": "d0cd67b3efe6ed643535e390008acb6be975faddfb3613a88bd5fc2a00cb2948"
+    },
+    {
+      "path": "build/wt-integration/fx2-intermediate-evidence-readiness-gate-zljWxPZE/sandbox.json",
+      "bytes": 3994,
+      "sha256": "9c82f91ce44bf404f8ffcea86a187248e80f4d8e10342803c8e78d1756d77a9c"
+    },
+    {
+      "path": "build/wt-integration/fx2-intermediate-evidence-readiness-gate-zljWxPZE/schema.json",
+      "bytes": 5232,
+      "sha256": "bada273938b9e6dffb6173df8a10c11545074e06edb7b89c5572ab605fcad3fe"
+    },
+    {
+      "path": "build/wt-integration/fx2-intermediate-evidence-readiness-gate-zljWxPZE/identity.json",
+      "bytes": 15539,
+      "sha256": "7d1f27fb40ce3b6f7c57bf66a1b44dfdd0154054c4a9474a4536b203686f7aae"
+    },
+    {
+      "path": "build/wt-integration/fx2-intermediate-evidence-readiness-gate-zljWxPZE/inventory.json",
+      "bytes": 30527,
+      "sha256": "35d1aa44a6f7e947a67c9b0a1d36f1b3a9eba7d6040052cda23bf517b154ff73"
+    },
+    {
+      "path": "build/wt-integration/fx2-intermediate-evidence-readiness-gate-zljWxPZE/candidates-summary.json",
+      "bytes": 19118,
+      "sha256": "1a28321ee4ab487690092f12b10cc93478588067f83625bd37f0e41dc6fa67d3"
+    },
+    {
+      "path": "build/wt-integration/fx2-intermediate-evidence-readiness-gate-zljWxPZE/crosslinks.json",
+      "bytes": 16789,
+      "sha256": "b939785b01a7a6ef22cf070d7cba50b659548feed3559847406b332a48b5ec15"
+    },
+    {
+      "path": "build/wt-integration/fx2-intermediate-evidence-readiness-gate-zljWxPZE/coverage.json",
+      "bytes": 16141,
+      "sha256": "1494d4667a95cabf4bb7711b6043d5a37c056a022a7a7715636ce7602511cf3c"
+    },
+    {
+      "path": "build/wt-integration/fx2-intermediate-evidence-readiness-gate-zljWxPZE/upstream.json",
+      "bytes": 24940,
+      "sha256": "0481f373135d94a8a538bbb4ceee3f6c70ac507e12659763049f98061d3690e5"
+    },
+    {
+      "path": "build/wt-integration/fx2-intermediate-evidence-readiness-gate-zljWxPZE/inventory-closure.json",
+      "bytes": 20317,
+      "sha256": "1ede78a5c683d207524c1065f7225c520ecef55fb1ed93c7efe48d973fcb0dd3"
+    },
+    {
+      "path": "build/wt-integration/fx2-intermediate-evidence-readiness-gate-zljWxPZE/alignment.json",
+      "bytes": 11784,
+      "sha256": "9fa286d33fbe5ae8a33e510ed24e2d7d07dbb2a706ef3d7beb405198203098df"
+    },
+    {
+      "path": "build/wt-integration/fx2-intermediate-evidence-readiness-gate-zljWxPZE/resources.json",
+      "bytes": 10653,
+      "sha256": "3dbe28fa57d078768df0e791f4b0fba16e43d139293994aa91ace01ac18a7928"
+    }
+  ],
+  "retained_pair_bytes": 100298070,
+  "gap_before_options": 877646,
+  "first_unmet": "No authenticated intermediate history outside the native prefix with reconstructible state in the retained lab inventory.",
+  "readiness": {
+    "inputs_verified": true,
+    "prefix_identity": true,
+    "prefix_records": 524288,
+    "offset_control": "bit origin",
+    "changed_reference_control": "reference identity",
+    "required_later_windows": 2,
+    "eligible_later_windows": 0,
+    "later_aligned_traces": 0,
+    "later_loss_bits": null,
+    "matched_prefix_resource_margins": true,
+    "full_resource_margins": null
+  },
+  "resource_receipt": {
+    "start_epoch": 1797754556,
+    "grade_epoch": 1797755187,
+    "phase_elapsed_s": [
+      158,
+      257,
+      83,
+      133
+    ],
+    "largest_retained_audit_scope_peak_bytes": 306659328,
+    "max_retained_scope_swap_bytes": 0,
+    "trial_allocated_bytes": 200704,
+    "overall_peak_bytes": null
+  },
+  "codec_runs": 0,
+  "new_histories": 0,
+  "new_traces": 0,
+  "full_replays": 0,
+  "measured_savings": null,
+  "optional_workers": 0,
+  "parent_usage": null
+}

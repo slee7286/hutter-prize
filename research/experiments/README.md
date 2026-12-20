@@ -41,7 +41,7 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Causal multi-match review](causal-multimatch-novelty-gate.md) · [grade](causal-multimatch-novelty-gate-result.json) — **blocked**. FXCM selects one of up to four candidates. Voting differed on matched histories and passed both paper controls, but the literature does not establish useful coverage, incremental gain over fx2 or full resource headroom. No codec run.
 
-[Intermediate evidence audit](fx2-intermediate-evidence-readiness-gate.md) — **registered**. Check for independent non-prefix histories, bit-aligned incumbent traces and comparable resource records before considering a predictor test.
+[Intermediate evidence audit](fx2-intermediate-evidence-readiness-gate.md) · [grade](fx2-intermediate-evidence-readiness-gate-result.json) — **not ready**. All 524,288 prefix probabilities checked out and both negative controls were detected. Neither of the two required later windows was retained. Prefix resource margins do not establish whole-workload headroom. No codec run.
 
 ## What not to repeat without new evidence
 

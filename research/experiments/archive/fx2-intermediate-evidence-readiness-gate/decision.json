@@ -1,0 +1,59 @@
+{
+  "model": "gpt-6.3-astra",
+  "usage": {
+    "input": 12420,
+    "output": 1366,
+    "total": 13786,
+    "cache_read": 7941,
+    "cache_write": 0
+  },
+  "queries": [
+    {
+      "query": "Hutter Prize fx2 FXCM compressor github arithmetic encoder source",
+      "urls": [
+        "https://github.com/kaitz/fx2-cmix",
+        "https://github.com/astOwOlfo/fx2-cmix-transformer-v1/blob/main/writeup.md"
+      ]
+    },
+    {
+      "query": "arithmetic coding encoder pending underflow bits finalization output decoder read ahead reference implementation Nayuki",
+      "urls": [
+        "https://github.com/nayuki/Reference-arithmetic-coding/blob/master/java/src/ArithmeticEncoder.java",
+        "https://www.nayuki.io/page/reference-arithmetic-coding"
+      ]
+    }
+  ],
+  "proposal": {
+    "study": "continuous-donor-extension-gate",
+    "ranked": [
+      {
+        "title": "Acquire two independently checked post-prefix windows by continuous donor replay",
+        "why": "Resolves the demonstrated 0-of-2 window blocker directly. The measured prefix times make a threefold extension plausible within the phase caps, not guaranteed. Direct saving is zero; it enables a residual-loss test of a mechanism with unknown net value against the 877,646 B gap. Retained donor bytes provide stronger evidence than paired agreement. Early-window selection bias remains."
+      },
+      {
+        "title": "Audit arithmetic output commitment and donor framing without replay",
+        "why": "Cheaper and potentially decisive if the pinned implementation cannot expose irrevocably emitted bytes or preserve the original header during bounded replay. Direct saving is zero. Source evidence alone cannot establish later history, aligned probabilities or resource feasibility. Prefer this narrower prerequisite if the acquisition control cannot be constructed safely."
+      },
+      {
+        "title": "Derive a charged implementation-cost bound for the causal weighted vote",
+        "why": "Could identify an unaffordable predictor before implementation, but coverage, conditional residual loss and actual executable growth remain unknown. At 1% hypothetical coverage the existing hurdle is already 1.197 bits per affected byte before charges. Estimated costs alone risk a false rejection. Unlike rejected order deltas, front coding, table splitting and exact tensor reuse, this mechanism has distinct causal evidence but no measured net saving."
+      }
+    ],
+    "lead": "https://github.com/kaitz/fx2-cmix",
+    "relevance": "Check the public implementation lead against the pinned local source for arithmetic normalization, irreversible byte emission, decoder lookahead, pretraining and prediction-update order. Establish whether a bounded unfinalized re-encode can be compared directly with retained donor bytes. Public version equivalence is unverified; generic arithmetic-coding references suggest finalization is a failure mode, not proof of this implementation's behavior.",
+    "control": "Freeze packed11 compressor 3,358,588 B and self-extractor 96,939,482 B, total 100,298,070 B, versus repaired control 100,299,932 B and target 99,420,424 B. Preserve both 2,903,278 B models, both 100,096 B dictionaries, compressor-only 187,694 B order stream and 93,768,588 B donor payload including its original 37 B header. Pin the validated build, invocation, preprocessing, weights and pretraining. Require the independent 65,536 B native intermediate prefix and all 524,288 existing aligned grid records as identity controls. Use zero-based half-open intermediate windows [65536,131072) and [131072,196608), followed by a 4,096 B verification guard. No candidate, raw Wikipedia substitution, history reset, shortened header or full run.",
+    "test": "1. Allow 6 minutes to verify pinned identities and inspect the local coder's emission, lookahead and stop semantics. Require an existing or minimally instrumentable bounded path that preserves original stream semantics, exposes settled output before finalization and records decoder compressed-input dependency offsets excluding unrelated buffered reads. 2. Allow 6 minutes to prepare matched isolated baseline capture paths and an independent byte/grid comparator. Record absolute bit positions, observed bits and final incumbent probability-grid values immediately before updates. Require rejection of a one-bit grid displacement, an altered native reference and a changed donor comparison byte in disposable copies. 3. Decode continuously from stream origin through 200,704 intermediate bytes, checking the native prefix and archived grid at the prefix boundary before continuing. Record the compressed-byte dependency high-water mark through intermediate byte 196,608 and retain both later windows and guard. 4. In a fresh isolated process re-encode the captured intermediate sequence continuously from zero with identical initialization and original header semantics, without access to donor body bytes or decoder predictions. Stop before terminal flushing. Enforce the same prefix controls and compare both directions' pre-update grids and observed bits independently by absolute position. 5. Compare every settled body byte against the retained donor at the verified header-relative offset; require settled output through the decoder dependency high-water mark for both complete windows. Check that a changed settled donor byte beyond the prefix dependency boundary is rejected. Record independent per-direction elapsed time, CPU time, peak memory, swap, exit status, processed count and scratch usage. Allow 8 minutes total for the two sequential codec phases and 10 minutes for comparison and receipts. Enforce 30 minutes overall, one CPU, 8500 MiB RAM, no swap, 5 GB scratch, offline isolated codecs and 240 seconds per codec phase. No retries or extension beyond the guard.",
+    "budget": 30,
+    "pass": "Both prefix controls match exactly, all negative controls reject, both complete later windows have continuous history and exactly 1,048,576 mutually aligned post-prefix bit records across the two windows, and every settled donor body byte matches through the required dependency boundary. Both directional resource receipts satisfy all caps. Admit these two early windows for a subsequent bounded residual-loss diagnostic only. No release saving, representative coverage or full-workload headroom is established.",
+    "fail": "With valid pinned controls and established emission semantics, any later settled donor mismatch, grid disagreement, bit mismatch or history discontinuity falsifies this acquisition path. Retain the first divergent offsets and receipts, quarantine the later windows and prioritize reconciliation of the baseline invocation or coder state. A failed prefix or negative control immediately invalidates the harness and stops progression. Neither outcome rejects the weighted vote or changes the retained pair.",
+    "stop": "Block as inconclusive if pinned prerequisites are unavailable, bounded capture requires changing stream semantics, irreversible output or decoder dependency offsets cannot be established, the fixed guard leaves insufficient settled bytes, independent comparison is unavailable, resource accounting is incomplete or any budget limit is reached. Do not substitute paired agreement, flushed truncated output or another inventory. Narrow the next decision to the missing source-level or resource prerequisite; preserve the 877,646 B gap as unchanged."
+  },
+  "closed": "2026-12-20T08:27:21.821041+00:00",
+  "workers": [],
+  "planner_attempts": 1,
+  "evidence_bytes": 6954,
+  "result_sha256": "fd62e03020e7895ad9b9d988b3e1c55e18f3f3fa0121d47411a9cf7a668a0741",
+  "plan_sha256": "e9c64303a87898e4a3571a7a42a0a7d8fdc57616bf51d6512bdbfb8e995be95c",
+  "context_sha256": "b4bd88aba3a4fbc9f6d92cd86f7c692614a2984f1b21e9946c8c1c5f66cead0d",
+  "sources_sha256": "23d129b373ea8586954663b5292751c800eef55a011c4807074486021f69a3de"
+}
