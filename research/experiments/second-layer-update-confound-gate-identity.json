@@ -1,0 +1,130 @@
+{
+  "study": "second-layer-update-confound-gate",
+  "plan_sha256": "d1df8f9b4c111ba13d3adef1757662c66ece716d86928a08332568f5b81d13fa",
+  "baseline": "67863cd83c733f4a49854e8c0a4267b140eb9a08",
+  "retrieved_utc": "2026-12-20",
+  "prior_receipts": [
+    {
+      "path": "research/experiments/relative-regret-signal-audit-source.json",
+      "bytes": 4949,
+      "sha256": "07843420983ea0e47e010823eb804b91127ff803b1b7e8579e2bf3f862d006bf"
+    },
+    {
+      "path": "research/experiments/relative-regret-signal-audit-papers.md",
+      "bytes": 5024,
+      "sha256": "78aa3c5cc1d07d86877ebc495c0571ca451bc5f35feb8eb31ae0be9d185eb975"
+    },
+    {
+      "path": "research/experiments/relative-regret-signal-audit-papers.json",
+      "bytes": 5536,
+      "sha256": "02976825fb79c311f40d728fb187708e2d3bf8b852c4ca70428496b636244f90"
+    }
+  ],
+  "capture": {
+    "path": "research/experiments/continuous-donor-extension-gate-capture.json",
+    "bytes": 23385,
+    "sha256": "99b9f831c5edf2736c8b17c89fb3401e92953d8253157a7855f4df0b81c7b965"
+  },
+  "capture_inputs": {
+    "path": "research/experiments/continuous-donor-extension-gate-inputs.json",
+    "bytes": 7346,
+    "sha256": "a755477d4897afc4a8fce65751336a20d30c9e32a398f8f812c75021b36aab4a"
+  },
+  "rechecked": {
+    "inputs_match": true,
+    "receipts": 14,
+    "source_files": 121,
+    "manifest_sha256": "8d900f35c5c6c324a1d8fbe6443c51d80c1d83b4950d9a79329fb0daacb9cb3f",
+    "retained_runner": {
+      "bytes": 44074,
+      "sha256": "7d0f28c6298bc112a5a6d6f6be0ad825dff38b2e070d16a406efcde69cbd6bf6"
+    },
+    "prepared_runner": {
+      "bytes": 45831,
+      "sha256": "44e9039aafba61062352b8dacae355bba5b97c474c8c7dc15cc6241af0dd9e91"
+    },
+    "peak_bytes": 205918208,
+    "swap_bytes": 0,
+    "donor_invocation": {
+      "donor": {
+        "bytes": 96994188,
+        "sha256": "b5330c493ab2d2930469b9bc0d1d2de723ca9e1d660699bcf1be187edc087ae5"
+      },
+      "header": {
+        "bytes": 37,
+        "sha256": "3d204b7c20a7857c8e78203e4de529da8341b68edb1592091b716a9210cf8ff1"
+      },
+      "argv": {
+        "encode": [
+          "./codec",
+          "encode"
+        ],
+        "decode": [
+          "./codec",
+          "decode"
+        ]
+      },
+      "peak": 201875456,
+      "swap": 0
+    }
+  },
+  "urls": {
+    "v1.pdf": "https://arxiv.org/pdf/1108.3298v1",
+    "latest.pdf": "https://arxiv.org/pdf/1108.3298",
+    "paq.html": "https://www.mattmahoney.net/dc/paq.html",
+    "paq8l.zip": "https://www.mattmahoney.net/dc/paq8l.zip",
+    "no-www.zip": "https://mattmahoney.net/dc/paq8l.zip"
+  },
+  "members": [
+    "paq8l.cpp",
+    "readme.txt"
+  ],
+  "files": [
+    {
+      "path": "build/wt-integration/second-layer-update-confound-gate-1WlGs9cK/v1.pdf",
+      "bytes": 6578570,
+      "sha256": "ed72f8b90d41fd9f124a581c43593a6e6a12adb7ed4bb4ace47d544f60504bb3"
+    },
+    {
+      "path": "build/wt-integration/second-layer-update-confound-gate-1WlGs9cK/latest.pdf",
+      "bytes": 6578570,
+      "sha256": "ed72f8b90d41fd9f124a581c43593a6e6a12adb7ed4bb4ace47d544f60504bb3"
+    },
+    {
+      "path": "build/wt-integration/second-layer-update-confound-gate-1WlGs9cK/paq.html",
+      "bytes": 84117,
+      "sha256": "8972f06afcc9f5e038b594e5fd0fa2316bf2489a580acb9b067971c85cc301cd"
+    },
+    {
+      "path": "build/wt-integration/second-layer-update-confound-gate-1WlGs9cK/paq8l.zip",
+      "bytes": 181334,
+      "sha256": "fb72db122f89faedcc729fe1e3324cac57c9c48903e72107c8350cdbe5e374cf"
+    },
+    {
+      "path": "build/wt-integration/second-layer-update-confound-gate-1WlGs9cK/no-www.zip",
+      "bytes": 181334,
+      "sha256": "fb72db122f89faedcc729fe1e3324cac57c9c48903e72107c8350cdbe5e374cf"
+    },
+    {
+      "path": "build/wt-integration/second-layer-update-confound-gate-1WlGs9cK/paq8l.cpp",
+      "bytes": 123437,
+      "sha256": "03273911dae5f5385ba7f058b29808f9d488550037ee7423e6bb51ea1fb4baa8"
+    },
+    {
+      "path": "build/wt-integration/second-layer-update-confound-gate-1WlGs9cK/release.txt",
+      "bytes": 2159,
+      "sha256": "8291fc7595287ef8d8ab02275062ec33632017fad0c2da6f7349b435b6fae05c"
+    },
+    {
+      "path": "build/wt-integration/second-layer-update-confound-gate-1WlGs9cK/paper.txt",
+      "bytes": 85855,
+      "sha256": "6d8ecd706033d2ce35aa253c8582e273263c115fec6ac5ca31a2e69c148962a8"
+    },
+    {
+      "path": "build/wt-integration/second-layer-update-confound-gate-1WlGs9cK/fx2.json",
+      "bytes": 2887,
+      "sha256": "487028f4fb9ad769a45a974969be8bb78d8978e2a7b8fd07195f26e2675da868"
+    }
+  ],
+  "scope": "Paper v1 and named public paq8l baseline, not the paper authors’ binaries or modifications. Source files read only."
+}

@@ -14,3 +14,22 @@ Freeze the [capture](continuous-donor-extension-gate-capture.json) (`99b9f831c5e
 4. **2 min:** classify and record. Pass only for a strict matched held-out byte gain and feasible deterministic transfer; even then only consider a separately authorized test. Reject on a matched nonpositive result or demonstrated infeasibility. Block at the first missing prerequisite; a confound is not a loss. Treat an initialization-only gain separately.
 
 Ryzen 7 5700X3D, CPU 0, 8,500 MiB, no swap, 5 GB extra scratch, 30 minutes total. Use capped local scopes, one integrator, no optional workers. Zero codec phases (240 s limit per phase). Repository checks and automatic handoff are separate from measurement.
+
+## Which versions are we comparing?
+
+The [identity receipt](second-layer-update-confound-gate-identity.json) covers the paper, the named public baseline and the retained fx2 derivative. The unversioned search lead and pinned PDF matched the earlier v1 digest exactly. The first page carries the 16 August 2011 v1 stamp despite a 2024 typesetting date.[1][3]
+
+Knoll and de Freitas identify the March 2007 Matt Mahoney release `paq8l` and use level 8 for the comparison.[1]
+Mahoney’s index links `paq8l.zip` under March 7 and notes the addition of DMC.[2]
+Both hostnames returned identical archives, not independent replications. The member `paq8l.cpp:1–2,551–563` names the March 8 release, confirms the DMC change and documents the April 15 v.2 Linux syntax fix with no change to `paq8l.exe`.[4][5]
+This identifies the public baseline to inspect, not the authors’ exact executables. Only `paq8l.cpp` and `readme.txt` were extracted with `unzip -p`. No downloaded program ran.
+
+`research.tools.encoder_control.inputs()` and a sorted digest of the 121 tracked C++ files agreed with the capture, the earlier source record and 14 linked receipts. We checked the retained runner separately from the version after applying `encoder-control.patch` in memory, and rehashed the capture tools including `donor-extension.patch`. The original archive, payload, header, dictionary and weights matched. Both `./codec` invocation tails and input mounts matched the local command and measurement receipts. These are identity checks, not a new replay.
+
+## Sources
+
+[1] https://arxiv.org/pdf/1108.3298v1
+[2] https://www.mattmahoney.net/dc/paq.html
+[3] https://arxiv.org/pdf/1108.3298
+[4] https://www.mattmahoney.net/dc/paq8l.zip
+[5] https://mattmahoney.net/dc/paq8l.zip
