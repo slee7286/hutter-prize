@@ -47,6 +47,8 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Post-prefix vote screen](postprefix-vote-residual-screen.md) · [grade](postprefix-vote-residual-screen-result.json) — **fail**. The fixed 1% blend cost 6.301 and 7.875 ideal bits on the two checked windows. No quarter improved. Both disagreement floors and all controls passed. No codec run or release change.
 
+[Relative loss as a mixer context](relative-regret-signal-audit.md) — preregistered source and primary-evidence audit only.
+
 ## What not to repeat without new evidence
 
 | Hypothesis | Outcome | What would change the decision? |
