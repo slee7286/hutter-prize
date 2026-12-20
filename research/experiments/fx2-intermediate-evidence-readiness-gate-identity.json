@@ -1,0 +1,163 @@
+{
+  "study": "fx2-intermediate-evidence-readiness-gate",
+  "plan_sha256": "e9c64303a87898e4a3571a7a42a0a7d8fdc57616bf51d6512bdbfb8e995be95c",
+  "baseline": "3318aa4872bd0b93fdaccab7f1163d9608670e5e",
+  "local_command_and_output": {
+    "path": "build/wt-integration/fx2-intermediate-evidence-readiness-gate-zljWxPZE/identity.json",
+    "bytes": 15539,
+    "sha256": "7d1f27fb40ce3b6f7c57bf66a1b44dfdd0154054c4a9474a4536b203686f7aae"
+  },
+  "scope_peak_bytes": 306659328,
+  "swap_peak_bytes": 0,
+  "elapsed_s": 0.68447,
+  "trace_content_checked_in": "alignment phase",
+  "review_only": true,
+  "observations": {
+    "receipts": {
+      "research/experiments/causal-multimatch-novelty-gate-inputs.json": {
+        "bytes": 4957,
+        "sha256": "ff454e070f454c066c4cf0fd195752c7ca5dee17f0ad736a0b8fd4f2dfd4d2ad"
+      },
+      "research/experiments/hosted-reference/receipt.json": {
+        "bytes": 607,
+        "sha256": "038f0f4192fe4b970f32198d248261dd60ae58d4b04e86fc7a8f11e4f5607e49"
+      },
+      "research/experiments/hosted-reference/prefix.bin": {
+        "bytes": 65536,
+        "sha256": "9fbddcfcb1973957b92e2d5d1fe3c0d3f59fa11d1fbcc788224b166a141b000d"
+      },
+      "research/experiments/packed-eleven-confidence-screen-capture.json": {
+        "bytes": 11536,
+        "sha256": "6a90a1d703969aec149dcc01c805f336b519cc96cfbba522d7d0f6df3a4786ad"
+      },
+      "research/experiments/packed-eleven-exit-requalification-result.json": {
+        "bytes": 2135,
+        "sha256": "63c6f614c6ed25dd77a2ca41b39171a9161fe2f23a44b201a61a131d59a74f97"
+      },
+      "research/experiments/packed-eleven-release-data-ownership-inputs.json": {
+        "bytes": 15405,
+        "sha256": "0745fbfcde6bc9de56abe4c9e04c493876f72f2b0a5f543c6855b04390c0f24c"
+      },
+      "research/experiments/packed-eleven-release-data-ownership-readers.json": {
+        "bytes": 8432,
+        "sha256": "4ec3e1bc1ba3ebb66c54c94483563b511acc47f0731f4c978e4b7d24959379d9"
+      },
+      "research/experiments/packed-eleven-donor-boundary-audit-ranges.json": {
+        "bytes": 6642,
+        "sha256": "ad3f285629800083014808a4de7a7e76c45d5abc2990bcd03d439dd888a118ff"
+      },
+      "research/experiments/encoder-control-result.json": {
+        "bytes": 10492,
+        "sha256": "d6eed8782eab71e6048632ec1b962fa5881e0e528e98abf7fed929ba89c9f762"
+      },
+      "research/experiments/packed-eleven-exit-requalification-capture.json": {
+        "bytes": 9669,
+        "sha256": "cc5fb2cdd1e1da1a2256dfe0e25cd98ee37f0f310ceda841420395418e79bd8f"
+      },
+      "research/experiments/packed11-release.json": {
+        "bytes": 1887,
+        "sha256": "4274d1b4b38f72a2449073f21de5f06c67297560088492388b7d90e977332cc1"
+      },
+      "research/experiments/packed-eleven-confidence-screen-result.json": {
+        "bytes": 2440,
+        "sha256": "704f33b5b522a3ad77d3ab5bdd12e5838053b7e562a724222ba9876a9b8b5465"
+      }
+    },
+    "source_manifest_sha256": "8d900f35c5c6c324a1d8fbe6443c51d80c1d83b4950d9a79329fb0daacb9cb3f",
+    "source_files": 121,
+    "release_build": {
+      "revision": "83f2603f3f7751da5f429fd32669807eb8510494",
+      "patch": {
+        "bytes": 5311,
+        "sha256": "218b44248dd03b0e58b48cf267755a97c20d42088bbf75407f9226b91403e4b9"
+      },
+      "profile": {
+        "bytes": 107704,
+        "sha256": "a83989060f65b73608daa03549f9160626887a13cbbd6c52b85472796aa8fdb7"
+      },
+      "tools": {
+        "bin/clang++-17": "011362d67c1a55636e9e1fa8fb87705980ebe94037213686897e1dadba007e43",
+        "lib/x86_64-linux-gnu/libclang-cpp.so.17": "8c4b6176ffd20554f500933f6de133612ffa4f847514f6ab9567b6090cbe9abf",
+        "lib/x86_64-linux-gnu/libLLVM-17.so.1": "1882e545e086053923d4dabbe4523d13b2d1f78803b2420a27e09ce462c7fad0",
+        "lib/llvm-17/lib/LLVMgold.so": "e7702d124e5e618c9ded7d7aa451e767f38541a947a5f5c320b7a5d91ea3f9a8"
+      }
+    },
+    "programs": {
+      "cmix": {
+        "bytes": 3358588,
+        "sha256": "b939d4e7a09685b4ece522e1de3619429531d0ecf559d7b9ab3be1533fdc7833"
+      },
+      "archive9": {
+        "bytes": 96939482,
+        "sha256": "9be3266ab9da7fbd0094fc97fac10730ec99bff9fe7a74bfedddab2396fedf33"
+      }
+    },
+    "predictive_length": 586459020,
+    "header_hex": "8022f4a78ce8160400ffffff0301fc0ff9feffff07ffffffffffffffffffffffffffffffff",
+    "vocabulary": 205,
+    "weights": {
+      "bytes": 2903278,
+      "sha256": "9802a0e4e4deb00a761e435ba114e24dd284cd68b96ac6ad2281d92ab8b57877"
+    },
+    "dictionary": {
+      "bytes": 411996,
+      "sha256": "4c8568cca9343b9a6212477880f56f8efd162f8784224a25edd043097d36215a"
+    },
+    "reference": {
+      "bytes": 65536,
+      "sha256": "9fbddcfcb1973957b92e2d5d1fe3c0d3f59fa11d1fbcc788224b166a141b000d"
+    },
+    "payload": {
+      "bytes": 93768588,
+      "sha256": "23790928a63e4a33c918176a09ff0f7b16a047c4f0d4a7bb491975930fd9d710"
+    },
+    "control_program": {
+      "bytes": 454952,
+      "sha256": "ed25802833313efc660c693b145676c696dc43118204cad4e9ed836f4294cbc9"
+    },
+    "instrumented_program": {
+      "bytes": 454952,
+      "sha256": "4ef19de91cf46dc431ef83aecd18def6d1d73c8d1fdaaa214b354b9ca65f6dea"
+    },
+    "build": [
+      "make",
+      "-j1",
+      "CFLAGS_DEFINES=-DSEED=923 -DUPDATE_LIMIT=3000 -include stdint.h",
+      "prof_use"
+    ],
+    "argv": [
+      [
+        "./codec",
+        "encode"
+      ],
+      [
+        "./codec",
+        "decode"
+      ]
+    ],
+    "mounts": [
+      ".dict",
+      ".tfweights",
+      "codec",
+      "header",
+      "prefix"
+    ],
+    "comparison": {
+      "pass": true,
+      "counts": "524288 5830\n",
+      "body": {
+        "bytes": 5831,
+        "sha256": "117f71e8a20ae6974092581c9c84fb8c6cf4c9ef2ba9bf781bef29b364414bfd"
+      },
+      "settled_compared": 5830,
+      "settled_first_difference": null,
+      "body_compared": 5831,
+      "body_first_difference": null
+    },
+    "supervisor_at": "186abe39a5bd13375ab7250403e3e5f93fa05ed1",
+    "trace_manifest": {
+      "bytes": 1048576,
+      "sha256": "85af514594558c61fac4b767b5dead3246d8691146916781dd3b946c3182017c"
+    }
+  }
+}
