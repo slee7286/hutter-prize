@@ -19,3 +19,9 @@ One integrator, no optional workers. One CPU (Ryzen 7 5700X3D, CPU 0), 8,500 MiB
 ## Evidence
 
 The [checked table](partition-weighting-text-evidence-gate-paper.md) and [extraction record](partition-weighting-text-evidence-gate-evidence.json) distinguish printed rates from file sizes. I checked the PDF layout against an independent ordering of word coordinates and the rendered table using Poppler. The trial retains retrieval, extraction, verification and parsing commands in `analysis.json`.
+
+## Decision
+
+**[Blocked at step 2](partition-weighting-text-evidence-gate-result.json).** PTW-KT had a lower displayed rate than KT on 10 of 14 text files and tied on four. The paper does not establish an uninterrupted stream with matched initial state or report exact emitted lengths. No comparison qualified. This is not evidence that partition weighting failed. We skipped byte arithmetic and the transfer check (steps 3–4), ran no codec and made no savings or feasibility claim.
+
+Before changing the predictor, look for a primary study of bounded-memory adaptation on changing text that reports actual sizes or supplies a reproducible encoder and settings. Discounting old counts is worth checking because it need not retain a bank of predictor copies.

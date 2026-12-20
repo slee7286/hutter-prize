@@ -1,0 +1,59 @@
+{
+  "model": "gpt-6.3-astra",
+  "usage": {
+    "input": 12576,
+    "output": 1203,
+    "total": 13779,
+    "cache_read": 8039,
+    "cache_write": 0
+  },
+  "queries": [
+    {
+      "query": "PPM text compression count scaling forgetting experiments scaling factor Calgary corpus PPM implementation paper",
+      "urls": [
+        "http://cotty.16x16.com/compress/peppm.htm",
+        "http://web.cs.ucla.edu/~miodrag/papers/Drinic_DCC_03.pdf"
+      ]
+    },
+    {
+      "query": "discounted context tree weighting nonstationary text compression adaptive discounting Calgary corpus paper implementation",
+      "urls": [
+        "https://arxiv.org/pdf/1201.2056",
+        "https://www.researchgate.net/publication/51988519_Adaptive_Context_Tree_Weighting"
+      ]
+    }
+  ],
+  "proposal": {
+    "study": "adaptive-ctw-discount-evidence-gate",
+    "ranked": [
+      {
+        "title": "Audit Adaptive Context Tree Weighting against ordinary CTW",
+        "why": "Highest information per minute. A primary-paper lead identifies a distinct recency mechanism that could address distribution shifts without another predictor bank. Establish whether discounting alone improves actual text compression under matched conditions. Net charged savings remain unknown; rounded rates, retrospective parameter selection and unmatched tree policies could produce false confidence."
+      },
+      {
+        "title": "Audit PPM Model Cleaning against its unmodified PPM base",
+        "why": "A separate primary-paper lead suggests empirical compression gains, but cleaning may conflate forgetting, memory pressure and context selection. Establishing equivalent memory budgets and isolating the update mechanism would cost more. Potential payload savings are unquantified and additional model-management code could erase them."
+      },
+      {
+        "title": "Audit Probability estimation for PPM for an isolated count-rescaling comparison",
+        "why": "Potentially cheaper implementation if a matched comparison exists, but the search evidence identifies compression ratios rather than an isolated rescaling intervention. Unbounded contexts and other estimator changes threaten attribution. No defensible net charged-byte estimate or demonstrated resource fit makes this the weakest immediate lead."
+      }
+    ],
+    "lead": "https://arxiv.org/pdf/1201.2056",
+    "relevance": "The search snippet identifies Adaptive Context Tree Weighting as emphasizing recent symbols. Check the primary text for an isolated discounting variant, an ordinary CTW comparator, exact update order, real-text coding results and reproducible settings. Evidence of actual emitted savings would distinguish this lead from the blocked PTW comparison; theoretical bounds or rounded rates alone would not.",
+    "control": "Freeze packed11 at 3,358,588 B compressor plus 96,939,482 B self-extractor, totaling 100,298,070 B versus repaired control 100,299,932 B and target 99,420,424 B. Preserve the 1,862 B gain and 877,646 B gap before options. The reused donor payload is not a verified full round trip. Preserve the recorded source and build identities, original 37 B header, invocation, preprocessing, pretraining, weights and independent 65,536 B native intermediate prefix as provenance only. The literature control is ordinary undiscounted CTW on identical named text bytes in identical order, with matched depth, initialization, tree allocation, preprocessing, coding and termination, uninterrupted within-stream state and identical evaluation scope.",
+    "test": "1. Spend at most 4 minutes locating the primary Adaptive Context Tree Weighting paper and recording its version and any directly cited public implementation. Treat search snippets as discovery only. 2. Spend 7 minutes identifying the first author-specified fixed-discount CTW variant in presentation order and its ordinary CTW baseline. Require a causal update using only previously observed symbols, with no other algorithmic change. Do not substitute the best reported variant. 3. Spend 8 minutes extracting every eligible natural-language text comparison for that pair, recording dataset identity, ordering, reset boundaries, parameter selection, coder, framing, termination and exact emitted lengths or reproducible encoder settings. Distinguish standalone continuous files from concatenated streams. 4. Spend 6 minutes independently checking dataset identities and lengths against a corpus manifest and checking the baseline and discount rules against primary equations or directly linked source documentation, not the candidate's performance claims. Record incremental state per node, update complexity and decoder symmetry. 5. Spend 5 minutes classifying the evidence with page, equation and table references. Review only this paper and its directly supporting documentation. No execution, coding, scoring, tuning, captures or full runs. Bound the review to one CPU, 8500 MiB RAM, no swap and 5 GB scratch; no codec phases are authorized.",
+    "budget": 30,
+    "pass": "Require at least one independently identifiable uninterrupted natural-language text stream, a matched ordinary CTW control, an isolated causal discount rule fixed independently of evaluation outcomes, documented incremental memory and decoder work, and either exact emitted byte counts showing a strictly smaller aggregate over all eligible matched texts or a publicly reproducible encoder with complete settings and a strictly favorable reported aggregate. Classify the latter as replication-ready, not verified byte savings. Advance only to consideration of a separate bounded replication or transfer-feasibility decision. Do not change the ledger or extrapolate to enwik9.",
+    "fail": "If the matched, independently checkable comparison has exact emitted lengths and discounting produces equal or greater aggregate bytes across all eligible texts, reject that fixed-discount variant as the next transfer candidate. If its documented mechanism inherently requires future symbols or encoder-only information unavailable to the decoder without extra transmission, reject direct causal transfer. Neither outcome disproves other forgetting mechanisms; prioritize the independent PPM cleaning lead instead.",
+    "stop": "Block as inconclusive at 30 minutes or immediately on an unavailable primary source, absent isolated comparator, unidentified text fixture, unmatched initialization or tree policy, undocumented stream boundaries, evaluation-selected discount, unverifiable baseline, missing resource details, or rounded rates without a reproducible encoder and complete settings. Do not replace missing lengths with inferred bytes, switch variants, revisit the blocked PTW paper, reopen prior mixer failures or proceed to implementation. The packed11 ledger remains unchanged."
+  },
+  "closed": "2026-12-20T16:05:42.924852+00:00",
+  "workers": [],
+  "planner_attempts": 1,
+  "evidence_bytes": 7088,
+  "result_sha256": "0a0595e466589ebea4a86725ae97b6579deb4adada0b838fa0de4b7c602a9b9f",
+  "plan_sha256": "e5ab4415d72932eea1eb39022fd2f2f1386542a0e591820cba90d640c3a7b4d7",
+  "context_sha256": "ffaa0d1bbbed1537727f5f61685a111f68816cd670ef63b96226ced9137e4e78",
+  "sources_sha256": "9ee08d4617a27e342356e344a95bc41551ca6ccd6320d374da845aa534d64398"
+}

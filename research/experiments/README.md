@@ -55,7 +55,7 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Final-mixer rounding](persistent-mixer-rounding-witness.md) · [grade](persistent-mixer-rounding-witness-result.json) · [schema](persistent-mixer-rounding-witness-schema.json) — **blocked**. Both archived directions record index, grid and label before learning. Neither records the operands or stored weights. No codec run.
 
-[Partition tree weighting on text](partition-weighting-text-evidence-gate.md) — preregistered review of matched, actual coded sizes.
+[Partition tree weighting on text](partition-weighting-text-evidence-gate.md) — [blocked](partition-weighting-text-evidence-gate-result.json). The [Calgary table](partition-weighting-text-evidence-gate-paper.md) reports rounded rates, not exact sizes or a verified continuous stream.
 
 ## What not to repeat without new evidence
 

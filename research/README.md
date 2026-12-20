@@ -2,7 +2,7 @@
 
 **[Current proposal](next.md)** · [Completed plans and search decisions](experiments/archive/README.md) · [How to finish a study](agent-lab.md#finish-the-active-study-not-just-its-last-command)
 
-The [rounding test](experiments/persistent-mixer-rounding-witness.md) is **blocked**, not disproved. The [archive](experiments/persistent-mixer-rounding-witness-schema.json) contains the coder grid and label but no before-and-after mixer weights or update operands. The [single final row](experiments/final-mixer-cold-start-falsification.md) already starts at zero. The pair is unchanged. Prioritize primary research on adapting to changing text within one continuous stream. Look for a matched compressed-size comparison, not another initialization, rounding or fixed-vote variant.
+The [partition weighting review](experiments/partition-weighting-text-evidence-gate.md) is **blocked**. The [Calgary comparison](experiments/partition-weighting-text-evidence-gate-paper.md) shows lower printed rates on 10 of 14 text files and four ties, but neither exact output sizes nor a documented continuous stream. The pair is unchanged. The [rounding test](experiments/persistent-mixer-rounding-witness.md) remains blocked, not disproved. Prioritize a primary literature review of low-memory adaptation to changing text. Look for controlled comparisons with actual compressed sizes or reproducible encoders before implementing a new predictor.
 
 ## What we have
 

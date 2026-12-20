@@ -1,0 +1,61 @@
+{
+  "study": "partition-weighting-text-evidence-gate",
+  "plan_sha256": "e5ab4415d72932eea1eb39022fd2f2f1386542a0e591820cba90d640c3a7b4d7",
+  "baseline": "9830dd4687238a365a6c8d8ed6049c130e89ae8b",
+  "trial": "build/wt-integration/partition-weighting-text-evidence-gate-xpDPHQuo",
+  "verdict": "blocked",
+  "finding": "Blocked at the paper review, not a negative PTW result. Veness et al. 1211.0587v2 Table 1 held CTS at depth 48 and replaced the KT estimator inside it. At printed precision PTW-KT was lower on 10 of 14 Calgary text candidates and tied on four. Excluded four non-text files; no exact emitted lengths or verified continuous state/reset and coding policy. DEC-KT was lower than PTW-KT on paper5 and progc, not the registered comparator. No byte estimate, transfer audit or codec run. Packed11 remains 100,298,070 B, gap 877,646 B before options. The next task should itself be a bounded academic literature review rather than another experiment. Seek primary empirical evidence for low-memory adaptation to changing text, for example exponential forgetting or count rescaling in context tree or PPM text compressors. Prioritize a tractable set of primary papers with a matched unmodified base, real-text comparison, causal update and resource details, and actual emitted sizes or reproducible public encoder and settings. Distinguish promising rate-only evidence from byte savings. Do not repeat this paper or earlier relative-loss, Kalman, initialization, grid or rounding audits. No tuning historical windows, coding, scoring, or capture in the next paper review.",
+  "evidence": [
+    {
+      "path": "research/experiments/partition-weighting-text-evidence-gate-paper.md",
+      "bytes": 3623,
+      "sha256": "db73fd7b7e1f31ee009385221a36779b2b1589aff73cbeb7dbb12469382d190e"
+    },
+    {
+      "path": "research/experiments/partition-weighting-text-evidence-gate-evidence.json",
+      "bytes": 9457,
+      "sha256": "6a1ad7885d01a62fe00c63d36ea43306c5efc3739bfb18940dfdf43ec8bffeea"
+    }
+  ],
+  "stopped_at": "Step 2: no verified uninterrupted matched emitted sizes; steps 3 and 4 skipped.",
+  "primary_works": 1,
+  "printed_rates_vs_KT": {
+    "lower": 10,
+    "tie": 4,
+    "higher": 0
+  },
+  "eligible_coded_comparisons": 0,
+  "measured_savings": null,
+  "transfer_checked": false,
+  "codec_runs": 0,
+  "builds": 0,
+  "scored_bits": 0,
+  "optional_workers": 0,
+  "parent_usage": null,
+  "resources": {
+    "phase_caps_s": [
+      300,
+      540,
+      300,
+      420,
+      240
+    ],
+    "elapsed_s": [
+      41,
+      56,
+      null,
+      null,
+      200
+    ],
+    "total_s_before_closeout": 297,
+    "trial_allocated_bytes": 1073152,
+    "cpus": [
+      0
+    ],
+    "memory_limit_mib": 8500,
+    "swap_limit_bytes": 0,
+    "control_scope_peak_bytes": 207564800,
+    "control_scope_swap_bytes": 0,
+    "overall_peak_bytes": null
+  }
+}
