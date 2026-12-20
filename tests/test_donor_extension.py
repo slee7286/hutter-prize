@@ -8,6 +8,21 @@ from research.tools.donor_extension import check_body, replay
 
 
 class Extension(unittest.TestCase):
+    def test_pair_reports_first_divergent_bit_and_checks_guard(self):
+        from research.tools.verify_extension import compare
+
+        rows = b"".join(pack("<IHB", i, 32768, 0) for i in range(32))
+        ends = (1, 2, 3, 4)
+        windows = compare(rows, rows, bytes(4), ends)
+        self.assertEqual([w["records"] for w in windows], [8] * 4)
+        for index, field in [(9, 4), (16, 0), (31, 6)]:
+            changed = bytearray(rows)
+            changed[index * 7 + field] ^= 1
+            with self.assertRaisesRegex(ValueError, f"bit {index}"):
+                compare(rows, changed, bytes(4), ends)
+        with self.assertRaises(ValueError):
+            compare(rows, rows[:-7], bytes(4), ends)
+
     def test_decoder_counts_include_lookahead_at_each_boundary(self):
         from research.tools.continuous_replay import check_counts
 
