@@ -13,3 +13,7 @@ Baseline `e6762463751c6315f31f917bde6a8ac7a9d3b3a6`. Keyed preflight retained un
 - **Receipts (3 min).** Check identities and accounting. Total 30 min after registration, including preparation and checkpoints through measurement. AMD Ryzen 7 5700X3D, CPU 0, 8,500 MiB RAM, swap disabled, 5 GB added scratch. Use offline Bubblewrap under separate capped user scopes, read-only inputs. Parent handles Git and closeout outside measurement. One integrator, zero optional workers.
 
 Keep packed11 at 3,358,588 + 96,939,482 = 100,298,070 B versus repaired 100,299,932 B and target 99,420,424 B. Two 2,903,278 B models, two 100,096 B dictionaries, compressor-only 187,694 B order, 93,768,588 B donor payload including 37 B header, framing and options unchanged. No release change or claim against the 877,646 B gap before options. A pass justifies pricing the design, not shipping it.
+
+## Input checks
+
+The [pinned receipts](postprefix-vote-residual-screen-inputs.json) matched the archived acquisition and its local files. The read-only verifier reproduced all four spans, 1,048,576 aligned later bits and 16,118 settled bytes against 15,794 required. It caught the donor change at offset 15,793. The prefix grader rejected a flipped last native byte and a one-bit grid rotation (first mismatch at bit zero). No codec ran. Only the continuous intermediate and the aligned pre-update grid are scoring inputs.
