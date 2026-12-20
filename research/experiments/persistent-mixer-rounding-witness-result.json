@@ -1,0 +1,63 @@
+{
+  "study": "persistent-mixer-rounding-witness",
+  "plan_sha256": "7132eade1f668b73ae01b04d2c742e3de789107b21deb546d122921455ddf6cd",
+  "baseline": "6ad308eda7b23d507fc19716f9bab62908ead434",
+  "trial": "build/wt-integration/persistent-mixer-rounding-witness-VnlSmLPf",
+  "verdict": "blocked",
+  "finding": "Blocked at the archive check, not evidence against rounding. Both authenticated directions store only absolute bit index, coder grid and label before the update. Neither stores pre/post weight bits, attempted operands or coefficient identities. No sidecar; no codec run, scoring or measured savings. The 100,298,070 B packed11 pair remains 877,646 B over target before options. Park precision, initialization, Kalman, recent relative-loss context and fixed-vote work. The next useful decision is a bounded primary academic literature review, not another trace audit, synthetic arithmetic exercise or instrumentation run. Look for a distinct causal way to adapt a compressor to distribution shifts inside a single continuous stream, for example change-point mixtures or partition tree weighting versus the same unswitched base model. Check primary texts for a matched comparison, state and reset policy, actual coding versus ideal loss, memory and decoder cost, and whether the mechanism is absent from the pinned derivative. Prefer empirical text compression over bounds alone. A well-supported mechanism would motivate one later held-out test, not a byte forecast. No retuning on existing windows.",
+  "evidence": [
+    {
+      "path": "research/experiments/persistent-mixer-rounding-witness-schema.json",
+      "bytes": 7967,
+      "sha256": "1aab4e7a687cb1be16f6858a2b0787afcbd6667719392a5d0886063bea8b736f"
+    }
+  ],
+  "stopped_at": "Step 1: no synchronized per-coefficient update operands or pre/post weight bits in either direction.",
+  "prefix_rows_authenticated_per_direction": 524288,
+  "missing": [
+    "per-update layer, coefficient and step",
+    "old weight bits",
+    "attempted update operands (including stretched inputs and pre-SSE mixer state)",
+    "stored weight bits"
+  ],
+  "ranges_scored": 0,
+  "eligible_updates": null,
+  "unchanged_stores": null,
+  "lost_mass_fraction": null,
+  "measured_savings": null,
+  "codec_runs": 0,
+  "builds": 0,
+  "scored_bits": 0,
+  "optional_workers": 0,
+  "parent_usage": null,
+  "resources": {
+    "phase_caps_s": [
+      300,
+      300,
+      300,
+      720,
+      180
+    ],
+    "elapsed_s": [
+      122,
+      null,
+      null,
+      null,
+      null
+    ],
+    "total_s_before_closeout": 208,
+    "trial_allocated_bytes": 28672,
+    "cpus": [
+      0
+    ],
+    "memory_limit_mib": 8500,
+    "swap_limit_bytes": 0,
+    "offline": true,
+    "verifier_scope": {
+      "peak_bytes": 207851520,
+      "swap_peak_bytes": 0,
+      "elapsed_s": 0.4131
+    },
+    "overall_peak_bytes": null
+  }
+}

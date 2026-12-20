@@ -1,0 +1,59 @@
+{
+  "model": "gpt-6.3-astra",
+  "usage": {
+    "input": 8364,
+    "output": 1357,
+    "total": 9721,
+    "cache_read": 3818,
+    "cache_write": 0
+  },
+  "queries": [
+    {
+      "query": "partition tree weighting nonstationary text compression experiments PTW Krichevsky PPM implementation Veness",
+      "urls": [
+        "https://arxiv.org/pdf/1211.0587",
+        "https://www.researchgate.net/profile/Joel-Veness-2/publication/232808728_Partition_Tree_Weighting/links/0f31753babeab8975b000000/Partition-Tree-Weighting.pdf"
+      ]
+    },
+    {
+      "query": "adaptive text compression nonstationary sources switching models empirical compressed size dynamic Markov compression forgetting PPM text corpus paper",
+      "urls": [
+        "https://www.jmlr.org/papers/volume7/bratko06a/bratko06a.pdf",
+        "https://doi.org/10.3390/info9120294"
+      ]
+    }
+  ],
+  "proposal": {
+    "study": "partition-weighting-text-evidence-gate",
+    "ranked": [
+      {
+        "title": "Audit partition tree weighting against its unswitched base on continuous text",
+        "why": "Highest information per cost: a primary-paper lead identifies a distinct mechanism for adapting across time rather than changing initial weights, update precision or a fixed vote. A matched coded-size comparison could justify a later experiment without touching the blocked archive. Net charged savings are unknown; additional model states and executable bytes could erase any gain. The main false-positive risks are confusing ideal loss with emitted bytes and comparing different base predictors."
+      },
+      {
+        "title": "Audit adaptive versus static text compression in the compression-based language toolkit",
+        "why": "The alternative search lead mentions a compression-ratio comparison, but the snippet does not establish continuous-stream adaptation, a matched adaptive baseline or complete coding costs. A short primary-source audit is inexpensive, but static versus adaptive training may answer a question already resolved by the continuously updated derivative. Net charged savings are unknown."
+      },
+      {
+        "title": "Establish a memory and decoder-cost bound for partition weighting around an existing predictor",
+        "why": "A source-level feasibility check could eliminate an unaffordable design without running codecs, but it requires a specified base, partition depth and state-sharing policy. Bounding an arbitrary implementation before establishing text evidence risks rejecting a viable lightweight variant or endorsing an ineffective one. No positive net byte estimate is supported, and the prior midpoint split shows why additional state and framing must be priced."
+      }
+    ],
+    "lead": "https://arxiv.org/pdf/1211.0587",
+    "relevance": "The search snippet identifies Partition Tree Weighting as a meta-algorithm accepting a base model. Check the primary text for an empirical continuous-text comparison against that identical unswitched model, actual coded lengths, causal partition handling and decoder resources. Neither search hit establishes those facts, and the second PTW hit appears to duplicate the same work rather than independently corroborate it.",
+    "control": "Freeze packed11 at 3,358,588 B compressor plus 96,939,482 B self-extractor, totaling 100,298,070 B against repaired control 100,299,932 B and target 99,420,424 B. Preserve the 1,862 B gain and 877,646 B gap before options. The donor payload is reused, not a demonstrated full round trip. Pin the source and build identities, original 37 B header, invocation, preprocessing, pretraining and weights recorded in continuous-donor-extension-gate-capture.json. The independent 65,536 B native intermediate prefix and matching archived directions remain provenance fixtures only. For the literature comparison require the same named text bytes in the same order, uninterrupted stream, base predictor, initialization, preprocessing, coding convention and evaluation scope, differing only in temporal partition weighting and its necessary overhead.",
+    "test": "1. Spend at most 5 minutes obtaining the public primary text and locating its experimental tables, algorithm and resource discussion; record its version and page or table identifiers. 2. Spend at most 9 minutes extracting every reported real-text comparison of PTW with its identical unpartitioned base. Record corpus identity, length, ordering, reset policy, model parameters, horizon knowledge, coder, termination and side information. Exclude synthetic-only results, classification scores and unmatched baselines. 3. Spend at most 5 minutes independently recomputing each eligible byte difference from reported coded totals or exact emitted bit counts with documented padding; cross-check against the paper's stated result and distinguish actual coding from theoretical or rounded predictive loss. Require the complete eligible comparison set rather than selecting a favorable row. 4. Spend at most 7 minutes checking the pinned derivative's predictor construction, state lifetime, reset paths and decoder symmetry against the paper's causal partition rule. Require positive source evidence for how persistent and restarted histories are combined or why the mechanism is absent; article resets alone are not equivalent. Record peak live base states, partition metadata and decoder work where supported, without assuming model copies are free. 5. Spend at most 4 minutes recording the evidence table and verdict. This is a document and read-only source review only: no codec execution, instrumentation, scoring, full run, scheduling or external contact. Cap total time at 30 minutes, one CPU, 8500 MiB RAM, no swap and 5 GB scratch. Keep codecs offline and isolated; no codec phase is authorized, irrespective of the 240 s ceiling.",
+    "budget": 30,
+    "pass": "At least one independently checkable matched continuous real-text comparison reports actual emitted sizes, and the sum over all eligible nonoverlapping text fixtures is strictly smaller with PTW after documented coding overhead. The mechanism must be causal, reproducible by the decoder, demonstrably distinct from the pinned derivative and supported by a resource description sufficient to identify a plausible bounded implementation without contradicting the RAM ceiling. Advance only to consideration of one fresh held-out feasibility test. Do not translate the paper's gain into packed11 savings or claim the prize gap is covered.",
+    "fail": "Reject this particular evidence-backed route if complete matched coded results show zero or negative aggregate savings, if the pinned derivative already implements the same temporal mixture, or if a documented unavoidable resource lower bound exceeds the ceiling for the proposed base. Record which condition failed. A negative result concerns this mechanism and comparison, not continuous-stream adaptation generally; the alternative text-compression source becomes the next evidence candidate.",
+    "stop": "Block as inconclusive if the primary text or pinned source cannot be inspected, the control is mismatched, stream boundaries or initialization are unclear, only bounds or ideal losses are reported, rounded figures cannot establish emitted-byte ordering, necessary overhead is missing, independent arithmetic disagrees, decoder feasibility or mechanism identity remains unresolved, or any resource cap is reached. Stop at the first failed prerequisite rather than substituting another predictor, historical window or synthetic fixture. Leave the ledger unchanged and rounding blocked, not disproved."
+  },
+  "closed": "2026-12-20T15:50:34.983260+00:00",
+  "workers": [],
+  "planner_attempts": 1,
+  "evidence_bytes": 7024,
+  "result_sha256": "548218aa9724fa5012e2582d8d058bf2c1d128eb451739f369ace364c3ec117d",
+  "plan_sha256": "7132eade1f668b73ae01b04d2c742e3de789107b21deb546d122921455ddf6cd",
+  "context_sha256": "e8837bc6427badcf5f7e7ca94000c1aaadfc37d0f2029da76c9af1093449e9d5",
+  "sources_sha256": "e46693b6927e7c28ab3e8a87676df17ab9222f668db8c53b3b40aae87c4892ff"
+}

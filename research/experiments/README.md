@@ -53,12 +53,13 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Final-mixer cold start](final-mixer-cold-start-falsification.md) · [grade](final-mixer-cold-start-falsification-result.json) · [trace](final-mixer-cold-start-falsification-trace.json) — **fail**. All 25 weights start at zero. Dictionary pretraining leaves them alone and the single row never resets within a stream. Both prefix controls agree; no codec run.
 
-[Final-mixer rounding](persistent-mixer-rounding-witness.md) — preregistered check for actual weight operands in the archived prefix.
+[Final-mixer rounding](persistent-mixer-rounding-witness.md) · [grade](persistent-mixer-rounding-witness-result.json) · [schema](persistent-mixer-rounding-witness-schema.json) — **blocked**. Both archived directions record index, grid and label before learning. Neither records the operands or stored weights. No codec run.
 
 ## What not to repeat without new evidence
 
 | Hypothesis | Outcome | What would change the decision? |
 |---|---|---|
+| [Final-mixer updates lost to rounding](persistent-mixer-rounding-witness.md) | The archive cannot distinguish a lost addition from a zero update | Synchronized old/new weight bits, attempted operands and update identities under known arithmetic; not another grid audit |
 | [Fixed continuation vote](postprefix-vote-residual-screen-scores.json) | Higher loss in all eight quarters; the vote was right on only 114 of 1,562 strict disagreements | A distinct causal signal supported by primary evidence and fresh evaluation, not a weight search on the same windows |
 | [Adjacent order deltas](order-deltas-result.json) | Reject: 8,329 B larger, one order copy | A lower **compressed** cost, not a shorter intermediate representation |
 | [Dictionary front coding](dictionary-front-coding.md) | Reject: 13,935 B larger per copy | A different mechanism with evidence after dictionary compression |

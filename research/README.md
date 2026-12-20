@@ -2,7 +2,7 @@
 
 **[Current proposal](next.md)** · [Completed plans and search decisions](experiments/archive/README.md) · [How to finish a study](agent-lab.md#finish-the-active-study-not-just-its-last-command)
 
-The [final-mixer audit](experiments/final-mixer-cold-start-falsification.md) **rejects reducing the starting weights**. All 25 already start at zero, and a single row persists through each stream. The [prefix checks](experiments/final-mixer-cold-start-falsification-trace.json) confirm the first coder grid, not a byte saving. The [PAQ8 optimizer comparison](experiments/second-layer-update-confound-gate.md) remains confounded. Do not reverse the intervention or retune old windows. Check whether the persistent updates actually lose precision before considering a change: the final mixer cannot take the explicit small-update skip. The pair is unchanged.
+The [rounding test](experiments/persistent-mixer-rounding-witness.md) is **blocked**, not disproved. The [archive](experiments/persistent-mixer-rounding-witness-schema.json) contains the coder grid and label but no before-and-after mixer weights or update operands. The [single final row](experiments/final-mixer-cold-start-falsification.md) already starts at zero. The pair is unchanged. Prioritize primary research on adapting to changing text within one continuous stream. Look for a matched compressed-size comparison, not another initialization, rounding or fixed-vote variant.
 
 ## What we have
 
