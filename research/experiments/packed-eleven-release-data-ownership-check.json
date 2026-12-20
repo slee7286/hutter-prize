@@ -1,0 +1,140 @@
+{
+  "study": "packed-eleven-release-data-ownership",
+  "plan_sha256": "feeab1f3f433552f76df7ed3e8784d4cf778236be0d6a78895497e740cfcabee",
+  "assembly": {
+    "bytes": 6847,
+    "sha256": "a68ff80c467abb8875b1f38f759c13b847f200c378a8ade066bb37a7464be094"
+  },
+  "readers": {
+    "bytes": 8432,
+    "sha256": "4ec3e1bc1ba3ebb66c54c94483563b511acc47f0731f4c978e4b7d24959379d9"
+  },
+  "implementation": {
+    "bytes": 5799,
+    "sha256": "b957383a604d15ffdad7f2deb8f22c3a779a185b6da95b3be2b51dabca8f24dc"
+  },
+  "phase": "crosscheck",
+  "start": 1797730714.3295584,
+  "wall_s": 0.2174,
+  "memory_max": 8912896000,
+  "swap_max": 0,
+  "memory_peak": 20086784,
+  "memory_events": [
+    "low 0",
+    "high 0",
+    "max 0",
+    "oom 0",
+    "oom_kill 0",
+    "oom_group_kill 0",
+    "sock_throttled 0"
+  ],
+  "wrapper_exit": 0,
+  "status": [
+    {
+      "child-pid": 3416361,
+      "cgroup-namespace": 4026535532,
+      "ipc-namespace": 4026535530,
+      "mnt-namespace": 4026535180,
+      "net-namespace": 4026535533,
+      "pid-namespace": 4026535531,
+      "uts-namespace": 4026535183
+    },
+    {
+      "exit-code": 0
+    }
+  ],
+  "isolation": {
+    "cpu": [
+      0
+    ],
+    "uid": 1000,
+    "network": "net:[4026535533]",
+    "interfaces": [
+      "lo"
+    ],
+    "home": false,
+    "tmpfs_bytes": 268435456
+  },
+  "result": {
+    "accounting_pass": true,
+    "account": {
+      "repaired": {
+        "cmix": 3359519,
+        "archive9": 96940413,
+        "roles": {
+          "code": 334928,
+          "dictionary": 200192,
+          "order": 187694,
+          "weights": 5808498,
+          "footer": 32,
+          "payload": 93768588
+        },
+        "machinery": 6531344,
+        "total": 100299932
+      },
+      "packed11": {
+        "cmix": 3358588,
+        "archive9": 96939482,
+        "roles": {
+          "code": 335008,
+          "dictionary": 200192,
+          "order": 187694,
+          "weights": 5806556,
+          "footer": 32,
+          "payload": 93768588
+        },
+        "machinery": 6529482,
+        "total": 100298070
+      },
+      "saving_by_role": {
+        "code": -80,
+        "dictionary": 0,
+        "order": 0,
+        "weights": 1942,
+        "footer": 0,
+        "payload": 0
+      },
+      "pair_saving": 1862,
+      "target": 99420424,
+      "gap_before_options": 877646,
+      "option_bytes": null,
+      "regenerated_payload_change": null
+    },
+    "other_nonpayload": 722926,
+    "model_dictionary_order_bytes": 6194442,
+    "rehashed_nonpayload": {
+      "repaired/cmix": {
+        "code": "3c8bd6690d8ec799333347289a451a2d3258cb8f9031e5d1d92f32fef719f8e7",
+        "dictionary": "e2fc4bf0b0ad6bbb99c394a4d0b3386a121c53726718a71a080639d8910b59cc",
+        "order": "a42016bf957d395a15e9a6516570cdb886b7813defbf863b528050289e47caba",
+        "weights": "0de34e42cdb028cce2dbf413d5c2068ebf1aca858971365ecc6801a714ab57fa",
+        "footer": "9850621adbbcd2a1f3232e0563f6b431e6bb13c8584b82bae0f2e66e1792c1b2"
+      },
+      "repaired/archive9": {
+        "code": "3c8bd6690d8ec799333347289a451a2d3258cb8f9031e5d1d92f32fef719f8e7",
+        "dictionary": "e2fc4bf0b0ad6bbb99c394a4d0b3386a121c53726718a71a080639d8910b59cc",
+        "weights": "0de34e42cdb028cce2dbf413d5c2068ebf1aca858971365ecc6801a714ab57fa",
+        "footer": "d117e762f4a8cd99469fec95471eb2cb4f78039b633a20fc1ec800dec7727dce"
+      },
+      "packed11/cmix": {
+        "code": "33a460e3e29b5ef06f9d28bb03dcb15f9f7718b23696c90a2b9ca195f59386ae",
+        "dictionary": "e2fc4bf0b0ad6bbb99c394a4d0b3386a121c53726718a71a080639d8910b59cc",
+        "order": "a42016bf957d395a15e9a6516570cdb886b7813defbf863b528050289e47caba",
+        "weights": "9802a0e4e4deb00a761e435ba114e24dd284cd68b96ac6ad2281d92ab8b57877",
+        "footer": "4926904f99e2619c271c095a5b1576e8a5c38f2d5f0692e9298fde16a474c134"
+      },
+      "packed11/archive9": {
+        "code": "33a460e3e29b5ef06f9d28bb03dcb15f9f7718b23696c90a2b9ca195f59386ae",
+        "dictionary": "e2fc4bf0b0ad6bbb99c394a4d0b3386a121c53726718a71a080639d8910b59cc",
+        "weights": "9802a0e4e4deb00a761e435ba114e24dd284cd68b96ac6ad2281d92ab8b57877",
+        "footer": "6205d268b3e9189b4862ad489574efa767b3aa17ba2a18708ee61d8a04b6424e"
+      }
+    },
+    "payload_evidence": "prior verified spans within reauthenticated files",
+    "controls": {
+      "boundary": "reader/writer boundary: dictionary",
+      "missing_copy": "wrong component set"
+    },
+    "control_target": "packed11/archive9"
+  }
+}
