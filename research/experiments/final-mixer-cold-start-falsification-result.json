@@ -1,0 +1,88 @@
+{
+  "study": "final-mixer-cold-start-falsification",
+  "plan_sha256": "ea99c57290eb97e4154eda4789321b82228905e6f8867d88773ccd32bf4de560",
+  "baseline": "943963d9ec71fdc2be2756cee3780eda01b9b5c4",
+  "trial": "build/wt-integration/final-mixer-cold-start-falsification-WNu1Tea6",
+  "verdict": "fail",
+  "finding": "Reject reducing the fx2 final mixer initial weights. All 25 coefficients already start at zero, without a bias. Dictionary pretraining does not touch the mixer. The first logit and matched zero reference are identical for all finite legal inputs. The byte cache overrides both to grid 1; both archived directions match the native labels and prior grids over the provenance prefix. One row keyed by zero persists per stream, including across transformer article resets. No recurrence, no codec run, no measured byte saving. Packed11 stays 100,298,070 B, 877,646 B above target before options. Do not reverse the intervention, retune historical windows or repeat PAQ8L searches. Prefer a distinct, bounded persistent-update check: mixer/mixer.cpp:61–89 has a 64-bit step counter, nonzero decay floor and no applicable tiny-update early return in the final layer. Is there credible evidence for material precision loss or ineffective updates throughout the stream? Distinguish reaching a schedule threshold from actually losing a weight update, and both from poorer compression. If local evidence cannot identify a real mechanism, prioritize targeted primary literature on distinct long-stream adaptation over speculative optimizer sweeps.",
+  "evidence": [
+    {
+      "path": "research/experiments/final-mixer-cold-start-falsification-identity.json",
+      "bytes": 5098,
+      "sha256": "96eda2b43eff90ca5d382eed6a0a020cc26a418faebfffbb141ca27736fbbc99"
+    },
+    {
+      "path": "research/experiments/final-mixer-cold-start-falsification-trace.json",
+      "bytes": 5626,
+      "sha256": "6866f60fea677b40c478abbc4db421b94f445395f7152ff454bc3d1a39c6dbf8"
+    }
+  ],
+  "final_inputs": 25,
+  "nonzero_initial_coefficients": 0,
+  "first_logit_difference": 0.0,
+  "first_grid_difference": 0,
+  "first_grid": 1,
+  "fresh_entries_per_stream": 1,
+  "subsequent_resets": 0,
+  "prefix_provenance_bits_per_direction": 524288,
+  "pair_bytes": 100298070,
+  "remaining_gap_before_options_bytes": 877646,
+  "measured_savings": null,
+  "codec_runs": 0,
+  "builds": 0,
+  "scored_bits": 0,
+  "optional_workers": 0,
+  "parent_usage": null,
+  "resources": {
+    "phase_caps_s": [
+      240,
+      480,
+      480,
+      360,
+      240
+    ],
+    "elapsed_s": [
+      89,
+      218,
+      119,
+      152,
+      49
+    ],
+    "total_s_before_closeout": 627,
+    "trial_allocated_bytes": 32768,
+    "measurement_scopes": [
+      "identity",
+      "invocation",
+      "source_comparison",
+      "backward",
+      "lifetime",
+      "decoder_provenance",
+      "algebra"
+    ],
+    "affinity": [
+      0
+    ],
+    "memory_limit_mib": 8500,
+    "swap_limit_bytes": 0,
+    "offline": true,
+    "scope_peak_bytes": [
+      207360000,
+      203239424,
+      10563584,
+      7614464,
+      8617984,
+      18087936,
+      7479296
+    ],
+    "scope_swap_bytes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "overall_peak_bytes": null
+  }
+}

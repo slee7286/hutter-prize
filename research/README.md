@@ -2,7 +2,7 @@
 
 **[Current proposal](next.md)** · [Completed plans and search decisions](experiments/archive/README.md) · [How to finish a study](agent-lab.md#finish-the-active-study-not-just-its-last-command)
 
-The [PAQ8 optimizer comparison](experiments/second-layer-update-confound-gate.md) is **blocked**: the update rule and starting weights changed together. The [published rates](experiments/second-layer-update-confound-gate-comparison.json) improved on all 13 non-tuning files with the reported initialization-only change, but they are not compressed byte counts. Before another run, check whether fx2 starts with comparable second-layer contributions and how often it resets. Do not transplant PAQ8 constants, implement the filter, repeat the [relative-loss search](experiments/relative-regret-signal-audit.md) or retune the [fixed vote](experiments/postprefix-vote-residual-screen.md). The pair is unchanged.
+The [final-mixer audit](experiments/final-mixer-cold-start-falsification.md) **rejects reducing the starting weights**. All 25 already start at zero, and a single row persists through each stream. The [prefix checks](experiments/final-mixer-cold-start-falsification-trace.json) confirm the first coder grid, not a byte saving. The [PAQ8 optimizer comparison](experiments/second-layer-update-confound-gate.md) remains confounded. Do not reverse the intervention or retune old windows. Check whether the persistent updates actually lose precision before considering a change: the final mixer cannot take the explicit small-update skip. The pair is unchanged.
 
 ## What we have
 
