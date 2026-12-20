@@ -1,0 +1,139 @@
+{
+  "study": "causal-multimatch-novelty-gate",
+  "plan_sha256": "f38e3507b2e8768b53feb997252254f1dd1376712b8bc01e90dd8b22ff480596",
+  "baseline": "27fa9ed74df0a89a96560911a28d304c00044a54",
+  "command": {
+    "path": "build/wt-integration/causal-multimatch-novelty-gate-ph75s6RW/identity-command.json",
+    "bytes": 4872,
+    "sha256": "e9de6671da58266f3000f991e9b14b68de020f0826e38f3ba02125557b373aa7"
+  },
+  "exit_code": 0,
+  "inputs": {
+    "pair": "build/wt-integration/packed11-release-dco5pu5p",
+    "programs": {
+      "cmix": {
+        "bytes": 3358588,
+        "sha256": "b939d4e7a09685b4ece522e1de3619429531d0ecf559d7b9ab3be1533fdc7833"
+      },
+      "archive9": {
+        "bytes": 96939482,
+        "sha256": "9be3266ab9da7fbd0094fc97fac10730ec99bff9fe7a74bfedddab2396fedf33"
+      }
+    },
+    "build": {
+      "revision": "83f2603f3f7751da5f429fd32669807eb8510494",
+      "patch": {
+        "bytes": 5311,
+        "sha256": "218b44248dd03b0e58b48cf267755a97c20d42088bbf75407f9226b91403e4b9"
+      },
+      "profile": {
+        "bytes": 107704,
+        "sha256": "a83989060f65b73608daa03549f9160626887a13cbbd6c52b85472796aa8fdb7"
+      },
+      "tools": {
+        "bin/clang++-17": "011362d67c1a55636e9e1fa8fb87705980ebe94037213686897e1dadba007e43",
+        "lib/x86_64-linux-gnu/libclang-cpp.so.17": "8c4b6176ffd20554f500933f6de133612ffa4f847514f6ab9567b6090cbe9abf",
+        "lib/x86_64-linux-gnu/libLLVM-17.so.1": "1882e545e086053923d4dabbe4523d13b2d1f78803b2420a27e09ce462c7fad0",
+        "lib/llvm-17/lib/LLVMgold.so": "e7702d124e5e618c9ded7d7aa451e767f38541a947a5f5c320b7a5d91ea3f9a8"
+      }
+    },
+    "payload": {
+      "bytes": 93768588,
+      "sha256": "23790928a63e4a33c918176a09ff0f7b16a047c4f0d4a7bb491975930fd9d710"
+    },
+    "weights": {
+      "bytes": 2903278,
+      "sha256": "9802a0e4e4deb00a761e435ba114e24dd284cd68b96ac6ad2281d92ab8b57877"
+    },
+    "dictionary": {
+      "bytes": 411996,
+      "sha256": "4c8568cca9343b9a6212477880f56f8efd162f8784224a25edd043097d36215a"
+    },
+    "header_hex": "8022f4a78ce8160400ffffff0301fc0ff9feffff07ffffffffffffffffffffffffffffffff",
+    "predictive_length": 586459020,
+    "vocabulary": 205,
+    "prefix": {
+      "bytes": 65536,
+      "sha256": "9fbddcfcb1973957b92e2d5d1fe3c0d3f59fa11d1fbcc788224b166a141b000d"
+    },
+    "bits": 524288
+  },
+  "baseline_receipts": {
+    "research/experiments/packed-eleven-release-data-ownership-inputs.json": {
+      "bytes": 15405,
+      "sha256": "0745fbfcde6bc9de56abe4c9e04c493876f72f2b0a5f543c6855b04390c0f24c"
+    },
+    "research/experiments/packed-eleven-release-data-ownership-readers.json": {
+      "bytes": 8432,
+      "sha256": "4ec3e1bc1ba3ebb66c54c94483563b511acc47f0731f4c978e4b7d24959379d9"
+    },
+    "research/experiments/packed-eleven-donor-boundary-audit-ranges.json": {
+      "bytes": 6642,
+      "sha256": "ad3f285629800083014808a4de7a7e76c45d5abc2990bcd03d439dd888a118ff"
+    },
+    "research/experiments/encoder-control-result.json": {
+      "bytes": 10492,
+      "sha256": "d6eed8782eab71e6048632ec1b962fa5881e0e528e98abf7fed929ba89c9f762"
+    },
+    "research/experiments/packed-eleven-exit-requalification-capture.json": {
+      "bytes": 9669,
+      "sha256": "cc5fb2cdd1e1da1a2256dfe0e25cd98ee37f0f310ceda841420395418e79bd8f"
+    },
+    "research/experiments/packed11-release.json": {
+      "bytes": 1887,
+      "sha256": "4274d1b4b38f72a2449073f21de5f06c67297560088492388b7d90e977332cc1"
+    },
+    "research/experiments/packed-eleven-confidence-screen-result.json": {
+      "bytes": 2440,
+      "sha256": "704f33b5b522a3ad77d3ab5bdd12e5838053b7e562a724222ba9876a9b8b5465"
+    }
+  },
+  "independent_source_pins": [
+    "build_and_construct_comp.sh",
+    "cpp_infer/src/opt/arena_build.cpp",
+    "cpp_infer/src/opt/model_opt.cpp",
+    "cpp_infer/src/opt/model_opt.h",
+    "cpp_infer/src/weights_io.cpp",
+    "cpp_infer/src/weights_io_compressed.cpp",
+    "makefile",
+    "src/coder/decoder.cpp",
+    "src/coder/encoder.cpp",
+    "src/models/fxcmv1.cpp",
+    "src/predictor.cpp",
+    "src/predictor.h",
+    "src/preprocess/dictionary.cpp",
+    "src/preprocess/preprocessor.cpp",
+    "src/readalike_prepr/article_reorder.h",
+    "src/readalike_prepr/misc.h",
+    "src/readalike_prepr/phda9_preprocess.h",
+    "src/readalike_prepr/self_extract.h",
+    "src/runner.cpp"
+  ],
+  "patch_paths": [
+    "cpp_infer/src/opt/arena_build.cpp",
+    "cpp_infer/src/weights_io_compressed.cpp",
+    "src/readalike_prepr/self_extract.h"
+  ],
+  "source_count": 121,
+  "source_manifest_sha256": "8d900f35c5c6c324a1d8fbe6443c51d80c1d83b4950d9a79329fb0daacb9cb3f",
+  "agreement": [
+    "ownership and donor spans",
+    "qualified fixture",
+    "original encoder inputs"
+  ],
+  "probe": {
+    "memory_max": 8912896000,
+    "swap_max": 0,
+    "cpu": [
+      0
+    ],
+    "uid": 1000,
+    "network": "net:[4026535125]",
+    "interfaces": [
+      "lo"
+    ],
+    "home": false
+  },
+  "scope_peak_bytes": 207589376,
+  "review_s": 0.372167
+}
