@@ -37,6 +37,8 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Checkpoint replay](packed-eleven-checkpoint-replay-gate.md) · [grade](packed-eleven-checkpoint-replay-gate-result.json) — **reject**. The extractor needs the model before it can recover the training data. All 434 export entries match structurally, but the documented update needs GPUs and the two literal starting files cost 47,698,302 B against a 4,928,910 B budget.
 
+[Exact tensor reuse](packed-eleven-exact-tensor-reuse-census.md) — preregistered census of whole-tensor backward references and repeated scalar patterns within each packed model.
+
 ## What not to repeat without new evidence
 
 | Hypothesis | Outcome | What would change the decision? |
