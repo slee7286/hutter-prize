@@ -62,6 +62,14 @@ The author’s `PAQclass.cpp` is a classification variant that still initializes
 An independent mirror matches the public baseline source byte for byte.[21]
 We found no variant source or missing paired measurements in the material checked. This was not an exhaustive search.
 
+## Decision
+
+**[Blocked](second-layer-update-confound-gate-result.json), not a negative optimizer result.** The expected confound is real in the reported design. There is no independently verified comparison that changes only the update rule and measures compressed bytes outside the tuning set. Reopen only for paired first-order and Kalman arms at the same effective start with fixed source, preprocessing, first layer, resets, scoring and held-out lengths. Do not implement the filter on this evidence. We stopped at the comparison, before the conditional fx2 transfer and timing work.
+
+The more useful question now is whether fx2 even has the large initial second-layer contributions that the PAQ8 change reduced. Check the actual starting logits and reset frequency in the pinned source first. A single cold start could matter much less on a continuous stream than across short files. If the premise is absent, abandon direct transfer rather than importing the number 128, trying the opposite direction or searching for the same table again.
+
+The two identity scopes peaked at 205,918,208 and 201,875,456 B; the table check peaked at 7,168,000 B. No swap in those scopes. The trial occupied 20,660,224 B by `du -sB1`. Overall peak, parent usage and search fees are unknown; the closing decision records planner usage separately. No codec phases or measured release change. Packed11 stays at 100,298,070 B before options.
+
 ## Sources
 
 [1] https://arxiv.org/pdf/1108.3298v1

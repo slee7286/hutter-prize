@@ -1,0 +1,98 @@
+{
+  "study": "second-layer-update-confound-gate",
+  "plan_sha256": "d1df8f9b4c111ba13d3adef1757662c66ece716d86928a08332568f5b81d13fa",
+  "baseline": "67863cd83c733f4a49854e8c0a4267b140eb9a08",
+  "trial": "build/wt-integration/second-layer-update-confound-gate-1WlGs9cK",
+  "verdict": "blocked",
+  "finding": "Blocked, not an optimizer loss. PAQ8L level 8 started at 32767, tuned first order at 128 and extended Kalman at 150. No verified common effective start or exact held-out compressed byte counts. Table 4 and the thesis repeat the same rates. Excluding bib, the declared tuning file, the reported initialization-only change lowered rates on 13/13 files (input-size-weighted drop 0.000706710); the confounded Kalman comparison improved 11/13. No transfer work, acquisition or codec run. Packed11 unchanged at 100,298,070 B, 877,646 B over target before options. Do not repeat this paper search, implement Kalman, copy raw constants or retune old windows. The useful next decision is a short source-only falsification: does the pinned fx2 final mixer even start with large nonzero contributions that could be reduced, and how often is that state reset? Compare effective logit scales, not raw weights; PAQ8L NOASM nominal scale is 1/65536. If fx2 already starts neutral, reject this direct transfer immediately, not a reversed intervention. Do not mistake effects across separately started files for persistent savings on a continuous stream. Favor a distinct mechanism that can operate throughout the payload over further searches on this family.",
+  "evidence": [
+    {
+      "path": "research/experiments/second-layer-update-confound-gate-identity.json",
+      "bytes": 4652,
+      "sha256": "06ac3759f42912b711bbd29574142f68281790b72f7234e2ae9f12916d2c0b28"
+    },
+    {
+      "path": "research/experiments/second-layer-update-confound-gate-comparison.json",
+      "bytes": 10837,
+      "sha256": "e9e95997d4ea9d7fcf77581b2aae6d2a82dd174efa56386fe1c5492a0b609525"
+    }
+  ],
+  "stopped_at": "Comparison: no verified equal-start optimizer contrast. Neither publication reports the required compressed lengths.",
+  "optimizer_only_comparisons": 0,
+  "measured_byte_differences": null,
+  "reported_rate_checks": [
+    {
+      "control": "paq8l-8",
+      "candidate": "paq8-8-tuned",
+      "non_bib_lower": 13,
+      "non_bib_equal": 0,
+      "non_bib_higher": {},
+      "mean_rate_drop": "0.002234615",
+      "input_size_weighted_rate_drop": "0.000706710",
+      "measured_byte_difference": null
+    },
+    {
+      "control": "paq8-8-tuned",
+      "candidate": "paq8-8-ekf",
+      "non_bib_lower": 11,
+      "non_bib_equal": 0,
+      "non_bib_higher": {
+        "geo": "0.00848",
+        "obj1": "0.00321"
+      },
+      "mean_rate_drop": "0.001417692",
+      "input_size_weighted_rate_drop": "0.002736254",
+      "measured_byte_difference": null
+    },
+    {
+      "control": "paq8l-8",
+      "candidate": "paq8-8-ekf",
+      "non_bib_lower": 12,
+      "non_bib_equal": 0,
+      "non_bib_higher": {
+        "geo": "0.00719"
+      },
+      "mean_rate_drop": "0.003652308",
+      "input_size_weighted_rate_drop": "0.003442964",
+      "measured_byte_difference": null
+    }
+  ],
+  "fx2_transfer_checked": false,
+  "program_deltas_bytes": null,
+  "measured_savings": null,
+  "codec_runs": 0,
+  "builds": 0,
+  "scored_bits": 0,
+  "optional_workers": 0,
+  "parent_usage": null,
+  "search_cost": null,
+  "resources": {
+    "phases": [
+      "identities",
+      "literature_comparison",
+      "fx2_transfer",
+      "timing",
+      "decision_and_receipt_checks"
+    ],
+    "elapsed_s": [
+      118,
+      215,
+      null,
+      null,
+      40
+    ],
+    "total_s_before_closeout": 373,
+    "trial_allocated_bytes": 20660224,
+    "scope_peak_bytes": [
+      205918208,
+      201875456,
+      7168000
+    ],
+    "scope_swap_bytes": [
+      0,
+      0,
+      0
+    ],
+    "overall_peak_bytes": null
+  }
+}

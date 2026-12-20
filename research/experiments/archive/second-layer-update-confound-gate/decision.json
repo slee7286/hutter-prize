@@ -1,0 +1,59 @@
+{
+  "model": "gpt-6.3-astra",
+  "usage": {
+    "input": 12702,
+    "output": 1319,
+    "total": 14021,
+    "cache_read": 8139,
+    "cache_write": 0
+  },
+  "queries": [
+    {
+      "query": "Hutter Prize fx2 compressor source code Mixer github weights",
+      "urls": [
+        "https://github.com/kaitz/fx2-cmix",
+        "https://github.com/bbondy/hutter"
+      ]
+    },
+    {
+      "query": "cmix compression logistic mixer bias context specific weights initialization predictor pretraining github Byron Knoll",
+      "urls": [
+        "https://www.byronknoll.com/cmix.html",
+        "https://github.com/marwoelk/cmix-neif-1.0"
+      ]
+    }
+  ],
+  "proposal": {
+    "study": "final-mixer-cold-start-falsification",
+    "ranked": [
+      {
+        "title": "Audit effective final-mixer initialization and state lifetime",
+        "why": "The cheapest decisive falsification of the only favorable initialization evidence. The reported 13/13 rate improvements exclude the tuning file but establish neither compressed savings nor transfer to fx2. Pinned source can establish whether reducible initial contributions exist and recur. Direct savings are zero for this audit; downstream charged savings are unknown and especially doubtful for a single continuous start. The primary false-positive risk is confusing construction with the state actually entering payload prediction."
+      },
+      {
+        "title": "Audit persistent learning-rate decay and update starvation",
+        "why": "A distinct mechanism could affect the entire payload rather than startup alone. The public cmix search snippet suggests learning-rate decay, not its presence or harmful saturation in pinned fx2. Establishing reachable counters, rounding and update magnitudes requires more source tracing, and static evidence alone cannot establish prediction benefit. Potential net charged bytes are unknown; prioritize this if the initialization premise fails."
+      },
+      {
+        "title": "Inventory independently removable duplicated release data",
+        "why": "Exact component identities provide stronger accounting evidence than published prediction rates, but removal requires proving both executables retain independent access under prize rules and pricing replacement code. The previous 1,862 B gain is small against 877,646 B outstanding; adjacent deltas, front coding and midpoint tables already lost after compression. Only genuinely redundant stored data merits investigation, with no assumed savings from matching intermediate representations."
+      }
+    ],
+    "lead": "https://github.com/kaitz/fx2-cmix",
+    "relevance": "The search result identifies a candidate primary implementation. Check whether its final mixer, predictor construction, pretraining and reset paths correspond to the locally pinned revision. The public repository is a navigation lead, not proof of equivalence. The alternative cmix result suggests learning-rate decay as a separate hypothesis, not evidence of fx2 behavior.",
+    "control": "Source-only comparison using the exact packed11 source identities, build selections, donor, original 37 B header, invocation, preprocessing, pretraining and weights recorded in continuous-donor-extension-gate-capture.json. Freeze compressor 3,358,588 B plus self-extractor 96,939,482 B at 100,298,070 B versus repaired control 100,299,932 B and target 99,420,424 B before options. Preserve the reused donor payload. The independent 65,536 B native intermediate prefix and continuous 200,704 B capture establish provenance only. Do not score historical windows [65536,131072) or [131072,196608), or use [196608,200704). Compare the unmodified effective initial contribution with its algebraic zero-contribution reference under identical inputs, bias, scaling, state and invocation. PAQ8L NOASM nominal scale 1/65536 is a dimensional reference only.",
+    "test": "1. Spend at most 4 minutes reconciling the capture manifest against existing independent source and build identity receipts; stop on mismatch. 2. Spend 8 minutes tracing the active final prediction expression backward through all 25 inputs, weight storage, initializers, bias, input transformations, shifts, rounding, clipping and output conversion. Record source locations and derive the effective preactivation coefficient for each input in logit units, or exact piecewise expressions where necessary. 3. Spend 8 minutes tracing construction, loading, pretraining updates, context allocation, resets and reuse forward through both codec directions. Distinguish first construction, first payload prediction and subsequent fresh-state entries. Establish an exact count or defensible bound on recurrence from source and the pinned invocation, without treating files or historical windows as independent restarts. 4. Spend 6 minutes independently cross-checking the derivation from the opposite codec entry point and existing native reference provenance. Evaluate the unchanged expression and zero-contribution reference algebraically on documented reachable input values, retaining bias; distinguish nonzero stored weights from nonzero effective contributions and explicitly identify unsupported reachability assumptions. 5. Spend 4 minutes recording source citations, effective scales, reset bounds and the decision. No source edits, compilation, codec invocation, acquisition, network access during the study or full run. One CPU, 8500 MiB RAM, no swap, 5 GB scratch, offline isolation; zero codec phases, with the 240 s phase ceiling unchanged.",
+    "budget": 30,
+    "pass": "Retain the direct-transfer premise only if both directional traces agree, at least one reachable fresh-state input gives a nonzero final-logit contribution that survives the actual prediction quantization relative to the matched algebraic reference, and source proves at least two fresh-state entries during continuous payload processing rather than separate invocations. Report the exact magnitude or bound and recurrence mechanism. This licenses only consideration of a later matched initialization study, not a claim of large effects, net savings or optimizer superiority.",
+    "fail": "Reject direct initialization reduction if the active fresh final layer is provably neutral for every reachable input, including after quantization, or if pretraining overwrites the proposed initialization before use without any remaining causal dependence. If there is only one effective start and no recurring fresh state, reject the recurring-start rationale and park the startup-only route as economically unsupported, not mathematically incapable of persistent effects. Do not reverse the intervention. Prefer the distinct persistent-update audit next. Keep packed11 unchanged.",
+    "stop": "Block immediately on failed identity or provenance control, unresolved build branch, disagreement between encoder and decoder semantics, missing initialization or pretrained-state evidence, or inability to establish effective contribution or recurrence within the cap. A merely possible nonzero input, an unknown reset count, or a nominal PAQ8L coefficient is insufficient. Record the precise missing evidence rather than inferring neutrality or benefit. Stop at 30 minutes or any resource boundary; no experiment, scheduling, contact or publication is authorized."
+  },
+  "closed": "2026-12-20T10:08:21.408615+00:00",
+  "workers": [],
+  "planner_attempts": 1,
+  "evidence_bytes": 7068,
+  "result_sha256": "4b1807f6609f5f120eacad42402138dbdf7ed708f7aa9714d82064394570cd63",
+  "plan_sha256": "d1df8f9b4c111ba13d3adef1757662c66ece716d86928a08332568f5b81d13fa",
+  "context_sha256": "5c2a2bc32a95331e76bf0829dbae4c367659771587359e28e14f46598d726ba0",
+  "sources_sha256": "1c84ad94d2ffa06c3642546067ed1f895af00c9094b08649c58cc904fcacc70e"
+}

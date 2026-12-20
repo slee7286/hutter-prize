@@ -2,7 +2,7 @@
 
 **[Current proposal](next.md)** · [Completed plans and search decisions](experiments/archive/README.md) · [How to finish a study](agent-lab.md#finish-the-active-study-not-just-its-last-command)
 
-The [relative-loss audit](experiments/relative-regret-signal-audit.md) is **blocked, not refuted**. Both forecasts are available before the bit, but none of [nine primary works](experiments/relative-regret-signal-audit-papers.md) isolates the effect of comparing their last 256 bits of losses. Keep packed11 unchanged. Do not repeat that search without new evidence or retune the [fixed vote](experiments/postprefix-vote-residual-screen.md), which lost in all eight quarters. Before another codec run, check whether the reported PAQ8 benefit of changing the second-layer update survives matched initialization and could transfer affordably to fx2.
+The [PAQ8 optimizer comparison](experiments/second-layer-update-confound-gate.md) is **blocked**: the update rule and starting weights changed together. The [published rates](experiments/second-layer-update-confound-gate-comparison.json) improved on all 13 non-tuning files with the reported initialization-only change, but they are not compressed byte counts. Before another run, check whether fx2 starts with comparable second-layer contributions and how often it resets. Do not transplant PAQ8 constants, implement the filter, repeat the [relative-loss search](experiments/relative-regret-signal-audit.md) or retune the [fixed vote](experiments/postprefix-vote-residual-screen.md). The pair is unchanged.
 
 ## What we have
 

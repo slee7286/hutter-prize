@@ -49,7 +49,7 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Relative loss as a mixer context](relative-regret-signal-audit.md) · [grade](relative-regret-signal-audit-result.json) · [nine primary works](relative-regret-signal-audit-papers.md) — **blocked**. Both forecasts are causal, but no matched comparison isolated the benefit of their recent loss difference. No codec run.
 
-[Second-layer update versus initialization](second-layer-update-confound-gate.md) — preregistered primary-paper and source audit only.
+[Second-layer update versus initialization](second-layer-update-confound-gate.md) · [grade](second-layer-update-confound-gate-result.json) · [comparison](second-layer-update-confound-gate-comparison.json) — **blocked**. The Kalman arm changed the starting weights too. The reported initialization-only change lowered rates on 13/13 files outside tuning, not a measured byte saving. No fx2 run.
 
 ## What not to repeat without new evidence
 
