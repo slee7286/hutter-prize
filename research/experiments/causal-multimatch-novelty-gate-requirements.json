@@ -1,0 +1,92 @@
+{
+  "study": "causal-multimatch-novelty-gate",
+  "plan_sha256": "f38e3507b2e8768b53feb997252254f1dd1376712b8bc01e90dd8b22ff480596",
+  "scope": "Hypothetical break-even only, no prediction or package measurement.",
+  "inputs": {
+    "bytes": 4957,
+    "sha256": "ff454e070f454c066c4cf0fd195752c7ca5dee17f0ad736a0b8fd4f2dfd4d2ad"
+  },
+  "registration": {
+    "bytes": 3327,
+    "sha256": "90dfd1b4615a7d3942324e6657cbd6237b90dfd0ba15bcb500643bd21b6435f0"
+  },
+  "sources": [
+    {
+      "source": "https://mattmahoney.net/dc/cs200516.pdf",
+      "retrieved": "2026-12-20",
+      "capture": {
+        "path": "build/wt-integration/causal-multimatch-novelty-gate-ph75s6RW/mahoney.pdf",
+        "bytes": 85060,
+        "sha256": "faafd0eb462c207b911982504d9b48e79c16bbebf69c16755d823a21c17c30e3"
+      },
+      "evidence_quotes": 3
+    },
+    {
+      "source": "https://github.com/kaitz/fx2-cmix",
+      "retrieved": "2026-12-20",
+      "capture": {
+        "path": "build/wt-integration/causal-multimatch-novelty-gate-ph75s6RW/lead.html",
+        "bytes": 277313,
+        "sha256": "894a9c0d83d6fea95333547831cfb1242d9f9adbab79a97c103492c955c67e1b"
+      },
+      "evidence_quotes": 1
+    },
+    {
+      "source": "https://arxiv.org/pdf/1911.00172v2",
+      "retrieved": "2026-12-20",
+      "capture": {
+        "path": "build/wt-integration/causal-multimatch-novelty-gate-ph75s6RW/knn.pdf",
+        "bytes": 451453,
+        "sha256": "99ac2f40e34dd6f571943364774e585c9bb447468b80996d691d4ebcf64be228"
+      },
+      "evidence_quotes": 3
+    }
+  ],
+  "retained_pair": 100298070,
+  "required_reduction_before_options": 877646,
+  "required_ideal_bits_before_overhead": 7021168,
+  "incremental_charges": "Add 8 bits per net byte of compressor, extractor, required options and any other changed assets or framing, counting each once.",
+  "intermediate_bytes": 586459020,
+  "body_bytes_excluding_header": 93768551,
+  "scenario_denominator": "floor(intermediate bytes times hypothetical coverage); assume unchanged probabilities elsewhere",
+  "scenarios": [
+    {
+      "affected_byte_percent": 100,
+      "scenario_bytes": 586459020,
+      "bits_per_affected_byte": 0.011972137456424491,
+      "bits_per_affected_byte_with_8192_more_bytes": 0.012083886100004056
+    },
+    {
+      "affected_byte_percent": 10,
+      "scenario_bytes": 58645902,
+      "bits_per_affected_byte": 0.11972137456424492,
+      "bits_per_affected_byte_with_8192_more_bytes": 0.12083886100004054
+    },
+    {
+      "affected_byte_percent": 1,
+      "scenario_bytes": 5864590,
+      "bits_per_affected_byte": 1.1972137864710064,
+      "bits_per_affected_byte_with_8192_more_bytes": 1.208388651210059
+    },
+    {
+      "affected_byte_percent": 0.1,
+      "scenario_bytes": 586459,
+      "bits_per_affected_byte": 11.972137864710065,
+      "bits_per_affected_byte_with_8192_more_bytes": 12.083886512100591
+    }
+  ],
+  "memory_bytes": {
+    "per_process_table": 1048576,
+    "additional_float_weights_at_capacity": 230023,
+    "weight_data_at_four_bytes": 920092,
+    "table_and_weight_data": 1968668,
+    "incumbent_65536_prefix_scope_peak": 5608226816,
+    "prefix_peak_plus_data_only": 5610195484,
+    "ceiling": 8912896000,
+    "incumbent_full_peak": null,
+    "candidate_full_peak": null
+  },
+  "measured_coverage": null,
+  "measured_log_loss_change": null,
+  "measured_pair_saving": null
+}

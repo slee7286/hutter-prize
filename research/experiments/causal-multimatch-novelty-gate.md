@@ -45,3 +45,20 @@ Both have three x, one y and the same last follower x. The seven shared bits of 
 - **Future exclusion:** `K | x Ky` and `K | y Kx` have the same empty set of completed followers before the bar. A start `s` is eligible only when `s + 8 < t`; the current start has equality and every later start fails. Both inputs are neutral. Neither the current target nor the later match can break the tie.
 
 **Countercheck against existing information.** In the clean rows `ind2` can already hold `xxyx` versus `yxxx` in its four-byte state. An order-sensitive input is therefore not by itself evidence of novelty. Conversely, insert four `Dx` groups before the final `K` in both rows, where `D` is `abcdefh(`. The last four bytes `efgh` and `efh(` give the same `ind2` key, 10,123,816: the penultimate byte increased by one and the last decreased by 64 in a base-64 rolling code modulo 2²⁴. The `h` inside D follows `f`, not `g`. The four D followers leave `xxxx` for that shorter key in both rows. Their full-key slots are different (`gh` = 26,472; `h(` = 26,664), so the proposed votes above survive. This refutes exact equivalence to that one stored history. Other states, including PPMd and the learned mixer, can still distinguish the rows. No live probabilities were read.
+
+## How large would the effect have to be?
+
+[Requirements and capture receipts](causal-multimatch-novelty-gate-requirements.json). Let C be incremental charged bytes: changes to **both** executables plus required options and any extra assets or framing, counted once. The ideal screening threshold is `8 × (100,298,070 − 99,420,424 + C) = 7,021,168 + 8C` bits saved. With a fixed header the donor body is 93,768,551 B. Saving the required ideal bits would not itself prove the final coded length.
+
+Suppose all net benefit comes from N affected intermediate bytes and no loss occurs elsewhere. Divide the threshold by N for the required mean reduction in summed bit loss per affected byte. The second column floors hypothetical coverage times the header length in **decoded symbols** (586,459,020). The extra 8,192 B example is a sensitivity check, not a size forecast.
+
+| Hypothetical coverage | Affected bytes | Bits per affected byte, C = 0 | C = 8,192 B |
+|---:|---:|---:|---:|
+| 100% | 586,459,020 | 0.01197 | 0.01208 |
+| 10% | 58,645,902 | 0.11972 | 0.12084 |
+| 1% | 5,864,590 | 1.19721 | 1.20839 |
+| 0.1% | 586,459 | 11.97214 | 12.08389 |
+
+At one decisive bit per affected byte these are also bits per such bit prediction. A wrong, confident baseline can lose more than one bit per prediction. None of these rows is a measured frequency or an impossibility proof. A key hit is not necessarily a disagreement, much less a correct improvement over fx2. Adaptive weights can also change predictions elsewhere; those losses must be charged.
+
+**Memory per running program.** The fixed table is 65,536 × 16 = 1,048,576 B. One more first-layer float weight in each of 23 mixers, up to 10,000 contexts plus one fallback apiece (`src/mixer/mixer.cpp:18–38`, `mixer.h:10–16`), adds up to 920,092 B of weight data at four bytes per float. The 1,968,668 B subtotal excludes allocation rounding, temporary vectors, input buffers and other bookkeeping. No table needs to ship. The [qualified prefix scope](packed-eleven-exit-requalification-capture.json) peaked at 5,608,226,816 B; even adding the subtotal only describes a 5,610,195,484 B **prefix scenario**, not a full bound. The incumbent maps a 14,000 MiB PPMd area (`src/predictor.cpp:301–303`, `src/models/ppmd.cpp:33,140–167,1381–1403`); logical length is not residency or allocated disk. Neither full peak under 8,500 MiB nor 5 GB of scratch is established.
