@@ -1,0 +1,316 @@
+{
+  "study": "packed-eleven-causal-weight-context-screen",
+  "plan_sha256": "45838b29f63e1a2e55ef71fb205411293e9fd87f9c909afe67747de356f7a568",
+  "baseline": "1e367013d5521dc0764a47bf3a435f9dcf41773f",
+  "trial": "build/wt-integration/packed-eleven-causal-weight-context-screen-LJjl7gt1",
+  "source_check": "set -e; git -C build/weight-research-src/ rev-parse HEAD; git -C build/weight-research-src/ diff --exit-code HEAD -- cpp_infer/src pysrc/weights_compress.py; git diff --exit-code 1e367013d5521dc0764a47bf3a435f9dcf41773f -- research/tools research/experiments/packed11-asset.json research/experiments/transformer-weight-tables-result.json; g++ -dumpfullversion; uname -srmo",
+  "source_result": "83f2603f3f7751da5f429fd32669807eb8510494\n15.2.0\nLinux 7.0.0-44-generic x86_64 GNU/Linux",
+  "pins": {
+    "research/experiments/packed-eleven-release-data-ownership-inputs.json": {
+      "bytes": 15405,
+      "sha256": "0745fbfcde6bc9de56abe4c9e04c493876f72f2b0a5f543c6855b04390c0f24c"
+    },
+    "research/experiments/packed-eleven-release-data-ownership-assembly.json": {
+      "bytes": 6847,
+      "sha256": "a68ff80c467abb8875b1f38f759c13b847f200c378a8ade066bb37a7464be094"
+    },
+    "research/experiments/packed-eleven-release-data-ownership-readers.json": {
+      "bytes": 8432,
+      "sha256": "4ec3e1bc1ba3ebb66c54c94483563b511acc47f0731f4c978e4b7d24959379d9"
+    },
+    "research/experiments/packed-eleven-release-data-ownership-check.json": {
+      "bytes": 4445,
+      "sha256": "0b9ce974872344dedcc61049a36c9574905b52c0384ff02371fef3a91ae98d07"
+    },
+    "research/experiments/packed-eleven-release-data-ownership-result.json": {
+      "bytes": 4227,
+      "sha256": "95aab34e2c94ae3b138e6649bcc0c2dbe12e30e835ff6ca66a7b360bf8f64293"
+    },
+    "research/experiments/packed11-asset.json": {
+      "bytes": 887,
+      "sha256": "0cf115ce0c6685f36d14a4ed1c1ce72b2221f1529c1389295db56044cf02ff7e"
+    },
+    "research/experiments/transformer-weight-tables-result.json": {
+      "bytes": 949,
+      "sha256": "b9c5f83355bd09b3c5c529b74616e5327b14d73d7ebb460c9fd47c6728481ada"
+    },
+    "build/weight-tables/original.dump": {
+      "bytes": 39617261,
+      "sha256": "91f65976c6bce8b9253b6940426a57d470c2077ab7bf02cccf11ed129ece27f5"
+    },
+    "build/weight-tables/v2.bin": {
+      "bytes": 2930652,
+      "sha256": "7f4db6c8c843a7e6264b6a48ed4805e9e431f543df7a9a0ecb37a35a5e4b8860"
+    },
+    "build/weight-tables/static.bin": {
+      "bytes": 2904249,
+      "sha256": "0de34e42cdb028cce2dbf413d5c2068ebf1aca858971365ecc6801a714ab57fa"
+    },
+    "build/wt-integration/packed11-release-dco5pu5p/cmix": {
+      "bytes": 3358588,
+      "sha256": "b939d4e7a09685b4ece522e1de3619429531d0ecf559d7b9ab3be1533fdc7833"
+    },
+    "build/wt-integration/packed11-release-dco5pu5p/archive9": {
+      "bytes": 96939482,
+      "sha256": "9be3266ab9da7fbd0094fc97fac10730ec99bff9fe7a74bfedddab2396fedf33"
+    },
+    "build/wt-integration/packed11-vhvrxktb/candidate.cpp": {
+      "bytes": 14477,
+      "sha256": "e19f2c73d4909048b91f0a08db6b2d8481208df55c60d8ef91ffaa10e5632324"
+    },
+    "build/wt-integration/packed11-vhvrxktb/packed.bin": {
+      "bytes": 2903278,
+      "sha256": "9802a0e4e4deb00a761e435ba114e24dd284cd68b96ac6ad2281d92ab8b57877"
+    },
+    "build/weight-research-src/cpp_infer/src/weights_io.h": {
+      "bytes": 1800,
+      "sha256": "c6abb82b462baa1a10c5244fa8ba52852397fc2b09950d483f9fc3873fd972ec"
+    },
+    "build/weight-research-src/cpp_infer/src/weights_io.cpp": {
+      "bytes": 3445,
+      "sha256": "5b505339a8a3410661b74d2062d3843359709873dec0e759199a0f2a24f2b323"
+    },
+    "build/weight-research-src/cpp_infer/src/weights_io_compressed.cpp": {
+      "bytes": 13740,
+      "sha256": "d13fb385f7938ff84b2a5b2a34e09e17c14af3b6c321f020262e96e97c5c41a6"
+    },
+    "research/tools/packed11.py": {
+      "bytes": 4205,
+      "sha256": "0eb150d8990ec332128e881114511b567f3b1f583367f6da42d8535a5da088cd"
+    },
+    "research/tools/weight_tables.py": {
+      "bytes": 7756,
+      "sha256": "27b50fae59e39b58e8a798ca9acfe7b45498490cdf23cc014289742e441e6ffe"
+    },
+    "research/tools/weight_integration.py": {
+      "bytes": 7200,
+      "sha256": "a1f42c3f8c38471989920cde7f2c49281a6ef3818800800534361c8c040ffa60"
+    },
+    "research/tools/order_controls.py": {
+      "bytes": 4062,
+      "sha256": "a5465de844d53ffa527ac9ff6efdbb00f76e793939ad099320e67b53147d489d"
+    },
+    "research/tools/dictionary_repair.py": {
+      "bytes": 2132,
+      "sha256": "2155f928a12da0b9178b304f98c76c6992d2057ab611d7ac3ced3a19f48d54d5"
+    },
+    "research/tools/weight_tables/transcode.hpp": {
+      "bytes": 1974,
+      "sha256": "71dac45c7402d435ee65141c706dc2773cffd6314fdfd4a15fb4e8a0e8a0fc72"
+    },
+    "research/tools/weight_tables/main.cpp": {
+      "bytes": 1565,
+      "sha256": "b73d81254241ccad29855267491543b3587a501e58cb0c308be5a6a09ee03bf0"
+    },
+    "build/weight-research-src/pysrc/weights_compress.py": {
+      "bytes": 26553,
+      "sha256": "eb3a5404886f4cc8b67a0197385ef1f0f220721707f269fa54870f28ba53e6c8"
+    }
+  },
+  "authentication": {
+    "phase": "authenticate",
+    "start": 1797731170.282655,
+    "wall_s": 0.3643,
+    "memory_max": 8912896000,
+    "swap_max": 0,
+    "memory_peak": 210145280,
+    "memory_events": [
+      "low 0",
+      "high 0",
+      "max 0",
+      "oom 0",
+      "oom_kill 0",
+      "oom_group_kill 0",
+      "sock_throttled 0"
+    ],
+    "wrapper_exit": 0,
+    "status": [
+      {
+        "child-pid": 3435525,
+        "cgroup-namespace": 4026535257,
+        "ipc-namespace": 4026535252,
+        "mnt-namespace": 4026535180,
+        "net-namespace": 4026535259,
+        "pid-namespace": 4026535253,
+        "uts-namespace": 4026535183
+      },
+      {
+        "exit-code": 0
+      }
+    ],
+    "isolation": {
+      "cpu": [
+        0
+      ],
+      "uid": 1000,
+      "network": "net:[4026535259]",
+      "interfaces": [
+        "lo"
+      ],
+      "home": false,
+      "tmpfs_bytes": 268435456
+    },
+    "result": {
+      "source": "83f2603f3f7751da5f429fd32669807eb8510494",
+      "verified_files": 25,
+      "model_spans": {
+        "cmix": {
+          "code": [
+            0,
+            167504
+          ],
+          "dictionary": [
+            167504,
+            267600
+          ],
+          "order": [
+            267600,
+            455294
+          ],
+          "weights": [
+            455294,
+            3358572
+          ],
+          "footer": [
+            3358572,
+            3358588
+          ]
+        },
+        "archive9": {
+          "code": [
+            0,
+            167504
+          ],
+          "dictionary": [
+            167504,
+            267600
+          ],
+          "payload": [
+            3170878,
+            96939466
+          ],
+          "weights": [
+            267600,
+            3170878
+          ],
+          "footer": [
+            96939466,
+            96939482
+          ]
+        }
+      },
+      "canonical": {
+        "bytes": 39617261,
+        "sha256": "91f65976c6bce8b9253b6940426a57d470c2077ab7bf02cccf11ed129ece27f5"
+      },
+      "weights": {
+        "bytes": 2903278,
+        "sha256": "9802a0e4e4deb00a761e435ba114e24dd284cd68b96ac6ad2281d92ab8b57877"
+      },
+      "quantized": 5868864,
+      "tensors": 434
+    }
+  },
+  "extractions": [
+    {
+      "phase": "model_cmix",
+      "start": 1797731180.5798936,
+      "wall_s": 0.0681,
+      "memory_max": 8912896000,
+      "swap_max": 0,
+      "memory_peak": 22302720,
+      "memory_events": [
+        "low 0",
+        "high 0",
+        "max 0",
+        "oom 0",
+        "oom_kill 0",
+        "oom_group_kill 0",
+        "sock_throttled 0"
+      ],
+      "wrapper_exit": 0,
+      "status": [
+        {
+          "child-pid": 3435743,
+          "cgroup-namespace": 4026535257,
+          "ipc-namespace": 4026535252,
+          "mnt-namespace": 4026535180,
+          "net-namespace": 4026535259,
+          "pid-namespace": 4026535253,
+          "uts-namespace": 4026535183
+        },
+        {
+          "exit-code": 0
+        }
+      ],
+      "isolation": {
+        "cpu": [
+          0
+        ],
+        "uid": 1000,
+        "network": "net:[4026535259]",
+        "interfaces": [
+          "lo"
+        ],
+        "home": false,
+        "tmpfs_bytes": 268435456
+      },
+      "result": {
+        "export": {
+          "bytes": 2903278,
+          "sha256": "9802a0e4e4deb00a761e435ba114e24dd284cd68b96ac6ad2281d92ab8b57877"
+        }
+      }
+    },
+    {
+      "phase": "model_archive9",
+      "start": 1797731180.9447684,
+      "wall_s": 0.1989,
+      "memory_max": 8912896000,
+      "swap_max": 0,
+      "memory_peak": 115806208,
+      "memory_events": [
+        "low 0",
+        "high 0",
+        "max 0",
+        "oom 0",
+        "oom_kill 0",
+        "oom_group_kill 0",
+        "sock_throttled 0"
+      ],
+      "wrapper_exit": 0,
+      "status": [
+        {
+          "child-pid": 3435804,
+          "cgroup-namespace": 4026535257,
+          "ipc-namespace": 4026535252,
+          "mnt-namespace": 4026535180,
+          "net-namespace": 4026535259,
+          "pid-namespace": 4026535253,
+          "uts-namespace": 4026535183
+        },
+        {
+          "exit-code": 0
+        }
+      ],
+      "isolation": {
+        "cpu": [
+          0
+        ],
+        "uid": 1000,
+        "network": "net:[4026535259]",
+        "interfaces": [
+          "lo"
+        ],
+        "home": false,
+        "tmpfs_bytes": 268435456
+      },
+      "result": {
+        "export": {
+          "bytes": 2903278,
+          "sha256": "9802a0e4e4deb00a761e435ba114e24dd284cd68b96ac6ad2281d92ab8b57877"
+        }
+      }
+    }
+  ]
+}
