@@ -1,0 +1,186 @@
+{
+  "study": "continuous-donor-extension-gate",
+  "plan_sha256": "f570ee553b879262d5e9f7b9a026027cbbee545f4fa04d66246732c75cace393",
+  "baseline": "ea4e881ca78d924b9fb37f406047a5bed57e4548",
+  "local_command_and_output": {
+    "path": "build/wt-integration/continuous-donor-extension-gate-4RyTqmWW/verify.json",
+    "bytes": 17911,
+    "sha256": "3700d93f64bedc65b42519a618fd78801e1bfb0cc63eea4ad6d0e10b3ae939d8"
+  },
+  "scope_peak_bytes": 306954240,
+  "swap_peak_bytes": 0,
+  "elapsed_s": 0.79932,
+  "only_read": true,
+  "observations": {
+    "receipts": {
+      "research/experiments/causal-multimatch-novelty-gate-inputs.json": {
+        "bytes": 4957,
+        "sha256": "ff454e070f454c066c4cf0fd195752c7ca5dee17f0ad736a0b8fd4f2dfd4d2ad"
+      },
+      "research/experiments/hosted-reference/receipt.json": {
+        "bytes": 607,
+        "sha256": "038f0f4192fe4b970f32198d248261dd60ae58d4b04e86fc7a8f11e4f5607e49"
+      },
+      "research/experiments/hosted-reference/prefix.bin": {
+        "bytes": 65536,
+        "sha256": "9fbddcfcb1973957b92e2d5d1fe3c0d3f59fa11d1fbcc788224b166a141b000d"
+      },
+      "research/experiments/packed-eleven-confidence-screen-capture.json": {
+        "bytes": 11536,
+        "sha256": "6a90a1d703969aec149dcc01c805f336b519cc96cfbba522d7d0f6df3a4786ad"
+      },
+      "research/experiments/packed-eleven-exit-requalification-result.json": {
+        "bytes": 2135,
+        "sha256": "63c6f614c6ed25dd77a2ca41b39171a9161fe2f23a44b201a61a131d59a74f97"
+      },
+      "research/experiments/packed-eleven-release-data-ownership-inputs.json": {
+        "bytes": 15405,
+        "sha256": "0745fbfcde6bc9de56abe4c9e04c493876f72f2b0a5f543c6855b04390c0f24c"
+      },
+      "research/experiments/packed-eleven-release-data-ownership-readers.json": {
+        "bytes": 8432,
+        "sha256": "4ec3e1bc1ba3ebb66c54c94483563b511acc47f0731f4c978e4b7d24959379d9"
+      },
+      "research/experiments/packed-eleven-donor-boundary-audit-ranges.json": {
+        "bytes": 6642,
+        "sha256": "ad3f285629800083014808a4de7a7e76c45d5abc2990bcd03d439dd888a118ff"
+      },
+      "research/experiments/encoder-control-result.json": {
+        "bytes": 10492,
+        "sha256": "d6eed8782eab71e6048632ec1b962fa5881e0e528e98abf7fed929ba89c9f762"
+      },
+      "research/experiments/packed-eleven-exit-requalification-capture.json": {
+        "bytes": 9669,
+        "sha256": "cc5fb2cdd1e1da1a2256dfe0e25cd98ee37f0f310ceda841420395418e79bd8f"
+      },
+      "research/experiments/packed11-release.json": {
+        "bytes": 1887,
+        "sha256": "4274d1b4b38f72a2449073f21de5f06c67297560088492388b7d90e977332cc1"
+      },
+      "research/experiments/packed-eleven-confidence-screen-result.json": {
+        "bytes": 2440,
+        "sha256": "704f33b5b522a3ad77d3ab5bdd12e5838053b7e562a724222ba9876a9b8b5465"
+      },
+      "research/experiments/fx2-intermediate-evidence-readiness-gate-result.json": {
+        "bytes": 6022,
+        "sha256": "fd62e03020e7895ad9b9d988b3e1c55e18f3f3fa0121d47411a9cf7a668a0741"
+      },
+      "research/experiments/fx2-intermediate-evidence-readiness-gate-alignment.json": {
+        "bytes": 2887,
+        "sha256": "0d6bf42dde075d9ad802024ee1ff8c443aeb395a210cd85007044b3655d23f55"
+      }
+    },
+    "source_files": 121,
+    "source_manifest_sha256": "8d900f35c5c6c324a1d8fbe6443c51d80c1d83b4950d9a79329fb0daacb9cb3f",
+    "coder_files": {
+      "src/coder/decoder.cpp": {
+        "bytes": 832,
+        "sha256": "1bae2c108906625fb124f3fc602d1d59d814e5a415d963ab74246bf474e8bae9"
+      },
+      "src/coder/encoder.cpp": {
+        "bytes": 914,
+        "sha256": "ecd9a2f4f39553e3864c8e9c96c7b512edca46a6fbb3197beaccaf47b0a8fdce"
+      },
+      "src/coder/encoder.h": {
+        "bytes": 440,
+        "sha256": "0697c4231e3d87771adfc96e5689e15337f224e62795085cd0f848c84badf813"
+      },
+      "src/coder/decoder.h": {
+        "bytes": 314,
+        "sha256": "5c2e452d5264b83782360711e88c68917159fdf9e0863f4d75cc36d4fe0d9237"
+      },
+      "src/runner.cpp": {
+        "bytes": 45831,
+        "sha256": "44e9039aafba61062352b8dacae355bba5b97c474c8c7dc15cc6241af0dd9e91"
+      },
+      "makefile": {
+        "bytes": 7922,
+        "sha256": "6e0566ae0af8f5622571e2a52358f943bcedd086a562301badc94c6ac5aafce2"
+      }
+    },
+    "inputs": {
+      "pair": "build/wt-integration/packed11-release-dco5pu5p",
+      "programs": {
+        "cmix": {
+          "bytes": 3358588,
+          "sha256": "b939d4e7a09685b4ece522e1de3619429531d0ecf559d7b9ab3be1533fdc7833"
+        },
+        "archive9": {
+          "bytes": 96939482,
+          "sha256": "9be3266ab9da7fbd0094fc97fac10730ec99bff9fe7a74bfedddab2396fedf33"
+        }
+      },
+      "build": {
+        "revision": "83f2603f3f7751da5f429fd32669807eb8510494",
+        "patch": {
+          "bytes": 5311,
+          "sha256": "218b44248dd03b0e58b48cf267755a97c20d42088bbf75407f9226b91403e4b9"
+        },
+        "profile": {
+          "bytes": 107704,
+          "sha256": "a83989060f65b73608daa03549f9160626887a13cbbd6c52b85472796aa8fdb7"
+        },
+        "tools": {
+          "bin/clang++-17": "011362d67c1a55636e9e1fa8fb87705980ebe94037213686897e1dadba007e43",
+          "lib/x86_64-linux-gnu/libclang-cpp.so.17": "8c4b6176ffd20554f500933f6de133612ffa4f847514f6ab9567b6090cbe9abf",
+          "lib/x86_64-linux-gnu/libLLVM-17.so.1": "1882e545e086053923d4dabbe4523d13b2d1f78803b2420a27e09ce462c7fad0",
+          "lib/llvm-17/lib/LLVMgold.so": "e7702d124e5e618c9ded7d7aa451e767f38541a947a5f5c320b7a5d91ea3f9a8"
+        }
+      },
+      "payload": {
+        "bytes": 93768588,
+        "sha256": "23790928a63e4a33c918176a09ff0f7b16a047c4f0d4a7bb491975930fd9d710"
+      },
+      "weights": {
+        "bytes": 2903278,
+        "sha256": "9802a0e4e4deb00a761e435ba114e24dd284cd68b96ac6ad2281d92ab8b57877"
+      },
+      "dictionary": {
+        "bytes": 411996,
+        "sha256": "4c8568cca9343b9a6212477880f56f8efd162f8784224a25edd043097d36215a"
+      },
+      "header_hex": "8022f4a78ce8160400ffffff0301fc0ff9feffff07ffffffffffffffffffffffffffffffff",
+      "predictive_length": 586459020,
+      "vocabulary": 205,
+      "prefix": {
+        "bytes": 65536,
+        "sha256": "9fbddcfcb1973957b92e2d5d1fe3c0d3f59fa11d1fbcc788224b166a141b000d"
+      },
+      "bits": 524288
+    },
+    "window": {
+      "start_byte": 0,
+      "start_bit": 0,
+      "records": 524288,
+      "reference": {
+        "bytes": 65536,
+        "sha256": "9fbddcfcb1973957b92e2d5d1fe3c0d3f59fa11d1fbcc788224b166a141b000d"
+      },
+      "trace": {
+        "bytes": 1048576,
+        "sha256": "85af514594558c61fac4b767b5dead3246d8691146916781dd3b946c3182017c"
+      }
+    },
+    "prior_grid_path": "build/wt-integration/packed-eleven-confidence-screen-sTMsmcCz/trace/trace",
+    "prior_settled": 5830,
+    "build_command": [
+      "make",
+      "-j1",
+      "CFLAGS_DEFINES=-DSEED=923 -DUPDATE_LIMIT=3000 -include stdint.h",
+      "prof_use"
+    ],
+    "donor_archive": {
+      "bytes": 96994188,
+      "sha256": "b5330c493ab2d2930469b9bc0d1d2de723ca9e1d660699bcf1be187edc087ae5"
+    },
+    "payload_offset": 3225584,
+    "qualified_program": {
+      "bytes": 454952,
+      "sha256": "ed25802833313efc660c693b145676c696dc43118204cad4e9ed836f4294cbc9"
+    },
+    "harness": {
+      "bytes": 2597,
+      "sha256": "a15b7a2abdf62721df7d4377b6ef697b7c61cbc954bf8643bb77a8acecc8b59f"
+    }
+  }
+}
