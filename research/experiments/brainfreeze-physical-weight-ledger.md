@@ -15,3 +15,11 @@
 ## Observations
 
 All four programs and both argument records matched. The [release trace and independent arithmetic](brainfreeze-physical-weight-ledger-evidence.md) identify what the parent measured by zeroing and repacking BITLSTM. Its cost table does not give the boundaries of a separately stored object.
+
+## Decision · blocked at step 2
+
+The parent packs BITLSTM with the program. The reported 22,697 B and 22,696 B differences measure the effect of replacing the table with zeros, not two physical intervals. The entrant changed the weights and the packer; neither a zero change nor the raw table size is justified. The missing evidence is a release-specific record of independent BITLSTM streams with verifiable boundaries in every program. Without it, retire the all-weights inventory. Do not repeat the audit or reopen the separate test 108 comparison.
+
+No placement, independent offset controls, framing sensitivity or majority calculation (steps 3–5). The one-byte accounting check only shows why totals are insufficient. Neither hypothesis was rejected. No local net bytes, prediction performance or decoder qualification measured. A distinct question is testable using the recorded Git blob identities: do complete serialized transformer files recur verbatim? This was not tested here.
+
+**Pilot 2/6.** No override, no repeated missing fact. Identity and release-text checks passed; the separation prerequisite failed. On 21 December UTC, local inventory started at 12:59:41, identities were confirmed at 12:59:57 and the stop condition was identified at 13:00:40. From cycle entry to stop: 2.45 min including preflight and registration; through evidence checks: 5 min, excluding the evidence push and closeout. `du -sB1` for new trial scratch: 12,288 B, not a peak. Peak memory, parent token use and cost unknown. No optional workers or research searches. The subsequent planner's usage is recorded separately in the archive.

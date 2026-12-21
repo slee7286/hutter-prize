@@ -1,0 +1,53 @@
+{
+  "study": "brainfreeze-physical-weight-ledger",
+  "plan_sha256": "ce6919d69a0c3de6fdaa2230c9ca29814eb8925b5d0d99fc2eec3f2fa6d99542",
+  "baseline": "ba784a6162a2dd76a648b586a742ac514314e7c0",
+  "trial": "build/brainfreeze-physical-weight-ledger",
+  "verdict": "blocked",
+  "evidence_level": "measured",
+  "blocked_on": "bitlstm-packed-stream-boundaries",
+  "reopen": "Release-specific packing records demonstrating independently delimited BITLSTM streams in all four public programs, with exact lengths and a second way to verify boundaries. If jointly coded without such boundaries, retire this definition.",
+  "finding": "Static checks only: all four cached public programs and two empty argument files matched the previous receipt. The parent README section 4.9 footnote 5 defines its BITLSTM costs by zeroing 49,158 B in the program and repacking. The reported 22,697 and 22,696 B differences reconcile exactly but are not independent physical regions. Brainfreeze changed both this predictor and the packer, so cancellation is unsupported. Stopped at step 2: no complete weight-only inventory, majority result, residual, payload attribution or local saving. Do not repeat the all-weight audit or search for test 108. Recommendation: test a distinct claim about complete serialized transformer containers only, including their framing. Both cached Git trees identify weights-poc8m_w2048_tf2t3_pruned_v5k_np2.c5, parent 3,744,629 B and entrant 3,223,848 B. Use the blob IDs in research/experiments/brainfreeze-physical-weight-ledger-evidence.md to authenticate full candidate spans of the corresponding public compressor and self-extractor. A verbatim match need not establish runtime use, and a missing marker does not exclude transformed copies. Keep the packed BITLSTM image outside this narrower measure.",
+  "evidence": [
+    {
+      "path": "research/experiments/brainfreeze-physical-weight-ledger-evidence.md",
+      "bytes": 6954,
+      "sha256": "ab88dbf438a9fac3bf4e38bde2e2aeaff5d5ed75a3a9cb01a5b540151cfdb164"
+    },
+    {
+      "path": "research/experiments/brainfreeze-weight-charge-reconciliation-files.json",
+      "bytes": 2785,
+      "sha256": "d4336ebd7ddc7089e7b0aaf5ee1ba22cfed5912e1aa0e1e7fa13f6917a961963"
+    }
+  ],
+  "verified_programs": 4,
+  "verified_empty_argument_files": 2,
+  "parent_reported_packing_ablation_bytes": {
+    "raw_bitlstm_per_image": 49158,
+    "compressor": {"packed": 211438, "zeroed": 188741, "difference": 22697},
+    "decompressor": {"packed": 183885, "zeroed": 161189, "difference": 22696},
+    "reproduced_arithmetic_only": true
+  },
+  "stopped_at_step": 2,
+  "physical_weight_delta_bytes": null,
+  "with_framing_delta_bytes": null,
+  "majority": null,
+  "other_component_delta_bytes": null,
+  "measured_local_pair_saving_bytes": null,
+  "codec_runs": 0,
+  "builds": 0,
+  "optional_workers": 0,
+  "parent_usage": null,
+  "routing_pilot": {"cycle": 2, "override": false, "repeated_block": false},
+  "resources": {
+    "identity_s": 16,
+    "dependency_trace_until_stop_s": 43,
+    "entry_to_stop_s": 147,
+    "entry_to_evidence_verification_minutes": 5,
+    "trial_allocated_bytes": 12288,
+    "cpus": [0],
+    "memory_limit_mib": 8500,
+    "swap_limit_bytes": 0,
+    "overall_peak_bytes": null
+  }
+}

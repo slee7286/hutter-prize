@@ -1,0 +1,60 @@
+{
+  "model": "gpt-6.3-astra",
+  "usage": {
+    "input": 8838,
+    "output": 1321,
+    "total": 10159,
+    "cache_read": 4069,
+    "cache_write": 0
+  },
+  "queries": [
+    {
+      "query": "Brainfreeze Hutter Prize github transformer weights c5 compression",
+      "urls": [
+        "https://github.com/RileyLeff/cmix-neif-brainfreeze",
+        "https://github.com/ricsonc/hutter-prize-transformer"
+      ]
+    },
+    {
+      "query": "cmix neif 2 github Hutter Prize executable packing BITLSTM weights",
+      "urls": [
+        "https://github.com/marwoelk/cmix-neif-2.0",
+        "https://github.com/sgyorgy/cmix-neif-2.0"
+      ]
+    }
+  ],
+  "proposal": {
+    "study": "transformer-container-verbatim-gate",
+    "ranked": [
+      {
+        "title": "Diagnose complete transformer container duplication",
+        "why": "Advance: Does each release store its complete framed transformer container verbatim in both public programs? Four authenticated matches would establish a 1,041,562 B gross physical reduction across the pair, exceeding the 1,011,067 B total reduction by 30,495 B. Changed packing could invalidate the correspondence, and local net savings remain unknown. Rank first because a 20-minute static comparison can establish or falsify this specific mechanism without BITLSTM attribution."
+      },
+      {
+        "title": "Instrument release-specific BITLSTM boundary verification",
+        "why": "Unblock: Can release-specific packing records provide independently verifiable BITLSTM stream boundaries in all four programs? A positive answer would reopen exact all-weight accounting; joint coding would retire that definition. The parent's repacking differences are not physical boundaries, and no qualifying new records are identified. Rank second for its potential attribution value, but park acquisition until a specific new source exists; acquisition cost and net contribution are unknown."
+      },
+      {
+        "title": "Bound donor-preserving compression upside",
+        "why": "Challenge: Can any intervention retaining the packed11 donor compete with the pending challenger? The donor alone exceeds Brainfreeze by 1,390,699 B, independently ruling out that route against its reported size, although the current awarded target remains reachable in principle. Rank third because a five-minute accounting check offers a useful strategic baseline but largely repeats known arithmetic; realizable savings against the current target remain unknown."
+      }
+    ],
+    "lead": "https://github.com/RileyLeff/cmix-neif-brainfreeze",
+    "relevance": "Check whether the release-matched tree identifies the complete serialized transformer file and whether packing instructions distinguish direct embedding from transformed storage. The search result is a lead only. The cached pinned blobs and authenticated program bytes, not the repository listing, determine the outcome.",
+    "control": "Compare only the four previously hash-pinned public programs and their empty argument records: cmix-neif-2.0 at 93,388,956 B and Brainfreeze v1.0 at 92,377,889 B. Preserve separate compressor and self-extractor reductions of 531,061 B and 480,006 B. Authenticate weights-poc8m_w2048_tf2t3_pruned_v5k_np2.c5 against each cached release tree and the recorded Git blob IDs, using complete lengths of 3,744,629 B and 3,223,848 B respectively. Exclude test 108, the timing build, BITLSTM accounting and local packed11 attribution. Brainfreeze is pending, not awarded or locally reproduced.",
+    "test": "1. Allow 4 minutes to confirm permission for read-only offline inspection, verify the four program receipts and empty arguments, and retrieve both complete cached Git blobs using the IDs recorded in research/experiments/brainfreeze-physical-weight-ledger-evidence.md. Verify blob identities with Git object framing and exact lengths. 2. Allow 3 minutes to validate a binary-safe search on scratch fixtures containing an exact blob at a known nonzero offset, two complete copies, a one-byte framing mutation and a truncated copy. Require exact expected counts and offsets. 3. Allow 7 minutes to search every byte position of each program for both full blobs, including framing, recording all matching half-open offsets in bytes and multiplicities. Hypothesis A predicts exactly one corresponding complete copy per program; hypothesis B predicts that at least one program lacks that exact one-copy representation because storage or multiplicity differs. Use the opposite release's blob as a cross-release specificity check, not an assumed negative. 4. Allow 4 minutes for an independent second search using a different matching method, followed by byte-for-byte comparison and Git blob identity verification of every candidate span. Check for overlaps before counting physical bytes. 5. Allow 2 minutes to reconcile verified spans separately against each program reduction. Preserve original programs, Git objects, receipts, packed11, donor, enwik9 and prediction traces untouched. Use one CPU, at most 8500 MiB RAM, no swap and 5 GB scratch. No downloads, builds, program execution, codec phases, full runs, external contact or publication. Static presence cannot establish causal decoder use, prediction equivalence or transferable local savings.",
+    "budget": 20,
+    "pass": "Both methods find exactly one complete release-matched blob in each of the four programs, with identical offsets, verified identities, no overlapping counted spans and no opposite-release matches. Record 520,781 B less container storage per program and 1,041,562 B across both. The remaining physical difference is a 10,280 B reduction in the compressor and a 40,775 B increase in the self-extractor, or 30,495 B more non-container storage overall. Advance the container mechanism to a separate decoder-availability and transferability assessment, not a local savings claim.",
+    "fail": "With authenticated inputs and validated exhaustive searches, zero corresponding matches or multiple corresponding matches in any program falsify the uniform one-copy hypothesis. An opposite-release match falsifies release specificity. Report actual verified spans and multiplicities separately, withdraw the proposed two-copy attribution where unsupported, and require release-specific packing evidence before pursuing transformed-storage explanations. Absence of a verbatim copy does not establish absence of transformer weights.",
+    "stop": "Stop as inconclusive if permission, a pinned program, a complete cached blob, its recorded identity or a necessary independent verification method is unavailable; if receipts disagree, sensitivity fixtures fail, searches disagree, overlaps prevent unique accounting, or any time or resource ceiling is reached. Do not substitute marker matches, raw dimensions, repacking differences or program-size deltas for complete authenticated spans. Do not reopen all-weight accounting without new independently verifiable BITLSTM boundaries."
+  },
+  "routing_version": 1,
+  "closed": "2026-12-21T13:05:42.542518+00:00",
+  "workers": [],
+  "planner_attempts": 1,
+  "evidence_bytes": 6328,
+  "result_sha256": "634c3a1211c9bfde6f7a6bb36bf862133ba4ce5fb8e63a139cf88a67ff8e85b1",
+  "plan_sha256": "ce6919d69a0c3de6fdaa2230c9ca29814eb8925b5d0d99fc2eec3f2fa6d99542",
+  "context_sha256": "764b0fdefdcd3794d85a1fd226d24b567d9c037257e36b369344fc4ac5bdd9b9",
+  "sources_sha256": "f2792222a33f7fd290ccbdbc06461e54e15a5b5ad0959f3aa677e253ac02688f"
+}
