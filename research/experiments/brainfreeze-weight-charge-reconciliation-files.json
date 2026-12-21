@@ -1,0 +1,76 @@
+{
+  "as_of_utc": "2026-12-21",
+  "scope": "Static lengths and hashes of public downloads. Reported invocations only, not executions.",
+  "corpus_as_reported": "enwik9",
+  "invocations": [
+    "./comp9",
+    "./archive9"
+  ],
+  "parent": {
+    "revision": "35d1957a5074db802fc134126afc77b76d931761",
+    "checksums": "https://marwoelk.de/cmix-neif-2.0/SHA256SUMS",
+    "files": {
+      "comp9": {
+        "bytes": 4042564,
+        "sha256": "976bf2d309707ab555e0c92720da5508ff0e5e6b846fc7082234262b06767f82",
+        "url": "https://marwoelk.de/cmix-neif-2.0/comp9"
+      },
+      "archive9": {
+        "bytes": 89346392,
+        "sha256": "88dd7087404122d010261e6855afd88875d34dde1f0539377d3e832fc0f6b3fd",
+        "url": "https://marwoelk.de/cmix-neif-2.0/archive9"
+      },
+      "comp9.args": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "url": "https://raw.githubusercontent.com/marwoelk/cmix-neif-2.0/35d1957a5074db802fc134126afc77b76d931761/comp9.args"
+      }
+    },
+    "release_sum_bytes": 93388956,
+    "benchmark_submitter_note": 119
+  },
+  "brainfreeze_v1": {
+    "revision": "dd24b26ba10332d250e56eb5234a1ffb2b9bf900",
+    "checksums": "https://api.github.com/repos/RileyLeff/cmix-neif-brainfreeze/releases/473334822",
+    "files": {
+      "comp9": {
+        "bytes": 3511503,
+        "sha256": "8f131584ada52e09e65375004ac5f8b14ffc25232ece9054e61ab8ffef2e1131",
+        "url": "https://github.com/RileyLeff/cmix-neif-brainfreeze/releases/download/v1.0/comp9"
+      },
+      "archive9": {
+        "bytes": 88866386,
+        "sha256": "93074c96f6515808d5fc5785f39c6276449576ebff34fe558a6af0b604d823d0",
+        "url": "https://github.com/RileyLeff/cmix-neif-brainfreeze/releases/download/v1.0/archive9"
+      },
+      "comp9.args": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "url": "https://raw.githubusercontent.com/RileyLeff/cmix-neif-brainfreeze/dd24b26ba10332d250e56eb5234a1ffb2b9bf900/comp9.args"
+      }
+    },
+    "release_sum_bytes": 92377889,
+    "benchmark_submitter_note": 135
+  },
+  "public_parent_minus_entrant_bytes": {
+    "comp9": 531061,
+    "archive9": 480006,
+    "comp9.args": 0,
+    "sum": 1011067
+  },
+  "benchmark": {
+    "url": "https://www.mattmahoney.net/dc/text.html",
+    "sha256": "d0c0c7290fbb3d679865f14b3fdbb1cf177bd2e504028ccfb12ee4799b2e61b9",
+    "parent_pass_note": 108,
+    "archive9_bytes": null,
+    "comp9_bytes": null,
+    "option_bytes": null,
+    "total_bytes": 93388972,
+    "minus_public_parent_bytes": 16,
+    "same_pair_established": false
+  },
+  "verified_weight_intervals": null,
+  "weight_saving_bytes": null,
+  "nonweight_residual_bytes": null,
+  "payload_saving_bytes": null
+}
