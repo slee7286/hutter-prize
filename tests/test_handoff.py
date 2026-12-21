@@ -38,9 +38,12 @@ class Handoff(unittest.TestCase):
         self.proposal: dict = {
             "study": "trace-state",
             "ranked": [
-                {"title": "Trace the first divergence", "why": "Isolate state drift."},
-                {"title": "Audit the input", "why": "The inputs already match."},
-                {"title": "Tune weights", "why": "Needs a working control."},
+                {"title": "Diagnose the first divergence",
+                 "why": "Unblock: Does state drift precede byte 17? A cheap trace tests the matching prefix."},
+                {"title": "Reproduce the input",
+                 "why": "Challenge: Is the source wrong? A fresh read is cheap but the inputs already match."},
+                {"title": "Test fixed weights",
+                 "why": "Advance: Do updates cause the divergence? A rebuild needs a working control."},
             ],
             "lead": "https://example.org/encoder",
             "relevance": "Check the initialization order against the pinned source.",
@@ -55,7 +58,8 @@ class Handoff(unittest.TestCase):
             return_value={
                 "proposal": self.proposal,
                 "queries": [
-                    {"query": "encoder state drift", "urls": [self.proposal["lead"]]}
+                    {"query": "encoder state drift", "urls": [self.proposal["lead"]]},
+                    {"query": "decoder initialization", "urls": [self.proposal["lead"]]},
                 ],
                 "usage": None,
             }
@@ -86,7 +90,46 @@ class Handoff(unittest.TestCase):
         self.assertIn(self.result["finding"], new)
         for choice in self.proposal["ranked"]:
             self.assertIn(choice["why"], new)
+        _, saved = handoff.read_archive(self.archive / "control")
+        self.assertEqual(saved["routing_version"], 1)
         handoff.check(self.lab)
+
+    def test_router_covers_eight_actions_and_any_role_can_win(self):
+        from research.tools import next_search
+
+        decision = self.search.return_value | {"routing_version": 1}
+        choices = self.proposal["ranked"]
+        for verb in ("Benchmark", "Bound", "Diagnose", "Instrument", "Review", "Derive", "Reproduce", "Test"):
+            choices.append(choices.pop(0))
+            choices[0]["title"] = verb + " a new issue " + verb
+            with self.subTest(verb=verb):
+                self.assertIn(verb.lower(), next_search.PROMPT.lower())
+                self.assertEqual(handoff.validate_decision(decision), "trace-state")
+
+    def test_legacy_rankings_are_readable_but_cannot_be_published_anew(self):
+        for candidate in self.proposal["ranked"]:
+            candidate["why"] = "Legacy rationale."
+        self.assertEqual(handoff.validate_decision(self.search.return_value), "trace-state")
+        with self.assertRaisesRegex(ValueError, "role"):
+            handoff.complete(self.result, lab=self.lab, search=self.search)
+        self.assertEqual(self.plan.read_bytes(), self.original)
+        self.assertFalse((self.lab / ".handoff-pending.json").exists())
+
+    def test_rankings_need_distinct_roles_questions_and_outcomes(self):
+        choices = self.proposal["ranked"]
+        for change in (
+            {"why": "Advance: Is this useful? Fast check."},
+            {"why": "Unblock: Is the  SOURCE wrong? Different title, same question."},
+            {"why": "Unblock: Just try this."},
+            {"title": "Explore the first divergence"},
+            {"title": "Test the input"},
+        ):
+            proposal = self.proposal | {"ranked": [choices[0] | change, *choices[1:]]}
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                handoff.validate_decision(dict(self.search.return_value, proposal=proposal, routing_version=1))
+        self.proposal["fail"] = self.proposal["pass"].upper()
+        with self.assertRaisesRegex(ValueError, "outcomes"):
+            handoff.complete(self.result, lab=self.lab, search=self.search)
 
     def git_lab(self):
         self.enterContext(patch.object(handoff, "LAB", self.lab))
@@ -237,16 +280,22 @@ class Handoff(unittest.TestCase):
         from research.tools import next_search
 
         search = {"type": "tool_use", "name": "web_search", "tool_call_id": "q"}
-        search["input"] = {"query": "encoder state drift"}
+        search["input"] = {"query": "encoder state drift", "limit": 2}
         body = {"success": True, "data": {"web": [{"url": self.proposal["lead"]}]}}
         response = dict(search, type="tool_result", output=json.dumps(body))
         start = {"type": "system", "subtype": "init", "model": next_search.MODEL}
         end = {"type": "result", "exit_code": 0, "text": json.dumps(self.proposal)}
-        parsed = next_search.parse([start, search, response, end])
+        second = dict(search, tool_call_id="r", input={"query": "decoder initialization", "limit": 2})
+        reply = dict(response, tool_call_id="r")
+        parsed = next_search.parse([start, search, second, response, reply, end])
         self.assertEqual(parsed["queries"], self.search.return_value["queries"])
         self.assertEqual(parsed["proposal"], self.proposal)
         for events in (
             [start, end],
+            [start, search, response, end],
+            [start, search, response, dict(search, tool_call_id="r"), reply, end],
+            [start, search, response, dict(second, input={"query": "decoder", "limit": 3}), reply, end],
+            [start, search, response, second, reply, search, response, end],
             [start, search, dict(response, is_error=True), end],
             [start, search, dict(response, tool_call_id="wrong"), end],
             [start, search, dict(response, output="{}"), end],

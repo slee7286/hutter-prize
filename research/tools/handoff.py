@@ -80,6 +80,10 @@ def validate_decision(decision):
     need(re.fullmatch(r"https://[^\s<>]+", lead), "expected an HTTPS lead")
     hits = {u for q in decision["queries"] if text(q["query"]) for u in q["urls"]}
     need(lead in hits, "lead was not returned by search")
+    if "routing_version" in decision:
+        need(decision["routing_version"] == 1, "unknown routing version")
+        next_search.validate_queries(decision["queries"])
+        next_search.validate_routes(proposal)
     return proposal["study"]
 
 
@@ -279,6 +283,7 @@ def advance(lab, staging, result, search):
         attempt = reserve_planner(store, inputs["plan_sha256"])
         decision = dict(
             search(context),
+            routing_version=1,
             closed=datetime.now(UTC).isoformat(),
             workers=workers,
             planner_attempts=attempt,
