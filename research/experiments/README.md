@@ -63,6 +63,8 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Public weight inventory](brainfreeze-physical-weight-ledger.md) — **blocked at BITLSTM separation**. The [parent's table](brainfreeze-physical-weight-ledger-evidence.md) gives the cost of repacking after zeroing weights, not stored intervals. The majority claim remains open.
 
+[Transformer container duplication](transformer-container-verbatim-gate.md) — preregistered static check for complete, release-specific transformer files in both pairs.
+
 ## What not to repeat without new evidence
 
 | Hypothesis | Outcome | What would change the decision? |
