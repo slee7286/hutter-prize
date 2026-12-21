@@ -59,7 +59,7 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Adaptive CTW priority check](adaptive-ctw-discount-evidence-gate.md) — **parked, review not run**. The [tested but pending pair](adaptive-ctw-discount-evidence-gate-evidence.md) is 1,390,699 B smaller than our reused payload alone. No discounting result.
 
-[Brainfreeze vs cmix-neif-2.0](brainfreeze-weight-charge-reconciliation.md) — preregistered read-only benchmark. Can physical weight charges explain the reported pair gain on a matched basis?
+[Brainfreeze vs cmix-neif-2.0](brainfreeze-weight-charge-reconciliation.md) — **blocked at test identity**. [Public files](brainfreeze-weight-charge-reconciliation-files.json) differ by 1,011,067 B. The [later parent test](brainfreeze-weight-charge-reconciliation-evidence.md) is 16 B higher without a breakdown. No weight or prediction attribution.
 
 ## What not to repeat without new evidence
 

@@ -1,0 +1,50 @@
+{
+  "study": "brainfreeze-weight-charge-reconciliation",
+  "plan_sha256": "f0e959bc57441f90793438111e92532551658f6edced260cba3bd8ddca7240fe",
+  "baseline": "85b86b6315cc0f1adb534ace6d69dcfa38f298ef",
+  "trial": "build/brainfreeze-weight-charge-reconciliation",
+  "verdict": "blocked",
+  "evidence_level": "measured",
+  "blocked_on": "neif-2-test-108-manifest",
+  "reopen": "A test 108 manifest giving both program hashes and lengths and all charged options, or a tester correction identifying the field behind the 16 B difference.",
+  "finding": "Public downloads only: cmix-neif-2.0 totals 93,388,956 B and Brainfreeze v1.0 totals 92,377,889 B with empty argument files. Lengths and hashes checked against publisher records. The 1,011,067 B reduction splits into 531,061 B compressor and 480,006 B self-extractor. The separate Ryzen pass (benchmark note 108) gives only a parent total of 93,388,972 B. Its 16 B excess cannot bound offsetting component changes; an older timing build's footer differed by 8 B, not 16 B. Stopped at step 2: tested file identity unresolved, no physical attribution, residual, prediction result, replay or local saving. Neither storage nor prediction is excluded. Recommendation: do not repeat the manifest search. Consider a distinct static comparison of the four hash-pinned public programs in research/experiments/brainfreeze-weight-charge-reconciliation-files.json only. Locate exact disjoint weight intervals and verify them independently against assembly boundaries. Do not generalize that result to the tested pair or interpret unexplained bytes as payload.",
+  "evidence": [
+    {
+      "path": "research/experiments/brainfreeze-weight-charge-reconciliation-evidence.md",
+      "bytes": 6945,
+      "sha256": "b86662e3d6cd95cccc31a6be01f20e7b65cd226c0c1860a96eed4cbab7b38df8"
+    },
+    {
+      "path": "research/experiments/brainfreeze-weight-charge-reconciliation-files.json",
+      "bytes": 2785,
+      "sha256": "d4336ebd7ddc7089e7b0aaf5ee1ba22cfed5912e1aa0e1e7fa13f6917a961963"
+    }
+  ],
+  "public_parent_bytes": 93388956,
+  "public_entrant_bytes": 92377889,
+  "public_parent_minus_entrant_bytes": 1011067,
+  "reported_test_108_parent_bytes": 93388972,
+  "test_108_identity_established": false,
+  "stopped_at_step": 2,
+  "weight_saving_bytes": null,
+  "nonweight_residual_bytes": null,
+  "within_five_percent": null,
+  "payload_saving_bytes": null,
+  "measured_local_pair_saving_bytes": null,
+  "codec_runs": 0,
+  "builds": 0,
+  "optional_workers": 0,
+  "parent_usage": null,
+  "routing_pilot": {"cycle": 1, "override": false, "repeated_block": false},
+  "resources": {
+    "identity_s": 85,
+    "reconciliation_s": 178,
+    "entry_to_stop_s": 360,
+    "entry_to_evidence_verification_s": 474,
+    "trial_allocated_bytes": 193798144,
+    "cpus": [0],
+    "memory_limit_mib": 8500,
+    "swap_limit_bytes": 0,
+    "overall_peak_bytes": null
+  }
+}

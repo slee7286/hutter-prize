@@ -15,3 +15,13 @@
 ## Observations
 
 The [file receipt](brainfreeze-weight-charge-reconciliation-files.json) pins all four programs and the two empty option files. The [comparison and source checks](brainfreeze-weight-charge-reconciliation-evidence.md) distinguish published binaries, timing builds and the later test row. The first two are not interchangeable; the last lacks component identities. The independent benchmark's parent submitter row appeared during link discovery, before summing. Its separate pass row was checked after the primary sums. The arithmetic cross-check is reproducible, not blind.
+
+## Decision · blocked at step 2
+
+The public pair shrank from 93,388,956 to 92,377,889 B: 531,061 B less in the compressor and 480,006 B less in the self-extractor. Both checksum paths and component sums agree. Test 108 instead reports 93,388,972 B for the parent. Its component cells are blank. A net 16 B difference does not bound offsetting changes to the two files, and the older timing build's footer changed by 8 B, not 16 B.
+
+Reopen the tested comparison only with a test 108 manifest identifying both program hashes, lengths and all option charges, or a tester correction identifying the differing field. Do not repeat the same search. The stop rule precludes placement, residual and independent map checks (steps 3–5). The 5% test is **unevaluated**. Neither storage nor prediction is ruled out. No binary was built or run, and no local score or resource qualification changed.
+
+A narrower question is now testable: how many bytes of the **public downloads alone** are weight containers? Match exact bytes to disjoint intervals and verify boundaries independently. This would not reconstruct test 108 or establish a prediction gain. Not run here.
+
+**Routing pilot 1/6.** No override or repeated blocker. The file checks passed; linking the later test to those files failed for lack of evidence. Identity took 85 s and reconciliation 178 s. From entry to the stop: 6 min including preflight; through evidence verification: 7.9 min, excluding Git closeout and planning. Trial allocation 193,798,144 B, not peak usage. Eight targeted searches plus the group index and direct records; no optional workers. Parent token usage, cost and confirmed local net bytes unknown. Planner usage is recorded separately in the archive.

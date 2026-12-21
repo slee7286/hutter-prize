@@ -2,16 +2,16 @@
 
 **[Current proposal](next.md)** · [Completed plans and search decisions](experiments/archive/README.md) · [How to finish a study](agent-lab.md#finish-the-active-study-not-just-its-last-command)
 
-The [Adaptive CTW review](experiments/adaptive-ctw-discount-evidence-gate.md) was **parked before execution**. Even at zero overhead, the unchanged donor stream cannot match the tested challenger. That changes the research priority, not the award, local pair or evidence for discounting.
+The [Brainfreeze benchmark](experiments/brainfreeze-weight-charge-reconciliation.md) **stopped before attribution**. The public programs are 1,011,067 B smaller together than their parent. A separate test does not identify the parent programs it used. Neither weight storage nor better prediction has been established as the cause.
 
 ## Decision context
 
 - Control: Local [packed11](experiments/packed11-release.json) 100,298,070 B before options, including 93,768,588 B reused donor payload. Only bounded checks, no full round trip or resource qualification.
 - Award: [Table](https://www.hutter1.net/prize/#prev) checked 21 Dec 2026: Ivanov 100,424,672 B. [Rule](https://www.hutter1.net/prize/hrules.htm) and table imply conservative target 99,420,424 B; local gap 877,646 B before options.
 - Challenger: [Mahoney, 19 Dec 2026](https://groups.google.com/g/hutter-prize/c/cgyR49zT6sk) reports Brainfreeze passed testing at 92,377,889 B, open for comment, not an award. [Donor alone exceeds it by 1,390,699 B](experiments/adaptive-ctw-discount-evidence-gate-evidence.md). If awarded, a 1% cut implies 91,454,110 B, gap 8,843,960 B before options.
-- Lead: Trace [Brainfreeze v1.0](https://raw.githubusercontent.com/RileyLeff/cmix-neif-brainfreeze/v1.0/README.md) versus [cmix-neif-2.0](https://raw.githubusercontent.com/marwoelk/cmix-neif-2.0/35d1957a5074db802fc134126afc77b76d931761/README.md) read-only. Does the reported 520,781 B smaller weight container explain the reported 1,011,067 B pair gain? Locate each physical charge first.
-- Blocker: Parent 93,388,956 vs [reported](https://www.mattmahoney.net/dc/text.html) 93,388,972 B. Require pinned parent and entrant identities, program and option lengths on the same basis before attributing the delta.
-- Counterevidence: Both program sizes change; neither the total nor the self-extractor isolates coded payload. [PTW rates](experiments/partition-weighting-text-evidence-gate-paper.md) lack exact lengths and verified continuity but do not rule out discounting.
+- Lead: Restrict attribution to the [four hash-pinned public programs](experiments/brainfreeze-weight-charge-reconciliation-files.json) and empty arguments. How much of the 1,011,067 B difference is physically stored weights? Require exact intervals and independent boundaries, no build or execution.
+- Blocker: [Test 108](experiments/brainfreeze-weight-charge-reconciliation-evidence.md) parent 93,388,972 vs public 93,388,956 B. Reopen tested comparison only with both test hashes, lengths and option charges or a tester correction identifying the field.
+- Counterevidence: Public compressor and self-extractor fell by 531,061 and 480,006 B. Neither isolates payload. The earlier timing build's footer difference is 8 B, not 16 B.
 
 Routing check, 21 Dec: the first selection failed validation, not a scientific test. It copied long role descriptions instead of the literal `Advance:`, `Unblock:` and `Challenge:` prefixes in `why`. Its second title began with `Establish`, outside the allowed first words `Benchmark`, `Bound`, `Diagnose`, `Instrument`, `Review`, `Derive`, `Reproduce`, `Test`.
 

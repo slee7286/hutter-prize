@@ -1,0 +1,60 @@
+{
+  "model": "gpt-6.3-astra",
+  "usage": {
+    "input": 8805,
+    "output": 1401,
+    "total": 10206,
+    "cache_read": 4022,
+    "cache_write": 0
+  },
+  "queries": [
+    {
+      "query": "Brainfreeze Hutter Prize compression source code neural weights cmix github",
+      "urls": [
+        "https://github.com/RileyLeff/cmix-neif-brainfreeze",
+        "https://github.com/marwoelk/cmix-neif-2.0"
+      ]
+    },
+    {
+      "query": "cmix-neif-2.0 enwik9 self extractor assembly compressed executable weights archive layout",
+      "urls": [
+        "https://github.com/Optimatech-Labs-LLC/enwik9-cmix-neif-compact",
+        "https://github.com/marwoelk/cmix-neif-2.0"
+      ]
+    }
+  ],
+  "proposal": {
+    "study": "brainfreeze-physical-weight-ledger",
+    "ranked": [
+      {
+        "title": "Diagnose stored weight charges across the four public programs",
+        "why": "Advance: How much of the 1,011,067 B public reduction is physically stored weights? Exact attribution could prioritize storage engineering over prediction research or reverse that choice. Both programs shrank, but neither length isolates weights or payload. The public difference exceeds the current local gap, but transferable net savings are unknown. First because a 30-minute static audit directly discriminates mechanisms without resolving test 108 or running codecs."
+      },
+      {
+        "title": "Instrument persistent mixer update observability",
+        "why": "Unblock: Can synchronized attempted updates and actual weight transitions be observed under known arithmetic? A validated witness would reopen rounding research; absence would keep it parked. Both authenticated traces lack the necessary operands and weight bits, so another archive audit is useless. A source-level instrumentation feasibility check could fit 30 minutes, but acquisition and validation may not. Net contribution unknown. Second because it resolves a genuine measurement deficit without yet establishing compression relevance."
+      },
+      {
+        "title": "Review independent compact extractor accounting",
+        "why": "Challenge: Can non-weight packaging changes explain meaningful extractor reductions independently of predictor changes? The compact fork search lead suggests a competing packaging mechanism worth checking against its parent. Its reported 14,448 B extractor reduction is unverified, excludes compressor accounting and is small against either target gap. A 20-minute primary-source audit could establish a useful alternative baseline or discard it. Third because even a confirmed extractor result would leave net charged savings unknown and would not isolate Brainfreeze's mechanism."
+      }
+    ],
+    "lead": "https://github.com/RileyLeff/cmix-neif-brainfreeze",
+    "relevance": "The search result identifies a candidate implementation fork, not verified release evidence. Check whether release-matched assembly recipes, weight serialization definitions and container boundaries independently identify stored weight regions in both final programs. Joint compression or missing release linkage would prevent exact attribution and change the decision to acquiring a boundary witness.",
+    "control": "Use only the four hash-pinned public programs identified in research/experiments/brainfreeze-weight-charge-reconciliation-files.json and their empty argument records. Compare cmix-neif-2.0 at 93,388,956 B with Brainfreeze v1.0 at 92,377,889 B. Preserve separate compressor and self-extractor reductions of 531,061 B and 480,006 B. Exclude the unresolved 93,388,972 B test 108 parent, the earlier timing build and local packed11 from attribution. Brainfreeze remains pending, not awarded or locally reproduced. Keep packed11, its donor, enwik9 and existing prediction traces untouched.",
+    "test": "1. Spend 4 minutes confirming authorized read-only access, all four recorded hashes and lengths, empty arguments and locally available release-matched source or assembly evidence. No downloads during the audit, builds, program execution, codec phases, full runs or external contact. Use one CPU, at most 8500 MiB RAM, no swap and 5 GB scratch. 2. Spend 8 minutes tracing how each final program obtains its weights, including decoder availability before each relevant prediction. Distinguish physically stored weight-only streams from generated weights, shared compressed streams, executable code, framing and external dependencies. Hypothesis A is that reduced physical weight storage explains most of the public difference; hypothesis B is that other stored content explains at least half. 3. Spend 8 minutes recording exact half-open file offsets in bytes for every independently identifiable weight-only region, including repeated physical copies but never counting an overlapping interval twice. Derive boundaries from stored container metadata or identifiable serialized objects, not estimated tensor sizes or runtime allocations. Record explicit evidence for zero stored copies where applicable. 4. Spend 6 minutes independently deriving each boundary from release-matched assembly order, component lengths and inclusion rules without using the first offsets as inputs. Require agreement to one-byte resolution. Check adjacent non-weight sections as negative controls, reject shifted boundaries by one byte against the independent witness, and verify that framing, padding and unrelated streams are excluded. 5. Spend 4 minutes summing physical weight bytes separately by program and version. Subtract challenger from parent for each program, then sum those signed differences once to obtain W in bytes. Reconcile the remaining signed differences to each program's known reduction and the combined 1,011,067 B without interpreting residuals as payload. Report sensitivity to separately identifiable weight-specific framing as a distinct alternative convention, not additional savings. Preserve the primary weight-only classification and flag any decision reversal.",
+    "budget": 30,
+    "pass": "All four programs have complete independently verified weight inventories, exact byte reconciliation and no unresolved decoder-side information dependency, and W is at least 505,534 B under both accounting conventions. Prioritize investigating whether the demonstrated storage mechanism transfers to packed11. Report W as physical public attribution only, not local savings, prediction improvement or evidence about the tested pair. Separately note whether W reaches the 877,646 B current local gap; even that does not establish transferability or close the conditional 8,843,960 B challenger gap.",
+    "fail": "With equally complete evidence, W is at most 505,533 B under both conventions. Reject majority weight-storage attribution and redirect effort toward identifying the largest independently separable non-weight component rather than optimizing weight storage first. A zero or negative W is stronger contrary evidence. The residual remains unclassified, not demonstrated prediction gain.",
+    "stop": "Stop inconclusively at 30 minutes or any resource limit, missing permission, identity mismatch, missing release linkage, unavailable independent boundary evidence, unresolved causal decoder dependency, inseparable joint compression, incomplete inventory, failed negative control, nonzero reconciliation error or classification reversal under the framing sensitivity check. Name the missing release-specific component map, serialized-length witness or assembly record needed to resume; do not substitute a proxy or repeat a blocked search. Keep test 108 parked unless a manifest supplies both tested hashes, lengths and charged options or a tester correction identifies the discrepant field."
+  },
+  "routing_version": 1,
+  "closed": "2026-12-21T12:56:33.294962+00:00",
+  "workers": [],
+  "planner_attempts": 1,
+  "evidence_bytes": 6124,
+  "result_sha256": "a5b5c2fce35336872012bc526189d75f93ced48047d7c116a6f324681b30493b",
+  "plan_sha256": "f0e959bc57441f90793438111e92532551658f6edced260cba3bd8ddca7240fe",
+  "context_sha256": "371dfb18643ed2fb9d293f7567bbe8538a68b95dd2aa4d9d138718a3868e8a2f",
+  "sources_sha256": "d44709d99e80abdfb94659748efca1d531011bfe63d72914dd4f655491d6342e"
+}
