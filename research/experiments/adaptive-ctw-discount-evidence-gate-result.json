@@ -1,0 +1,41 @@
+{
+  "study": "adaptive-ctw-discount-evidence-gate",
+  "plan_sha256": "e6fadf163168b2d7fe178e1eee6a2e0ac806cc8da06bbd74756f64efc4824144",
+  "baseline": "d17ca3df709ce408be76d61c63c98b00d7b9b27c",
+  "trial": "build/adaptive-ctw-discount-evidence-gate",
+  "verdict": "park",
+  "evidence_level": "comparative",
+  "finding": "Pre-execution priority decision: Adaptive CTW review not run. No negative finding about discounting. The earlier ranking compared paper audits without the tested challenger now in the handoff. On 21 Dec 2026 the enwik9 benchmark and public test report agree on pending Brainfreeze v1.0 at 3,511,503 B compressor plus 88,866,386 B self-extractor, 92,377,889 B total. Not an award or local replay. Our 93,768,588 B donor payload alone exceeds that pair by 1,390,699 B, even if all 6,529,482 B of other costs vanished. Thus keeping the stream intact cannot match it. No such lower bound against the dated target. Packed11 remains 100,298,070 B before options. The cross-system gap does not establish which prediction or storage changes work. Recommendation: prioritize a read-only charged-byte benchmark of Brainfreeze against cmix-neif-2.0. Reconcile the 16 B parent discrepancy or bound its impact, verify which programs actually contain the weights, separate other charges and leave unsupported payload effects unknown. Check resource comparability, no builds or execution. Reopen CTW when this comparison is exhausted or invalidated, or stronger matched continuous text evidence appears.",
+  "evidence": [
+    {
+      "path": "research/experiments/adaptive-ctw-discount-evidence-gate-evidence.md",
+      "bytes": 4044,
+      "sha256": "59ac96989ed985f35a0494cc60a31863ed530b467c0f17999ee4e5c9b054df29"
+    }
+  ],
+  "control_before_options_bytes": 100298070,
+  "retained_payload_bytes": 93768588,
+  "nonpayload_before_options_bytes": 6529482,
+  "pending_reported_bytes": {"compressor": 3511503, "archive": 88866386, "args": 0, "total": 92377889},
+  "scenarios_bytes": [
+    {"basis": "dated_target", "reference": 99420424, "pair_gap": 877646, "payload_minus_reference": -5651836, "minimum_payload_cut": 0},
+    {"basis": "match_pending_pair", "reference": 92377889, "pair_gap": 7920181, "payload_minus_reference": 1390699, "minimum_payload_cut": 1390699},
+    {"basis": "conditional_one_percent_cut", "reference": 91454110, "pair_gap": 8843960, "payload_minus_reference": 2314478, "minimum_payload_cut": 2314478}
+  ],
+  "ctw_review_run": false,
+  "ctw_effect_bytes": null,
+  "measured_savings": null,
+  "challenger_parent_attribution_bytes": null,
+  "codec_runs": 0,
+  "builds": 0,
+  "optional_workers": 0,
+  "parent_usage": null,
+  "resources": {
+    "entry_to_evidence_verification_s": 355,
+    "trial_allocated_bytes": 1863680,
+    "cpus": [0],
+    "memory_limit_mib": 8500,
+    "swap_limit_bytes": 0,
+    "overall_peak_bytes": null
+  }
+}

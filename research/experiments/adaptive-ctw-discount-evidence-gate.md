@@ -19,3 +19,13 @@ One integrator, no workers. Up to 30 minutes including triage; direct public doc
 ## Evidence
 
 The [source checks and byte bound](adaptive-ctw-discount-evidence-gate-evidence.md) reproduce the earlier decision inputs and compare the payload to the complete reported package. The lower bound is positive for the pending submission even without an award margin, but not for the dated target. Both arithmetic paths agree.
+
+## Decision · park (comparative)
+
+Adaptive CTW review **not run**. The retained stream alone exceeds the reported, tested enwik9 pair by **1,390,699 B**. No reduction in nonpayload costs can make this unchanged stream competitive with that pair. A comparison against the challenger's parent can direct work toward storage, prediction or both; the paper audit could at most qualify a later replication. The reported total cannot distinguish these causes. The parent comparison has not started.
+
+This overrides the old selection, not the mechanism. Reconsider CTW if the challenger is invalidated, the comparison is exhausted or a matched continuous text comparison with exact lengths or a reproducible encoder makes replication a stronger choice. No model, window or coding outcome was measured. There is no CTW effect estimate, new package or claimed award.
+
+**Cost and checks.** From entry to evidence verification, 11:59:57–12:05:52 UTC (5 min 55 s, including setup). Six direct documents, no search sweep or optional workers. Checks used `systemd-run --user --quiet --scope -p MemoryMax=8500M -p MemorySwapMax=0 -p CPUQuota=100% taskset -c 0` with the pinned receipt and integer arithmetic above. `du -sB1 build/adaptive-ctw-discount-evidence-gate` reported 1,863,680 B allocated, not a peak. Peak RAM and parent usage unknown. No codec controls apply. The incoming selection predates routing version 1; exclude it from the six-proposal pilot.
+
+**Closeout.** The first planner response used expanded role labels and an unsupported title verb. Both failures reproduced offline with `next_search.validate_routes`. No selection was accepted or archived. Failed-call usage unknown. One manual handoff recovery authorized after diagnosis; original plan, evidence, grade and validation rules unchanged.

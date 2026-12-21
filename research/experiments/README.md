@@ -57,7 +57,7 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Partition tree weighting on text](partition-weighting-text-evidence-gate.md) — [blocked](partition-weighting-text-evidence-gate-result.json). The [Calgary table](partition-weighting-text-evidence-gate-paper.md) reports rounded rates, not exact sizes or a verified continuous stream.
 
-[Adaptive CTW priority check](adaptive-ctw-discount-evidence-gate.md) — preregistered before the paper audit. Does a tested challenger already fit below the local payload alone?
+[Adaptive CTW priority check](adaptive-ctw-discount-evidence-gate.md) — **parked, review not run**. The [tested but pending pair](adaptive-ctw-discount-evidence-gate-evidence.md) is 1,390,699 B smaller than our reused payload alone. No discounting result.
 
 ## What not to repeat without new evidence
 
