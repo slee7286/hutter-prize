@@ -1,8 +1,17 @@
-# Research handoff · 20 December 2026
+# Research handoff · 21 December 2026
 
 **[Current proposal](next.md)** · [Completed plans and search decisions](experiments/archive/README.md) · [How to finish a study](agent-lab.md#finish-the-active-study-not-just-its-last-command)
 
-The [partition weighting review](experiments/partition-weighting-text-evidence-gate.md) is **blocked**. The [Calgary comparison](experiments/partition-weighting-text-evidence-gate-paper.md) shows lower printed rates on 10 of 14 text files and four ties, but neither exact output sizes nor a documented continuous stream. The pair is unchanged. The [rounding test](experiments/persistent-mixer-rounding-witness.md) remains blocked, not disproved. Prioritize a primary literature review of low-memory adaptation to changing text. Look for controlled comparisons with actual compressed sizes or reproducible encoders before implementing a new predictor.
+The [partition weighting review](experiments/partition-weighting-text-evidence-gate.md) is **blocked**, with a comparative signal, not a byte result. The proposed Adaptive CTW review is unstarted. Weigh it against the external comparison below before spending the next cycle. Neither changes the local pair.
+
+## Decision context
+
+- Control: Local [packed11](experiments/packed11-release.json) 100,298,070 B before options, including 93,768,588 B reused donor payload. Only bounded checks, no full round trip or resource qualification.
+- Award: [Table](https://www.hutter1.net/prize/#prev) checked 21 Dec 2026: Ivanov 100,424,672 B. [Rule](https://www.hutter1.net/prize/hrules.htm) and table imply conservative target 99,420,424 B; local gap 877,646 B before options.
+- Challenger: [Mahoney, 19 Dec 2026](https://groups.google.com/g/hutter-prize/c/cgyR49zT6sk) reports Brainfreeze passed testing at 92,377,889 B, open for comment, not an award. If awarded, a 1% cut implies 91,454,110 B, gap 8,843,960 B before options. Even the donor payload exceeds that scenario.
+- Lead: Trace [Brainfreeze v1.0](https://raw.githubusercontent.com/RileyLeff/cmix-neif-brainfreeze/v1.0/README.md) versus [cmix-neif-2.0](https://raw.githubusercontent.com/marwoelk/cmix-neif-2.0/35d1957a5074db802fc134126afc77b76d931761/README.md) read-only. Does a reported 520,781 B smaller weight container explain the reported 1,011,067 B pair gain? Locate each physical charge first. Parent 93,388,956 vs [reported](https://www.mattmahoney.net/dc/text.html) 93,388,972 B needs reconciliation. No inferred payload gain.
+- Blocker: [Mixer rounding](experiments/persistent-mixer-rounding-witness.md) needs synchronized operands and before/after weight bits. More final grids cannot recover them.
+- Counterevidence: [PTW vs KT inside CTS](experiments/partition-weighting-text-evidence-gate-paper.md): 10 lower printed rates, four ties on Calgary texts, but no exact lengths or verified continuity. Require those or a reproducible encoder for a byte test.
 
 ## What we have
 

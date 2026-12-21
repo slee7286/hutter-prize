@@ -157,7 +157,8 @@ class Handoff(unittest.TestCase):
         self.assertEqual(git(remote, "diff", "--name-only", first, second), "research/probe.py")
         (self.lab / "other.md").write_text("not part of the study")
         trial.write_text(trial.read_text() + "Reject at byte 17.\n")
-        (self.lab / "README.md").write_text("Rejected the control.\n")
+        (self.lab / "README.md").write_text("Rejected the control.\n" + self.decision_context())
+        self.result["evidence_level"] = "measured"
         ledger.write_text("[Control](control.md): rejected.\n")
         self.assertEqual(handoff.complete(self.result, lab=self.lab, search=self.search), "trace-state")
         self.assertEqual(git(remote, "rev-parse", "main^"), second)
@@ -540,6 +541,58 @@ class Handoff(unittest.TestCase):
         self.assertNotIn("Result 0.", packet)
         self.assertIn("Result 4.", packet)
         self.assertEqual(len(list(self.archive.glob("*/next.md"))), 6)
+
+    def decision_context(self):
+        return """## Decision context
+
+- Control: Donor only
+- Award: Old threshold
+- Challenger: Pending, not awarded
+- Lead: [Test the smaller container](https://example.org/path)
+- Blocker: Need emitted lengths
+- Counterevidence: Prior reset mismatch
+"""
+
+    def test_decision_context_survives_long_notes_and_repeat_blocks(self):
+        snapshot = "Old news. " * 800 + "\n" + self.decision_context() + "\n## Noise\n" + "x" * 8000
+        (self.lab / "README.md").write_text(snapshot)
+        for i in range(5):
+            self.proposal["study"] = f"new-{i}"
+            grade = dict(self.result, plan_sha256=hashlib.sha256(self.plan.read_bytes()).hexdigest(),
+                         finding=f"Observation {i}. " + "é" * 1990, evidence_level="comparative")
+            if i in (0, 4):
+                grade.update(verdict="blocked", blocked_on="exact-lengths", reopen="Obtain the coder output.")
+            handoff.complete(grade, lab=self.lab, search=self.search)
+            packet = self.search.call_args.args[0]
+            self.assertLess(len(packet.encode()), 10000)
+            self.assertIn(grade["finding"], packet)
+            self.assertIn("Test the smaller container", packet)
+            self.assertIn("Pending, not awarded", packet)
+            self.assertIn("Prior reset mismatch", packet)
+            self.assertNotIn("example.org/path", packet)
+            self.assertEqual("REPEAT BLOCK" in packet, i == 4)
+            if i:
+                self.assertIn(self.proposal["test"], packet)
+        self.assertIn("exact-lengths", packet)
+        self.assertIn("Obtain the coder output.", packet)
+        self.assertIn("comparative", packet)
+        self.assertNotIn("Observation 0.", packet)
+
+    def test_router_checks_evidence_and_missing_fact_before_spending(self):
+        (self.lab / "README.md").write_text(self.decision_context())
+        for extra in ({}, {"evidence_level": "probably"},
+                      {"evidence_level": "none", "verdict": "blocked"},
+                      {"evidence_level": "none", "verdict": "blocked", "blocked_on": "trace"},
+                      {"evidence_level": "none", "blocked_on": "bad key", "reopen": "trace"}):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                handoff.complete(self.result | extra, lab=self.lab, search=self.search)
+        self.search.assert_not_called()
+        self.assertFalse(self.receipt.exists())
+
+    def test_dropping_a_context_slot_is_detected_offline(self):
+        (self.lab / "README.md").write_text(self.decision_context().replace("- Lead:", "- Notes:"))
+        with self.assertRaisesRegex(ValueError, "Lead"):
+            handoff.check(self.lab)
 
     def test_planner_cannot_delegate_or_make_unlimited_attempts(self):
         with patch.object(handoff.subprocess, "run", side_effect=OSError) as run:

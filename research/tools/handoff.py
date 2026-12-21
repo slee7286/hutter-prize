@@ -17,6 +17,8 @@ LAB = ROOT / "research"
 VERDICTS = ("keep", "pass", "reject", "fail", "park", "blocked")
 SLUG = r"[a-z][a-z0-9-]{0,63}"
 FIELDS = ("control", "test", "budget", "pass", "fail", "stop")
+LEVELS = ("none", "mechanism", "comparative", "replication-ready", "measured")
+SLOTS = ("Control", "Award", "Challenger", "Lead", "Blocker", "Counterevidence")
 
 
 def study(plan):
@@ -32,32 +34,79 @@ def text(value):
     return value
 
 
-def validate_result(result, before):
+def validate_result(result, before, *, require_level=False):
     need(isinstance(result, dict) and result.get("verdict") in VERDICTS, "not final")
     need(result.get("plan_sha256") == sha(before), "result for a different plan")
     finding = text(result.get("finding"))
     need(len(finding.encode()) <= 4000, "summarize the finding in 4000 UTF-8 bytes")
+    if require_level or "evidence_level" in result:
+        need(result.get("evidence_level") in LEVELS, "missing or invalid evidence_level")
+        if result["verdict"] == "blocked" or "blocked_on" in result:
+            need(re.fullmatch(SLUG, text(result.get("blocked_on"))), "use a stable missing-fact slug")
+            need(len(text(result.get("reopen")).encode()) <= 320, "limit reopen to 320 bytes")
+
+
+def compact(note):
+    return re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", note).strip()
+
+
+def decision_context(snapshot):
+    """Keep the six planning inputs visible even when the narrative grows long."""
+    sections = re.split(r"(?m)^## Decision context$", snapshot)
+    if len(sections) == 1:
+        return ""  # Historical snapshots and their packet hashes predate this section.
+    need(len(sections) == 2, "duplicate decision context")
+    card = compact(sections[1].partition("\n## ")[0])
+    for slot in SLOTS:
+        rows = re.findall(rf"(?m)^- {slot}: (.+)$", card)
+        need(len(rows) == 1 and rows[0].strip(), f"expected one decision context row: {slot}")
+    need(len(card.encode()) <= 1700, "shorten decision context to 1700 bytes excluding links")
+    return card
+
+
+def grade_label(result):
+    label = result["verdict"]
+    if "evidence_level" in result:
+        if "blocked_on" in result:
+            label += f" [{result['blocked_on']}]"
+        label += f" ({result['evidence_level']})"
+    return label
 
 
 def packet(snapshot, ledger, before, prior, result):
     """Limit recurring context, not the on-disk record or latest finding."""
 
     def excerpt(note, size):
-        compact = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", note)
-        raw = compact.strip().encode()
+        raw = compact(note).encode()
         if len(raw) <= size:
             return raw.decode()
         return raw[: size - 3].decode(errors="ignore") + "..."
 
     negatives = ledger.partition("## What not to repeat without new evidence")[2]
     plan = before.decode().partition("## Why this task")[0]
+    card = decision_context(snapshot)
+    grade = grade_label(result) + ": " + result["finding"]
+    if card:
+        # Don't use most of the allowance repeating the predecessor's finding.
+        title, _, goal = plan.partition("## One bounded goal")
+        control, _, method = goal.partition("**Test:**")
+        plan = excerpt(title.partition("\n")[0], 180) + "\n" + excerpt(control, 600)
+        if method:
+            plan += "\nTest: " + excerpt(method, 850)
+    if "blocked_on" in result and "evidence_level" in result:
+        fact = result["blocked_on"]
+        grade += "\nReopen: " + result["reopen"]
+        if result["verdict"] == "blocked" and any(
+            g.partition(": ")[2].startswith(f"blocked [{fact}] ") for g in prior
+        ):
+            grade += f"\nREPEAT BLOCK: {fact}. Require a new source or instrument; otherwise park."
     return "\n\n".join(
         [
-            excerpt(snapshot, 1700),
+            card or excerpt(snapshot, 1700),
             "Previous tests: " + excerpt(negatives or ledger, 1050),
             "Recent grades:\n" + "\n".join(excerpt(g, 250) for g in prior[-3:]),
-            "Outgoing plan: " + excerpt(plan, 2250),
-            "New grade: " + result["verdict"] + ": " + result["finding"],
+            "Outgoing plan: " + excerpt(plan, 1650 if "evidence_level" in result else 2250),
+            "New grade: " + grade,
         ]
     )
 
@@ -172,7 +221,7 @@ def history(lab, current, *, resuming=False):
         result, decision = read_archive(archive / name)
         need(entry(name, result, decision) in index, "inconsistent archive index")
         expected = decision["proposal"]["study"]
-        grades.append(f"{name}: {result['verdict']} — {result['finding']}")
+        grades.append(f"{name}: {grade_label(result)} — {result['finding']}")
     if resuming and names and names[-1] == current:
         grades.pop()  # The indexed grade was not part of its own search context.
     else:
@@ -181,6 +230,7 @@ def history(lab, current, *, resuming=False):
 
 
 def check(lab=LAB):
+    decision_context(local(lab / "README.md").read_text())
     name = study(local(lab / "next.md").read_bytes())
     result = local(lab / "experiments" / f"{name}-result.json")
     need(not result.exists(), f"{name}: unclosed result; run make finish")
@@ -248,12 +298,14 @@ def advance(lab, staging, result, search):
     prior = history(lab, name, resuming=True)
     index = archive / "README.md"
     previous_index = index.read_bytes()
+    snapshot = local(lab / "README.md").read_text()
+    require_level = bool(decision_context(snapshot))
     replay = saved.exists()
     if replay:
         _, decision = read_archive(saved)
         need((saved / "next.md").read_bytes() == before, "archive collision")
     if result is not None:
-        validate_result(result, before)
+        validate_result(result, before, require_level=require_level)
         if not receipt.exists():
             candidate = staging / "result.json"
             candidate.write_bytes(encode(result))
@@ -263,8 +315,7 @@ def advance(lab, staging, result, search):
     recorded = json.loads(raw)
     need(result is None or result == recorded, "different result already saved")
     result = recorded
-    validate_result(result, before)
-    snapshot = local(lab / "README.md").read_text()
+    validate_result(result, before, require_level=require_level)
     ledger = local(experiments / "README.md").read_text()
     context = packet(snapshot, ledger, before, prior, result)
     inputs = {

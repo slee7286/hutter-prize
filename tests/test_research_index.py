@@ -4,6 +4,7 @@ import re
 import unittest
 
 from research.tools.dictionary_repair import receipt
+from research.tools.handoff import decision_context
 from research.tools.research_status import TARGET
 from research.tools.weight_integration import ROOT
 
@@ -38,6 +39,7 @@ class ResearchIndex(unittest.TestCase):
 
     def test_handoff_names_the_measured_pair_and_gap(self):
         handoff = (RESEARCH / "README.md").read_text()
+        self.assertTrue(decision_context(handoff))
         release = receipt("packed11-release")["checks"]
         for value in (release["total"], release["total"] - TARGET, TARGET):
             self.assertIn(f"{value:,}", handoff)
