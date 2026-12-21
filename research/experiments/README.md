@@ -61,6 +61,8 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Brainfreeze vs cmix-neif-2.0](brainfreeze-weight-charge-reconciliation.md) — **blocked at test identity**. [Public files](brainfreeze-weight-charge-reconciliation-files.json) differ by 1,011,067 B. The [later parent test](brainfreeze-weight-charge-reconciliation-evidence.md) is 16 B higher without a breakdown. No weight or prediction attribution.
 
+[Public weight inventory](brainfreeze-physical-weight-ledger.md) — preregistered static diagnostic. Do stored weights explain most of the difference in the four public programs alone?
+
 ## What not to repeat without new evidence
 
 | Hypothesis | Outcome | What would change the decision? |
