@@ -2,6 +2,10 @@
 
 Start with [the current result and next decision](research/README.md). The lab has a measured `fx2-cmix-T` rebuild with a **reused** compressed corpus stream, not a verified new enwik9 score. [Experiment history](research/experiments/README.md) separates package changes, failed ideas, compatibility repairs and historical replays.
 
+## One prompt per decision
+
+Run `make prompt` once and send its output to the agent whenever you want another [autonomous cycle](research/agent-lab.md#one-autonomous-cycle). The same message works after the plan changes. `make cycle` reads local state and tells the agent whether to recover, resume or evaluate the proposal. Neither command launches work, spends on search or changes files. The agent does the research; there is no unattended loop. A justified decision to park a stale plan and replace it counts as one cycle.
+
 ## Offline first
 
 From the repository root on Linux with Python 3.11+ and Make:

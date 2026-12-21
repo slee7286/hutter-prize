@@ -198,10 +198,14 @@ def read_archive(folder):
     return result, decision
 
 
+def indexed_names(index):
+    return re.findall(rf"\]\(({SLUG})/next.md\)", index)
+
+
 def history(lab, current, *, resuming=False):
     archive = local(lab / "experiments/archive")
     index = local(archive / "README.md").read_text()
-    names = re.findall(rf"\]\(({SLUG})/next.md\)", index)
+    names = indexed_names(index)
     folders = {p.name for p in archive.iterdir() if p.is_dir()}
     if resuming and current in folders and current not in names:
         folders.remove(current)

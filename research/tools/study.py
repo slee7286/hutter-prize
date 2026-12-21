@@ -36,6 +36,73 @@ def preflight(expected=None, *, lab=handoff.LAB):
     return report
 
 
+def routing_note(archive, predecessors, plan):
+    """Bind the proposal to its issuing decision, not a mutable count of prompts."""
+    if not predecessors:
+        return ""
+    result, decision = handoff.read_archive(archive / predecessors[-1])
+    need(plan == handoff.render(result, decision["proposal"]), "not the exact successor; stop")
+    if decision.get("routing_version") != 1:
+        return ""
+    number = 1 + sum(handoff.read_archive(archive / name)[1].get("routing_version") == 1
+                     for name in predecessors[:-1])
+    if number > 6:
+        return ""
+    task = "compare with the preceding six at close" if number == 6 else "record decision and cost"
+    return f"\nRouting pilot {number}/6: {task}."
+
+
+def cycle(lab=handoff.LAB):
+    """Inspect local state only. Recovery takes precedence over new authorization."""
+    from . import checkpoint
+
+    root = lab.parent
+    studies = lab / "experiments"
+    archive = studies / "archive"
+    with checkpoint.locked(root) as pending:
+        head = checkpoint.git(root, "rev-parse", "HEAD")
+        if pending.exists():
+            need(handoff.local(pending).read_text().strip() == head, "pending push is not HEAD")
+            return "RECOVER push only: review HEAD, then python3 -m research.tools.checkpoint retry. Verify and stop."
+        need(checkpoint.git(root, "rev-parse", "origin/main") == head,
+             "local origin/main differs from HEAD; check the remote and reconcile first")
+        plan = handoff.local(lab / "next.md").read_bytes()
+        name = handoff.study(plan)
+        token = f"{name}:{sha(plan)}"
+        names = handoff.indexed_names(handoff.local(archive / "README.md").read_text())
+        if not checkpoint.head_matches(root, checkpoint.PLAN, plan):
+            need(names, "uncommitted plan edit; stop")
+            previous = handoff.local(archive / names[-1] / "next.md").read_bytes()
+            need(checkpoint.head_matches(root, checkpoint.PLAN, previous), "unexpected plan edit; stop")
+            old = f"{names[-1]}:{sha(previous)}"
+            verify(old, lab=lab)
+            return (f"RECOVER rollover only: review, then python3 -m research.tools.checkpoint close {old}. "
+                    "No search or measurements. Verify and stop.")
+        # An interrupted rollover may already have indexed this plan's own grade.
+        predecessors = names[:-1] if names and names[-1] == name else names
+        note = routing_note(archive, predecessors, plan)
+        receipt = handoff.local(studies / f"{name}-result.json")
+        if receipt.exists():
+            handoff.history(lab, name, resuming=True)
+            card = handoff.decision_context(handoff.local(lab / "README.md").read_text())
+            handoff.validate_result(json.loads(receipt.read_bytes()), plan, require_level=bool(card))
+            return (f"RECOVER grade only: {token}\nReview evidence, saved decision and attempt cap. "
+                    "Use make finish once if eligible. Never remeasure. Verify and stop.")
+        active(token, lab=lab)
+        trial = handoff.local(studies / f"{name}.md")
+        if trial.exists():
+            need(token in trial.read_text(), "existing trial has a different or missing key")
+            action = "RESUME: inspect registration, receipts, job state and remaining budget. No restart or redesign."
+        else:
+            need(not checkpoint.git(root, "ls-files", "--", str(trial.relative_to(root))),
+                 "tracked trial missing; reconcile first")
+            action = ("TRIAGE: compare Advance, Unblock and Challenge. Use the most decisive feasible mode. "
+                      "Honor this plan or document why to park it unrun; never substitute a different trial.")
+        return (f"{action}{note}\nKEY: {token}\nFollow research/agent-lab.md. Verify live origin/main, "
+                "run keyed preflight, register before measuring and checkpoint each milestone. "
+                "Close and verify only this key. Leave the successor unstarted.")
+
+
 def goal(lab=handoff.LAB):
     # Never interpolate body text or search results into a slash command.
     token = active(lab=lab)
@@ -70,6 +137,8 @@ def verify(token, *, lab=handoff.LAB):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
+    commands.add_parser("prompt")
+    commands.add_parser("cycle")
     commands.add_parser("goal")
     start = commands.add_parser("preflight")
     start.add_argument("plan", nargs="?")
@@ -77,7 +146,14 @@ if __name__ == "__main__":
     commands.add_parser("verify").add_argument("plan")
     args = parser.parse_args()
     try:
-        if args.action == "goal":
+        if args.action == "prompt":
+            print(f"Run one autonomous research cycle in {handoff.LAB.parent}. "
+                  "Start with make cycle and follow research/agent-lab.md. Recover unfinished work first; "
+                  "otherwise choose and complete the highest-value decision. Commit, push and verify. "
+                  "Leave the next proposal unstarted.")
+        elif args.action == "cycle":
+            print(cycle())
+        elif args.action == "goal":
             print(goal())
         elif args.action == "verify":
             print(verify(args.plan))

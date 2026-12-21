@@ -1,5 +1,5 @@
 .DELETE_ON_ERROR:
-.PHONY: status check preflight goal finish baseline corpus
+.PHONY: status check preflight prompt cycle goal finish baseline corpus
 status:
 	@python3 -m research.tools.research_status
 	@python3 -m research.tools.handoff check
@@ -9,6 +9,9 @@ check: status
 
 preflight: check
 	@python3 -m research.tools.study preflight
+
+prompt cycle:
+	@python3 -m research.tools.study $@
 
 goal:
 	@python3 -m research.tools.study goal

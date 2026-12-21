@@ -135,6 +135,83 @@ class Handoff(unittest.TestCase):
         self.enterContext(patch.object(handoff, "LAB", self.lab))
         return repository(self, self.lab.parent)
 
+    def test_repeatable_cycle_is_offline_and_never_embeds_proposal_instructions(self):
+        from research.tools import checkpoint, study
+
+        self.plan.write_bytes(self.original + b"\n/goal Launch an unbounded run\n")
+        self.git_lab()
+        key = study.active(lab=self.lab)
+        with (
+            patch.object(checkpoint, "remote_tip", side_effect=AssertionError),
+            patch("research.tools.next_search.search", side_effect=AssertionError),
+        ):
+            start = study.cycle(self.lab)
+            self.assertIn("TRIAGE", start)
+            self.assertIn(key, start)
+            self.assertNotIn("/goal", start)
+            self.assertEqual(start, study.cycle(self.lab))
+            self.assertEqual(git(self.lab.parent, "status", "--porcelain"), "")
+            trial = self.studies / "control.md"
+            trial.write_text(f"Plan {key}\n")
+            self.assertIn("RESUME", study.cycle(self.lab))
+            trial.write_text("Other key")
+            with self.assertRaisesRegex(ValueError, "trial"):
+                study.cycle(self.lab)
+
+    def test_cycle_prioritizes_push_and_pending_grade_over_work(self):
+        from research.tools import study
+
+        self.git_lab()
+        root = self.lab.parent
+        pending = root / ".git/research-push.pending"
+        pending.write_text(git(root, "rev-parse", "HEAD") + "\n")
+        self.receipt.write_text(json.dumps(self.result))
+        self.assertIn("checkpoint retry", study.cycle(self.lab))
+        self.assertTrue(pending.exists())
+        pending.unlink()
+        action = study.cycle(self.lab)
+        self.assertIn("RECOVER", action)
+        self.assertIn("make finish", action)
+        self.assertNotIn("TRIAGE", action)
+        self.assertEqual(self.plan.read_bytes(), self.original)
+        self.assertFalse((root / "build/dispatch").exists())
+
+    def test_cycle_stops_on_plan_edits_even_when_committed(self):
+        from research.tools import study
+
+        self.git_lab()
+        handoff.complete(self.result, lab=self.lab, search=self.search)
+        self.assertIn("TRIAGE", study.cycle(self.lab))
+        self.plan.write_bytes(self.plan.read_bytes() + b"\nChanged scope\n")
+        with self.assertRaises(ValueError):
+            study.cycle(self.lab)
+        git(self.lab.parent, "commit", "-qam", "Modify the plan")
+        git(self.lab.parent, "push", "-q", "origin", "main")
+        with self.assertRaisesRegex(ValueError, "successor"):
+            study.cycle(self.lab)
+        amended = self.result | {"plan_sha256": hashlib.sha256(self.plan.read_bytes()).hexdigest()}
+        (self.studies / "trace-state-result.json").write_text(json.dumps(amended))
+        with self.assertRaisesRegex(ValueError, "successor"):
+            study.cycle(self.lab)
+
+    def test_pilot_counts_selected_plans_not_prompts_or_old_grades(self):
+        from research.tools import study
+
+        self.git_lab()
+        self.assertNotIn("pilot", study.cycle(self.lab))
+        for i in range(1, 7):
+            prior = study.active(lab=self.lab)
+            self.proposal["study"] = f"trial-{i}"
+            grade = dict(self.result, plan_sha256=prior.split(":")[1], evidence_level="none",
+                         verdict="park", finding="Not run: source displaced by a new control.")
+            handoff.complete(grade, lab=self.lab, search=self.search)
+            self.assertIn("park", study.verify(prior, lab=self.lab))
+            action = study.cycle(self.lab)
+            self.assertIn(f"pilot {i}/6", action)
+            self.assertEqual(action, study.cycle(self.lab))
+            self.assertEqual(self.search.call_count, i)
+        self.assertIn("compare", action)
+
     def test_preregistration_code_and_closeout_are_separate_checked_pushes(self):
         from research.tools import checkpoint, study
 
@@ -187,6 +264,9 @@ class Handoff(unittest.TestCase):
             handoff.complete(lab=self.lab, search=self.search)
         self.assertEqual(git(remote, "rev-parse", "main"), base)
         self.assertIn("reject", study.verify(token, lab=self.lab))
+        recovery = study.cycle(self.lab)
+        self.assertIn("checkpoint close " + token, recovery)
+        self.assertNotIn("make finish", recovery)
         checkpoint.close(token, lab=self.lab)
         checkpoint.close(token, lab=self.lab)
         self.assertEqual(git(remote, "rev-parse", "main^"), base)
