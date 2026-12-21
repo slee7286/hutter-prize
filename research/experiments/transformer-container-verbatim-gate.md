@@ -15,3 +15,48 @@
 **Forecast and decision.** Exactly one corresponding hit per program and no cross-release hits would imply 520,781 B less per file, 1,041,562 B gross across the pair. Parent minus entrant totals of 531,061 B and 480,006 B would leave +10,280 B and −40,775 B respectively outside these containers. Reconcile each program and total independently. Pass advances a separate decoder-use and transfer assessment; fail requires packing evidence before considering transformations. Neither branch identifies payload, all weights, test 108, runtime use or local savings.
 
 **Limits.** One integrator, no workers. Offline, static, read-only inputs in `build/brainfreeze-weight-charge-reconciliation/`; preflight and scratch under `build/transformer-container-verbatim-gate/`. One CPU (`taskset -c 0`, 100% quota), 8,500 MiB memory, no swap, 5 GB extra disk. Up to 20 minutes: 4 retrieval, 3 controls, 7 primary search, 4 verification, 2 accounting. No builds, codec runs, submitted program execution, network retrieval, contact or publication of binaries. No corpus, trace or packed11 access. Git checkpoints and post-grade planning separate.
+
+## Measurements
+
+The [span receipt](transformer-container-verbatim-gate-spans.json) records the inputs, full references, controls, both searches' agreed offsets and separate charges. `p` is cmix-neif-2.0; `e` is Brainfreeze v1.0. `stat -c %s` and `sha256sum` agreed with Python sizes and digests and the frozen receipt for all four programs and both empty `.args` files.
+
+**Reference selection.** Neither object was available separately in the local Git store (`git --no-lazy-fetch cat-file --batch-check`). In each `.comp` the first exact Git identity occurred with 12 trailing bytes. For length `L` and trailer `t` in ascending order, hash the last `L` bytes before `t` with SHA-1 over `b"blob " + str(L).encode() + b"\0"` followed by the bytes. Confirm with `git hash-object --stdin` and `git hash-object --no-filters` on the saved copy. The expected identities came from the pinned trees, not the programs. This selected for compressor presence, **not** for one copy. Neither self-extractor supplied reference bytes or offsets.
+
+**Controls.** For each complete reference `b`, use prefix `b'\xff\x00\n'`. With one copy both searches found start 3. With two separated by `b'!?'` they found 3 and `5 + len(b)`. Flipping bit 0 of the first byte or dropping the final byte of the single copy gave no hits. Both methods passed all eight fixtures. [Small tests](../../tests/test_container_spans.py) cover overlaps and disagreement separately.
+
+**Search.** The [search helper](../tools/container_spans.py) scanned for both objects in each file, allowing overlapping starts. The independent pass read files in reverse order and tested whole slices at every literal suffix occurrence without using primary offsets. Each method made eight comparisons. All four corresponding hits agreed, no opposite-release hits appeared, and there were no overlapping charges. `cmp` against the saved reference and `git hash-object --stdin` confirmed every span.
+
+| Program | Whole file (B) | Zero-based span [start, end) | Container (B) | All other bytes |
+|---|---:|---:|---:|---:|
+| p.comp | 4,042,564 | [297923, 4042552) | 3,744,629 | 297,935 |
+| p.arch | 89,346,392 | [183885, 3928514) | 3,744,629 | 85,601,763 |
+| e.comp | 3,511,503 | [287643, 3511491) | 3,223,848 | 287,655 |
+| e.arch | 88,866,386 | [174535, 3398383) | 3,223,848 | 85,642,538 |
+
+The parent pair is 7,489,258 + 85,899,698 = 93,388,956 B. Brainfreeze is 6,447,696 + 85,930,193 = 92,377,889 B. Subtracting entrant from parent gives 520,781 + 10,280 = 531,061 B for the compressor and 520,781 − 40,775 = 480,006 B for the self-extractor. In the latter, the prefix shrank by 9,350 B and the suffix grew by 50,125 B. The suffix is not an identified payload.
+
+### Reproduction with the pinned cache
+
+Retain `p.c5`, `e.c5`, `primary.json`, `verification.json` and `accounting.json` in ignored trial scratch only. After authenticating both references as above, the following checks the spans and charges from the repository root with `python3 -B`:
+
+```python
+import json, subprocess
+from pathlib import Path
+from research.tools.container_spans import direct, verified_bytes
+
+trial = Path('build/transformer-container-verbatim-gate')
+inputs = Path('build/brainfreeze-weight-charge-reconciliation')
+receipt = json.loads(Path('research/experiments/transformer-container-verbatim-gate-spans.json').read_text())
+blobs = {k: (trial / (k + '.c5')).read_bytes() for k in ('p', 'e')}
+for name, row in receipt['search'].items():
+    data = (inputs / name).read_bytes()
+    hits = {k: direct(data, b) for k, b in blobs.items()}
+    assert verified_bytes(data, blobs, hits) == receipt['charged_bytes'][name]['container']
+    assert json.loads(json.dumps(hits)) == row['agreed_spans']
+    for k, spans in hits.items():
+        for start, end in spans:
+            part = data[start:end]
+            subprocess.run(['cmp', '-', trial / (k + '.c5')], input=part, check=True)
+            oid = subprocess.check_output(['git', 'hash-object', '--stdin'], input=part)
+            assert oid.decode().strip() == receipt['references'][k]['git_blob']
+```

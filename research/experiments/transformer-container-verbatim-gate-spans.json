@@ -1,0 +1,200 @@
+{
+  "study": "transformer-container-verbatim-gate",
+  "scope": "Complete .c5 files including their own framing. Static public releases only. All ranges in bytes, zero-based and half-open. p = cmix-neif-2.0; e = Brainfreeze v1.0.",
+  "sha256": {
+    "build/brainfreeze-weight-charge-reconciliation/ptree.json": "23adfc0c07180acd290500568151c71c5fa5a840b947512ecdea6bd830058516",
+    "build/brainfreeze-weight-charge-reconciliation/etree.json": "13d59ee8c31a104c3f5cc52bb6b17d63efee1792dc4fc86390dba6fbb5ec5279",
+    "research/experiments/brainfreeze-weight-charge-reconciliation-files.json": "d4336ebd7ddc7089e7b0aaf5ee1ba22cfed5912e1aa0e1e7fa13f6917a961963",
+    "research/experiments/brainfreeze-physical-weight-ledger-evidence.md": "ab88dbf438a9fac3bf4e38bde2e2aeaff5d5ed75a3a9cb01a5b540151cfdb164",
+    "research/tools/container_spans.py": "8cb0ae0572b7eb97da35b3fa7717410a5d0c4a61beed74145382f2c33da77dc4",
+    "tests/test_container_spans.py": "39b9ea1503b162fb179271219ee9a3efd3b46e4b6ac9ba05b90142b446f7cb95"
+  },
+  "asset": "weights-poc8m_w2048_tf2t3_pruned_v5k_np2.c5",
+  "references": {
+    "p": {
+      "commit": "35d1957a5074db802fc134126afc77b76d931761",
+      "bytes": 3744629,
+      "git_blob": "88048ac847cb69aef3874c3a4f50bb28ddd72701",
+      "sha256": "729694cba4969b7d833686ed3f597ff04d3b226da849d5f8004ec020a0ed9563",
+      "compressor_trailing_bytes": 12,
+      "args_bytes": 0
+    },
+    "e": {
+      "commit": "dd24b26ba10332d250e56eb5234a1ffb2b9bf900",
+      "bytes": 3223848,
+      "git_blob": "c2a250118a510b8d4b7ed97af17f70b4d10cdd81",
+      "sha256": "06e64067bbbf113f0c4b547074ed54b9373f228bb62f6a73b603cbeac83a5508",
+      "compressor_trailing_bytes": 12,
+      "args_bytes": 0
+    }
+  },
+  "retrieval": "No standalone local Git objects. Complete references taken from the pinned compressors by matching the independently recorded Git blob IDs. Self-extractors not used for retrieval.",
+  "fixture_starts": {
+    "p": {
+      "one": [
+        3
+      ],
+      "two": [
+        3,
+        3744634
+      ],
+      "first_byte_bit_flip": [],
+      "last_byte_truncated": []
+    },
+    "e": {
+      "one": [
+        3
+      ],
+      "two": [
+        3,
+        3223853
+      ],
+      "first_byte_bit_flip": [],
+      "last_byte_truncated": []
+    }
+  },
+  "methods": [
+    "direct: overlapping bytes.find of the whole object",
+    "by_suffix: overlapping literal 32-byte suffix lookahead then full slice equality"
+  ],
+  "search": {
+    "p.comp": {
+      "file_sha256": "976bf2d309707ab555e0c92720da5508ff0e5e6b846fc7082234262b06767f82",
+      "agreed_spans": {
+        "p": [
+          [
+            297923,
+            4042552
+          ]
+        ],
+        "e": []
+      },
+      "cmp_and_git_blob_match": true
+    },
+    "p.arch": {
+      "file_sha256": "88dd7087404122d010261e6855afd88875d34dde1f0539377d3e832fc0f6b3fd",
+      "agreed_spans": {
+        "p": [
+          [
+            183885,
+            3928514
+          ]
+        ],
+        "e": []
+      },
+      "cmp_and_git_blob_match": true
+    },
+    "e.comp": {
+      "file_sha256": "8f131584ada52e09e65375004ac5f8b14ffc25232ece9054e61ab8ffef2e1131",
+      "agreed_spans": {
+        "p": [],
+        "e": [
+          [
+            287643,
+            3511491
+          ]
+        ]
+      },
+      "cmp_and_git_blob_match": true
+    },
+    "e.arch": {
+      "file_sha256": "93074c96f6515808d5fc5785f39c6276449576ebff34fe558a6af0b604d823d0",
+      "agreed_spans": {
+        "p": [],
+        "e": [
+          [
+            174535,
+            3398383
+          ]
+        ]
+      },
+      "cmp_and_git_blob_match": true
+    }
+  },
+  "comparisons_per_method": 8,
+  "full_matches_per_method": 4,
+  "charged_bytes": {
+    "e.arch": {
+      "total": 88866386,
+      "before": 174535,
+      "container": 3223848,
+      "after": 85468003,
+      "other": 85642538
+    },
+    "e.comp": {
+      "total": 3511503,
+      "before": 287643,
+      "container": 3223848,
+      "after": 12,
+      "other": 287655
+    },
+    "p.arch": {
+      "total": 89346392,
+      "before": 183885,
+      "container": 3744629,
+      "after": 85417878,
+      "other": 85601763
+    },
+    "p.comp": {
+      "total": 4042564,
+      "before": 297923,
+      "container": 3744629,
+      "after": 12,
+      "other": 297935
+    },
+    "p.pair": {
+      "total": 93388956,
+      "before": 481808,
+      "container": 7489258,
+      "after": 85417890,
+      "other": 85899698
+    },
+    "e.pair": {
+      "total": 92377889,
+      "before": 462178,
+      "container": 6447696,
+      "after": 85468015,
+      "other": 85930193
+    }
+  },
+  "parent_minus_entrant_bytes": {
+    "comp": {
+      "total": 531061,
+      "before": 10280,
+      "container": 520781,
+      "after": 0,
+      "other": 10280
+    },
+    "arch": {
+      "total": 480006,
+      "before": 9350,
+      "container": 520781,
+      "after": -50125,
+      "other": -40775
+    },
+    "pair": {
+      "total": 1011067,
+      "before": 19630,
+      "container": 1041562,
+      "after": -50125,
+      "other": -30495
+    }
+  },
+  "observed_processes": {
+    "primary": {
+      "at": "2026-12-21T13:16:43.762879+00:00",
+      "wall_s": 0.249467,
+      "maxrss_kib": 118984
+    },
+    "verification": {
+      "at": "2026-12-21T13:17:00.268145+00:00",
+      "wall_s": 3.238165,
+      "maxrss_kib": 125540
+    },
+    "accounting": {
+      "at": "2026-12-21T13:17:16.109073+00:00",
+      "wall_s": 0.0098,
+      "maxrss_kib": 28536
+    }
+  }
+}
