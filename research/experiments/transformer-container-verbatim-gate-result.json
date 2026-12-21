@@ -1,0 +1,45 @@
+{
+  "study": "transformer-container-verbatim-gate",
+  "plan_sha256": "9a38f9fc5bdacfdb7bcb3907ac5fa946a1e07a41feb6b102c127022ad0fd9300",
+  "baseline": "8d3be1f8ea5245da4583b04f2ab1e2b6c0fc392d",
+  "trial": "build/transformer-container-verbatim-gate",
+  "verdict": "pass",
+  "evidence_level": "measured",
+  "finding": "Two full-byte search methods agreed: each public compressor and self-extractor contains exactly one complete .c5 from its own release, none from the other. References came from the cached compressors using previously pinned Git blob IDs, so compressor presence was selected, not multiplicity or self-extractor placement. Compared with cmix-neif-2.0, Brainfreeze v1.0 stores 520,781 B less per copy including framing, 1,041,562 B less across the pair. The rest shrank 10,280 B in the compressor and grew 40,775 B in the self-extractor, leaving 1,011,067 B net reduction. This rules out a missing copy, not an unused copy or offsetting payload and packing changes. No attribution to all weights, prediction, test 108 or packed11. Recommendation: assess how each standalone program obtains the model before prediction. The previous cache lacks full assembly and runner sources; a static review would need permission for bounded read-only retrieval at both revisions in research/experiments/transformer-container-verbatim-gate-spans.json. Check build_and_construct_comp.sh, src/runner.cpp, src/tf1/weights_io_compressed.cpp and the initialization path against pinned trees. Distinguish source dependencies from runtime proof. Brainfreeze's two containers already exceed both local model copies in size, so do not assume a literal transplant saves bytes.",
+  "evidence": [
+    {
+      "path": "research/experiments/transformer-container-verbatim-gate-spans.json",
+      "bytes": 5438,
+      "sha256": "bfcc8546a6485d18e82d5e49964fab9d3254b046f3fb6489c6262ca725d7c8e9"
+    }
+  ],
+  "verified_programs": 4,
+  "verified_empty_argument_files": 2,
+  "full_size_controls_per_method": 8,
+  "release_matched_hits": 4,
+  "opposite_release_hits": 0,
+  "overlapping_charges": 0,
+  "parent_minus_entrant_bytes": {
+    "compressor": {"container": 520781, "other": 10280, "total": 531061},
+    "self_extractor": {"container": 520781, "other": -40775, "total": 480006},
+    "pair": {"container": 1041562, "other": -30495, "total": 1011067}
+  },
+  "all_weight_delta_bytes": null,
+  "payload_delta_bytes": null,
+  "measured_local_pair_saving_bytes": null,
+  "runtime_use": null,
+  "codec_runs": 0,
+  "builds": 0,
+  "optional_workers": 0,
+  "parent_usage": null,
+  "routing_pilot": {"cycle": 3, "override": false, "decisions_resolved": 1, "repeated_block": false, "verification_failures": 0},
+  "resources": {
+    "entry_to_accounting_s": 297,
+    "phase_seconds_approx": {"retrieval": 11, "controls": 102, "primary": 22, "verification": 17, "accounting": 16},
+    "cpus": [0],
+    "memory_limit_mib": 8500,
+    "swap_limit_bytes": 0,
+    "max_recorded_search_process_rss_kib": 125540,
+    "sampled_trial_allocated_bytes": 6995968
+  }
+}

@@ -60,3 +60,11 @@ for name, row in receipt['search'].items():
             oid = subprocess.check_output(['git', 'hash-object', '--stdin'], input=part)
             assert oid.decode().strip() == receipt['references'][k]['git_blob']
 ```
+
+## Decision · pass (measured)
+
+The forecast held exactly. The two serialized transformer copies, including framing, shrank by **1,041,562 B**. Everything outside them grew by **30,495 B**, leaving **1,011,067 B** less in the public pair. Neither release omitted a copy or packed it only in transformed form. A missing, additional or opposite-release full match on these same inputs would overturn the finding; disagreement between methods would suspend it.
+
+This is a physical partition, not a controlled change of predictor. An embedded file could be unused, and changes in packing, code and payload could offset one another. We did not isolate all weights, measure prediction, identify the test 108 files or qualify a local saving. Advance only to a separate assessment of how each standalone program obtains the model before prediction. Presence does not mean either copy is removable.
+
+**Routing pilot 3/6.** One decision resolved, no override, repeated blocker or failed verification. From lab entry to accounting: 4.95 minutes (13:12:19–13:17:16 UTC); the five steps took about 11, 102, 22, 17 and 16 seconds respectively, including helper development and checks. CPU 0, 100% quota, 8,500 MiB ceiling, swap disabled. Largest recorded search-process RSS 125,540 KiB; trial disk allocation sampled at 6,995,968 B, not a peak. No builds, codec phases, optional workers or new source downloads. Parent usage and eventual local net savings unknown. Post-grade planner usage is separate in the archived decision.

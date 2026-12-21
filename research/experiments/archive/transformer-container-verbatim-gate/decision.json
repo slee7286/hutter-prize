@@ -1,0 +1,60 @@
+{
+  "model": "gpt-6.3-astra",
+  "usage": {
+    "input": 8875,
+    "output": 1369,
+    "total": 10244,
+    "cache_read": 4077,
+    "cache_write": 0
+  },
+  "queries": [
+    {
+      "query": "github Brainfreeze Hutter prize compressor transformer weights source Brainfreeze v1.0",
+      "urls": [
+        "https://github.com/RileyLeff/cmix-neif-brainfreeze",
+        "https://github.com/astOwOlfo/fx2-cmix-transformer-v1/blob/main/writeup.md"
+      ]
+    },
+    {
+      "query": "cmix-neif-2.0 github Hutter Prize self extractor model weights decompression runner",
+      "urls": [
+        "https://github.com/marwoelk/cmix-neif-2.0",
+        "https://github.com/thomas-lanning/cmix-neif-2.0"
+      ]
+    }
+  ],
+  "proposal": {
+    "study": "brainfreeze-model-dependency-gate",
+    "ranked": [
+      {
+        "title": "Review release-pinned model initialization paths",
+        "why": "Advance: Does each standalone program depend on its own embedded transformer container before prediction? The measured duplication establishes storage, not use. A verified dependency would redirect research toward reducing the encoded model while preserving causal initialization; an independent initialization path would justify investigating redundant storage. The public pair saved 1,041,562 B in containers, but its replacement containers still exceed both local copies by 641,140 B. Local net upside is unknown. First because a bounded 30-minute source audit can distinguish mechanisms without running codecs, conditional on authorized source access."
+      },
+      {
+        "title": "Instrument independent packed stream boundaries",
+        "why": "Unblock: Can an independent packing manifest establish the BITLSTM stream boundaries needed for charged-byte attribution? An authenticated producer-side offset and length record would reopen component accounting; its absence keeps that route parked. The previous physical ledger could not isolate those streams, and transformer matches do not resolve them. Net contribution is unknown. Second because a 20-minute manifest feasibility check could restore a missing comparator but would not establish whether the live transformer mechanism transfers."
+      },
+      {
+        "title": "Bound donor payload reduction requirements",
+        "why": "Challenge: Is model storage the right priority against a payload-first baseline? The reused donor alone exceeds pending Brainfreeze by 1,390,699 B, so eliminating every other local charge would still lose that comparison. A conditional break-even ledger could redirect effort toward causal prediction if the challenger becomes the benchmark, while the current award leaves a much smaller 877,646 B gap before options. Allow 5 minutes; achievable payload savings remain unknown. Third because the arithmetic already discriminates the pending scenario and supplies no new evidence of a working payload intervention."
+      }
+    ],
+    "lead": "https://github.com/RileyLeff/cmix-neif-brainfreeze",
+    "relevance": "Check whether this repository supplies the exact recorded Brainfreeze revision, release assembly scripts, runner and transformer initialization sources, and a verifiable parent relationship. The search hit is only a lead. A current branch or training writeup cannot establish release behavior. The parent search also surfaced forks, so authenticate both trees against the recorded revisions rather than trusting repository names.",
+    "control": "Use cmix-neif-2.0 at 93,388,956 B as parent and Brainfreeze v1.0 at 92,377,889 B as pending challenger, with the four previously pinned programs, empty argument records and corresponding revision and span receipts in research/experiments/transformer-container-verbatim-gate-spans.json. Match compressor to compressor and self-extractor to self-extractor. Hold fixed the measured one complete release-specific container per program, 3,744,629 B versus 3,223,848 B. Do not repeat the presence search. Exclude test 108, timing builds, BITLSTM attribution and local runtime claims.",
+    "test": "1. Reserve 5 minutes to check explicit permission for bounded read-only public source retrieval and the two recorded revision identities. Without permission or authenticated source bundles, stop before retrieval. If authorized, obtain only the pinned build_and_construct_comp.sh, src/runner.cpp, src/tf1/weights_io_compressed.cpp and necessary initialization, entry-point and build dependencies from both trees. Verify tree membership and blob identities; do not execute repository code. 2. Use 10 minutes to trace each release's assembly and both standalone entry points under the release build flags and empty arguments. Hypothesis A is that both programs require their own embedded container to initialize the predictor. Hypothesis B is that at least one program carries the container but initializes from another source or bypasses that predictor. Record four source-to-consumer chains, container offsets and extents in bytes where defined, and the number of unresolved source selections before the first prediction. Distinguish loading from the executable, an extracted resource, an external file and generated state. Check that decoder inputs are available before prediction without original text or future symbols. 3. Use 7 minutes for sensitivity and negative checks: distinguish compressor and extractor dispatch, inspect conditional compilation and fallback precedence, and compare the documented missing-resource branch with the normal branch. Require that a hypothetical one-byte shift or truncation breaks exact span correspondence in the ledger, not that an unexecuted loader necessarily rejects it. Reject evidence based solely on a filename, an inactive branch or an embedding command. 4. Use 6 minutes for an independent reverse trace from the first transformer prediction through model construction to its selected byte source, then reconcile with the forward assembly trace and existing measured spans. Keep the other release's container identity as a negative control. Leave binaries, donor payload, evaluation windows and runtime behavior untouched. 5. Use 2 minutes to record the four classifications and remaining uncertainties. Enforce one CPU, 8500 MiB RAM, no swap and 5 GB scratch throughout; no builds, codec phases or full runs. Any future codec work remains offline and isolated with a 240-second phase ceiling.",
+    "budget": 30,
+    "pass": "All four forward and reverse source traces agree on a required release-specific embedded container before first prediction, with zero unresolved selection branches, causal decoder availability and no conflicting byte extents. Advance an encoded-model reduction feasibility study, not copy deletion or literal transplantation. This establishes a source-level dependency only, not execution, achievable local savings or resource qualification.",
+    "fail": "At least one authenticated release path demonstrably reaches first prediction without using its corresponding embedded container, with the alternative source or bypass independently traced and no unresolved controlling branch. Reject universal dependency and prioritize pricing that specific redundancy or alternative initialization path, including replacement and framing costs. Do not count the container as removable until standalone decoding is independently demonstrated.",
+    "stop": "Block as inconclusive if retrieval permission is absent, either revision cannot be authenticated, required assembly or generated initialization inputs are missing, release flags or resource selection remain ambiguous, traces disagree, or any time or resource ceiling is reached. A missing reference is not evidence of nonuse. Require a release-pinned generated assembly manifest or an authorized pre-prediction resource-read trace before reopening an unresolved path; do not repeat cached wrapper or byte-presence checks."
+  },
+  "routing_version": 1,
+  "closed": "2026-12-21T13:23:17.296478+00:00",
+  "workers": [],
+  "planner_attempts": 1,
+  "evidence_bytes": 6320,
+  "result_sha256": "73da180ee9f64b80c66f16eb4295d31d3a612649ba2326443de65adad3be0468",
+  "plan_sha256": "9a38f9fc5bdacfdb7bcb3907ac5fa946a1e07a41feb6b102c127022ad0fd9300",
+  "context_sha256": "408f1141014aa1f9aa7d51bfc687b09bcf4da0c6a93f0e091293a6222178fe2a",
+  "sources_sha256": "9542935791b8ec2ff1206eb39509534f9f437fc20b1b33750ce18ba8c5580cab"
+}

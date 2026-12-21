@@ -2,16 +2,16 @@
 
 **[Current proposal](next.md)** · [Completed plans and search decisions](experiments/archive/README.md) · [How to finish a study](agent-lab.md#finish-the-active-study-not-just-its-last-command)
 
-The [public weight inventory](experiments/brainfreeze-physical-weight-ledger.md) **stopped at BITLSTM**. The parent measured how much the program shrank when repacked with those weights zeroed. That does not identify a weight-only region in the released program. How much of the 1,011,067 B difference comes from all stored weights is still unknown.
+Both public releases store [one complete transformer file in each program](experiments/transformer-container-verbatim-gate.md). Brainfreeze's two copies are 1,041,562 B smaller in total. Other bytes grew by 30,495 B, leaving a 1,011,067 B reduction. This does not establish how either program uses the file or resolve the [all-weight inventory](experiments/brainfreeze-physical-weight-ledger.md).
 
 ## Decision context
 
 - Control: Local [packed11](experiments/packed11-release.json) 100,298,070 B before options, including 93,768,588 B reused donor payload. Only bounded checks, no full round trip or resource qualification.
 - Award: [Table](https://www.hutter1.net/prize/#prev) checked 21 Dec 2026: Ivanov 100,424,672 B. [Rule](https://www.hutter1.net/prize/hrules.htm) and table imply conservative target 99,420,424 B; local gap 877,646 B before options.
 - Challenger: [Mahoney, 19 Dec 2026](https://groups.google.com/g/hutter-prize/c/cgyR49zT6sk) reports Brainfreeze passed testing at 92,377,889 B, open for comment, not an award. [Donor alone exceeds it by 1,390,699 B](experiments/adaptive-ctw-discount-evidence-gate-evidence.md). If awarded, a 1% cut implies 91,454,110 B, gap 8,843,960 B before options.
-- Lead: Is each release's [whole transformer .c5 file](experiments/brainfreeze-physical-weight-ledger-evidence.md) present verbatim in both its [public programs](experiments/brainfreeze-weight-charge-reconciliation-files.json)? Compare complete Git blob identities, including framing. Not all weights or test 108.
-- Blocker: Reopen exact all-weight accounting only with independent BITLSTM stream boundaries for every program. The [parent's split](experiments/brainfreeze-physical-weight-ledger-evidence.md) is a repacking experiment.
-- Counterevidence: Brainfreeze changed BITLSTM and the packer. Equal raw dimensions do not imply equal cost. Neither the 531,061 B nor 480,006 B program reduction isolates payload.
+- Lead: How do the standalone compressor and self-extractor in each release obtain the [embedded .c5](experiments/transformer-container-verbatim-gate-spans.json) before prediction? Check what could transfer, not whether a copy can simply be dropped.
+- Blocker: The [cached trees and wrappers](experiments/brainfreeze-physical-weight-ledger-evidence.md) do not establish use. Need release-pinned assembly, runner and model initialization source for both revisions. Only reopen BITLSTM with independent stream boundaries.
+- Counterevidence: The self-extractor suffix grew 50,125 B; its contents are not isolated. Brainfreeze's two containers cost 6,447,696 B against 5,806,556 B for both local model copies. A smaller public model than its parent does not imply a local saving.
 
 Routing check, 21 Dec: the first selection failed validation, not a scientific test. It copied long role descriptions instead of the literal `Advance:`, `Unblock:` and `Challenge:` prefixes in `why`. Its second title began with `Establish`, outside the allowed first words `Benchmark`, `Bound`, `Diagnose`, `Instrument`, `Review`, `Derive`, `Reproduce`, `Test`.
 
