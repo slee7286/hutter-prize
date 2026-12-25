@@ -19,3 +19,11 @@
 [Integer width bounds](../tools/magnitude_floor.py) · [Lean proof of the carry and termination count](joint-leaf-magnitude-floor-carry.md). The proof checks the length invariant, not the byte content or a deployed coder.
 
 [Whole-stream derivation and independent checks](joint-leaf-magnitude-floor-evidence.md) · [Aggregate counts for replay](joint-leaf-magnitude-floor-counts.tsv). The calculation needs no guessed distribution of sign bytes.
+
+## Decision · fail to exclude
+
+As forecast, the free-sign lower bound does not retire the fixed magnitude model. Both copies need at least **4,486,732 B**, below the 4,928,910 B cutoff. Widening rounding and allowing an extra unsettled byte lowers that to 4,481,694 B. The primary gross ceiling is **1,319,824 B**, not a measured saving. Only 442,178 B could cover all remaining costs and any slack in the bound. The conditional target still requires a donor change.
+
+The previous missing non-sign bound is now available; the unresolved question is the residual sign cost. For a specified family, a checked additional floor above the remaining allowance would exclude it. To justify implementation, require independently verified attainable coding costs with room for the actual signs, both copies, metadata, code and options. Do not build a predictor on the strength of an oracle ceiling.
+
+**Receipt.** 25 December 2026 UTC, 17:55:57–18:01:50 (approximately 19/160/95/63/16 s by phase; 483 s from cycle entry through decision). One static calculation and one independent cross-check, no retuning. The original signed control passed, duplicate zero and the wrong flush count were rejected. Python 3.14.9 and Lean 4.37.1; CPU 0, `cpu.max` 100000/100000, 8,912,896,000 B limit, no swap. Largest `memory.peak` sample in `commands.json` 193,388,544 B, not whole-study telemetry. Trial allocation `du -sB1` 49,152 B after receipts. No optional workers; parent usage unknown. Reporting and mandatory planning separate. No new codec execution, windows, round trip or qualification. [Grade](joint-leaf-magnitude-floor-result.json).

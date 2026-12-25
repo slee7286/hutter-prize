@@ -1,0 +1,88 @@
+{
+  "study": "joint-leaf-magnitude-floor",
+  "plan_sha256": "4c68afe5bc704984f683b3cc5e4aa7cb74de95d42ec734f8afc2cf384be3f63d",
+  "baseline": "7631398235b1eea72850b50706ed284ad83b254f",
+  "trial": "build/joint-leaf-magnitude-floor",
+  "verdict": "fail",
+  "evidence_level": "measured",
+  "finding": "The bound fails to exclude fixed-marginal sign coding. Keeping packed11 magnitude probabilities and unrelated decisions, but giving every sign free, requires at least 4,486,732 B across both copies (4,481,694 B with wider rounding and extra pending allowance). Gross savings cannot exceed 1,319,824 B of the 5,806,556 B envelope. Against the 877,646 B gap before options this leaves at most 442,178 B for real signs, all overhead and slack in the bound: 221,089 B per identical copy, under 0.302 bits per INT4 value including zeros. Independently checked integer bound on 111 matrices and the shared stream, with a Lean proof of carry and termination counts. Not a measured saving or a causal decoder. The fixed donor alone exceeds the conditional target by 2,314,478 B. Recommendation: before implementation, seek a discriminating bound on residual sign cost for an explicit causal family. The published per-matrix signed histograms permit optimistic in-sample tests of fixed contexts such as matrix and magnitude, not arbitrary histories. Require an attainable cost including both copies and implementation to advance. Do not repeat physical layout or the free-sign proof.",
+  "evidence": [
+    {
+      "path": "research/experiments/joint-leaf-magnitude-floor-carry.md",
+      "bytes": 3455,
+      "sha256": "6752ed66810623297c57ff2cab8e6fc9ad17dfbbdf3ecb33bb753b84aa22b568"
+    },
+    {
+      "path": "research/experiments/joint-leaf-magnitude-floor-counts.tsv",
+      "bytes": 12372,
+      "sha256": "fd6591d01644dac3e9635b998cb51569a5625014ff2c7a736673cee4434955ce"
+    },
+    {
+      "path": "research/experiments/joint-leaf-magnitude-floor-evidence.md",
+      "bytes": 11425,
+      "sha256": "4467be0ca30021f4f27ad75632dec0ac64237e03706e3abecf0becf783933df3"
+    }
+  ],
+  "certificates": {
+    "1": {
+      "magnitude": 17357684272,
+      "original_min": 22717592893,
+      "original_max": 22727794939,
+      "loss": 12,
+      "unrelated": 1019934821,
+      "total": 18377619093,
+      "normalizations": 2243361,
+      "minimum_copy": 2243366,
+      "pair": 4486732
+    },
+    "2": {
+      "magnitude": 17357676843,
+      "original_min": 22715451926,
+      "original_max": 22730128733,
+      "loss": 24,
+      "unrelated": 999355747,
+      "total": 18357032590,
+      "normalizations": 2240848,
+      "minimum_copy": 2240847,
+      "pair": 4481694
+    }
+  },
+  "units_per_bit": 1024,
+  "control_per_copy": {
+    "tensors": 434,
+    "matrices": 111,
+    "values": 5868864,
+    "signed_splits": 23218749,
+    "unrelated_splits": 1520440,
+    "normalizations": 2901120,
+    "final_shifts": 5,
+    "stream_bytes": 2901125
+  },
+  "pair_bytes": {
+    "control_before_options": 100298070,
+    "target": 99420424,
+    "affected": 5806556,
+    "return_budget": 4928910,
+    "primary_gross_ceiling": 1319824,
+    "primary_room": 442178,
+    "conditional_target": 91454110,
+    "donor": 93768588
+  },
+  "measured_local_pair_saving_bytes": null,
+  "parent_usage": null,
+  "optional_workers": 0,
+  "resources": {
+    "entry_to_decision_s": 483,
+    "phase_seconds_approx": [
+      19,
+      160,
+      95,
+      63,
+      16
+    ],
+    "max_recorded_python_scope_sample_bytes": 193388544,
+    "recorded_swap_peak_bytes": 0,
+    "trial_allocation_bytes_after_receipts": 49152,
+    "codec_runs": 0
+  }
+}

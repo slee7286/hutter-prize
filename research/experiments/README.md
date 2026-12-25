@@ -73,7 +73,7 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Packed11 sign-only ceiling](packed11-sign-stream-removal-ceiling.md) — **blocked**. [Both layouts agree](packed11-sign-stream-removal-ceiling-evidence.md), but signed INT4 values share a stream with other data. The 5,806,556 B envelope including fields is not sign savings. Need a bound on mandatory non-sign bytes; no change to the control.
 
-[Joint-leaf magnitude floor](joint-leaf-magnitude-floor.md) — registered static bound with exact marginal probabilities and a free sign oracle.
+[Joint-leaf magnitude floor](joint-leaf-magnitude-floor.md) — **fail to exclude**. [Even with free signs](joint-leaf-magnitude-floor-evidence.md), both copies require at least 4,486,732 B. At most 442,178 B remain for real signs and all other costs above the floor. No measured saving.
 
 ## What not to repeat without new evidence
 

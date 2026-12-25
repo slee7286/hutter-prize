@@ -1,0 +1,60 @@
+{
+  "model": "gpt-6.3-astra",
+  "usage": {
+    "input": 12926,
+    "output": 1548,
+    "total": 14474,
+    "cache_read": 8263,
+    "cache_write": 0
+  },
+  "queries": [
+    {
+      "query": "site:github.com Hutter Prize Brainfreeze compressor quantized weights sign prediction decoder",
+      "urls": [
+        "https://github.com/RileyLeff/cmix-neif-brainfreeze",
+        "https://github.com/astOwOlfo/fx2-cmix-transformer-v1/blob/main/writeup.md"
+      ]
+    },
+    {
+      "query": "binary Krichevsky Trofimov estimator probability counts empirical entropy regret context tree weighting paper",
+      "urls": [
+        "http://alexandria.tue.nl/openaccess/Metis187072.pdf",
+        "https://ar5iv.labs.arxiv.org/html/1111.3182"
+      ]
+    }
+  ],
+  "proposal": {
+    "study": "packed11-exchangeable-sign-cost-gate",
+    "ranked": [
+      {
+        "title": "Bound causal matrix-magnitude sign costs",
+        "why": "Advance: Can a causal exchangeable sign model conditioned on matrix and decoded magnitude survive the residual byte allowance? The existing signed histograms could exclude this family without a codec run or the missing Brainfreeze producer. The previous-zero context lost 794 B per copy, and even free signs leave only 442,178 B across both copies for signs, overhead and bound slack. Net savings remain unknown. Rank first because a certified excess eliminates a concrete mechanism in at most 30 minutes; survival warrants an attainable-cost check, not implementation approval."
+      },
+      {
+        "title": "Instrument exact marginal stream accounting",
+        "why": "Unblock: How much of the residual allowance is consumed by slack between the certified non-sign floor and attainable integer-coded output? A read-only accounting instrument using existing ordered transition records could establish the actual remaining budget or expose missing records. Allow at most 30 minutes for feasibility; net contribution is unknown. The independent floor already constrains the decision, and exact ordered records are not established as available. Rank second because this prerequisite matters chiefly if the cheaper sign exclusion fails."
+      },
+      {
+        "title": "Review challenger donor replacement evidence",
+        "why": "Challenge: Does the dated Brainfreeze challenger provide a reproducible alternative to retaining the local donor? The donor alone exceeds the conditional target by 2,314,478 B, so confirmed comparable accounting could redirect research away from asset-only changes. Allow 20 minutes for a primary-source audit; transferable net savings are unknown. The reported result is pending, not awarded or locally reproduced, and the producer mismatch defeats direct transfer. Rank third because public evidence might change the strategic comparator but cannot establish local savings or resolve the immediate sign-cost decision."
+      }
+    ],
+    "lead": "https://github.com/RileyLeff/cmix-neif-brainfreeze",
+    "relevance": "Check whether the primary implementation distinguishes a causal sign probability model from training-time rate reduction and documents the decoder-visible conditioning variables. Evidence of additional history would limit the relevance of a matrix-magnitude exclusion, not invalidate it. The search hit does not establish a compatible producer or a transferable saving.",
+    "control": "Freeze packed11 at 100,298,070 B before options, donor 93,768,588 B unchanged, affected envelope 5,806,556 B across two identical copies, and return budget 4,928,910 B. Retain the certified fixed-marginal non-sign floor of 4,486,732 B and the sensitivity floor of 4,481,694 B only under their original coding and termination assumptions. Preserve actual-value updates and all unrelated decisions. Compare a separate causal binary sign stream per copy with a magnitude-only pooled control using the same nonzero events and estimator. Neither the pending challenger nor an ideal probability cost is a measured local result.",
+    "test": "1. In 4 minutes verify permission for offline read-only analysis, pinned signed histograms for all 111 matrices, signed alphabet, copy identity and the certified floor's applicability when signs use a separate stream. Require complete counts and a compatible local arithmetic facility. 2. In 5 minutes freeze two explanations: matrix and magnitude capture enough sign asymmetry to survive the budget, or residual sign uncertainty alone rules out this family. Specify independent binary Krichevsky-Trofimov contexts indexed by matrix and already decoded absolute magnitude, initialized with half a count per sign and updated only after each nonzero sign. Zero and any magnitude with only one legal sign require no sign bit. Reset per copy, never preload future counts. Restrict the coding contract to a separately terminated binary arithmetic tag whose dyadic interval lies inside the final exact probability interval. 3. In 8 minutes obtain positive and negative counts a and b for each eligible cell. Compute outward-rounded bounds in bits on the negative base-two logarithm of the product of cell probabilities, each equal to (2a)! (2b)! divided by 4^(a+b) a! b! (a+b)!. This exchangeable probability needs no event order. Derive a necessary tag length in whole bits and then whole bytes per copy. Also compute the optimistic fitted Bernoulli entropy by cell to distinguish insufficient asymmetry from estimator redundancy. Do not charge entropy as output or extend the result to arbitrary adaptive histories. 4. In 6 minutes independently verify the probability bounds using the half-count predictive recurrence on a canonical ordering of the counts, with certified rounding or exact rational checks. Reconcile totals with the pinned value counts. Repeat with matrices pooled by magnitude. Check that swapping signs leaves costs unchanged, empty cells cost zero, a single eligible event costs one bit and deterministic legal signs are excluded. 5. In 5 minutes compare twice the necessary tag bytes with 442,178 B and the wider 447,216 B allowance. Count no speculative implementation savings. Leave ordered sign sequences, historical evaluation windows, donor payload and challenger assets untouched; this is a whole-asset exclusion calculation, not a held-out prediction claim. Reserve 2 minutes for reconciliation. Use one CPU, at most 8500 MiB RAM, no swap and at most 5 GB scratch. No codec execution, network acquisition or full run.",
+    "budget": 30,
+    "pass": "If independently verified necessary tag bytes are at most 221,089 B per copy under the primary floor, the specified model survives exclusion. Report remaining headroom in bytes under both floors and whether matrix conditioning improves on the pooled control. Seek exact attainable stream and implementation accounting next; advance to implementation only if independently checked total affected costs including both copies and implementation fit 4,928,910 B. Survival alone establishes no saving.",
+    "fail": "If the certified necessary sign cost exceeds 442,178 B per pair, reject the specified model under the primary floor. Above 447,216 B per pair the rejection also survives the wider sensitivity allowance. If fitted cell entropy alone exceeds the corresponding allowance after valid tag-length conversion, reject the entire fixed within-cell Bernoulli family under the same coding contract; otherwise reject only the specified estimator. Do not generalize to history-dependent predictors or donor replacement.",
+    "stop": "Block if permission, authenticated complete histograms, legal sign mapping, copy identity, independent numerical verification or compatibility of the non-sign floor with the separate sign contract is missing. Stop inconclusively if rounding intervals straddle a decision boundary, checks disagree or any resource ceiling is reached. If only the primary threshold is crossed, label the exclusion assumption-sensitive and require resolution of the floor assumptions before a broader rejection. Do not revisit the twice-blocked Brainfreeze producer route without an authenticated BFSGA002 writer or producer trace at the pinned revision."
+  },
+  "routing_version": 1,
+  "closed": "2026-12-25T18:08:56.798723+00:00",
+  "workers": [],
+  "planner_attempts": 1,
+  "evidence_bytes": 6000,
+  "result_sha256": "7bd682d68669aa7d14ced3db6c1f1ab0bd7ed19a820017b95adcc8c85db530cc",
+  "plan_sha256": "4c68afe5bc704984f683b3cc5e4aa7cb74de95d42ec734f8afc2cf384be3f63d",
+  "context_sha256": "5f5d98f1183f34496ee1ca19191539fcdb8f9f6397a34938b815e6bbc3a91710",
+  "sources_sha256": "9daf97d037a92c5a61166e576999ab045c2c781aeb950ef287c5017e2a51bd39"
+}
