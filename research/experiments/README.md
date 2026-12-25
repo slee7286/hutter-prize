@@ -79,6 +79,8 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Donor predictor pruning](donor-predictor-pruning-attribution.md) — **fail for transfer**. [Source comparison](donor-predictor-pruning-attribution-evidence.md) places the donor on the already-pruned side. The 1,785,194 B historical package difference includes other changes; the pruning-only effect is unknown. [Grade](donor-predictor-pruning-attribution-result.json).
 
+[One surviving match input](surviving-match-neutralization-gate.md) — registered. Compare two fresh terminated streams with independent prefix inverses.
+
 ## What not to repeat without new evidence
 
 | Hypothesis | Outcome | What would change the decision? |
