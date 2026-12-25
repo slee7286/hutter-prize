@@ -69,6 +69,8 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Sign prediction on packed11](packed11-causal-sign-transfer-gate.md) — **blocked at writer identity**. [The reader selects a sign context](packed11-causal-sign-transfer-gate-evidence.md), but the offline evidence lacks a verified BFSGA002 producer. A training export labeled FX2TFWP5 is not enough. No transfer test or local savings measurement.
 
+[Brainfreeze producer provenance](brainfreeze-producer-provenance-audit.md) — preregistered comparison of the named export path with the shipped sign reader.
+
 ## What not to repeat without new evidence
 
 | Hypothesis | Outcome | What would change the decision? |
