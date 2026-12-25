@@ -71,6 +71,8 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Brainfreeze producer provenance](brainfreeze-producer-provenance-audit.md) — **blocked on the required writer again**. [The selected exporter writes FX2TFWP5](brainfreeze-producer-provenance-audit-evidence.md), not BFSGA002. No conversion verified. Park direct replication; no local score change. [Six-cycle routing comparison](brainfreeze-producer-provenance-audit-pilot.md).
 
+[Packed11 sign-only ceiling](packed11-sign-stream-removal-ceiling.md) — registered offline bound on both charged copies, with independent layout checks.
+
 ## What not to repeat without new evidence
 
 | Hypothesis | Outcome | What would change the decision? |
