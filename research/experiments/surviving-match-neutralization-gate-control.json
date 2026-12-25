@@ -1,0 +1,333 @@
+{
+  "study": "surviving-match-neutralization-gate",
+  "plan_sha256": "d0b6d34e71461225c58872ea793caa8539e659b4e789860ad93ba66aef9b821c",
+  "baseline": "6e3325f0d71a8d8fb6ac42977363da3d5e6287ce",
+  "harness_revision": "f9da2e69756e1c3dbe147152819c4f448b8b4a07",
+  "trial": "build/surviving-match-neutralization-gate",
+  "command_per_phase": "systemd-run --user --quiet --scope -p MemoryMax=8500M -p MemorySwapMax=0 -p CPUQuota=100% taskset -c 0 /usr/bin/python3 -B -m research.tools.match_neutral surviving-match-neutralization-gate:d0b6d34e71461225c58872ea793caa8539e659b4e789860ad93ba66aef9b821c PHASE 1798224937 1798225018",
+  "order": [
+    "build",
+    "control-encode",
+    "control-decode",
+    "mute-encode",
+    "mute-decode"
+  ],
+  "patch": {
+    "bytes": 4309,
+    "sha256": "80729116511792f232e8d7c52f441c5fc3eb3c9f53947ddf9e17e04810f5a11d"
+  },
+  "reference_manifest": "research/experiments/encoder-control-result.json",
+  "reference_sha256": "d6eed8782eab71e6048632ec1b962fa5881e0e528e98abf7fed929ba89c9f762",
+  "reference": {
+    "bytes": 5831,
+    "sha256": "117f71e8a20ae6974092581c9c84fb8c6cf4c9ef2ba9bf781bef29b364414bfd"
+  },
+  "prefix": {
+    "bytes": 65536,
+    "sha256": "9fbddcfcb1973957b92e2d5d1fe3c0d3f59fa11d1fbcc788224b166a141b000d"
+  },
+  "predictive_length": 586459020,
+  "vocabulary": 205,
+  "slot_zero_based": 433,
+  "checks_before_scoring": [
+    "exact repeat accepted",
+    "final byte flip found at 5830",
+    "truncated body rejected",
+    "synthetic offset drift, other-slot mutation, unchanged grid and incomplete grid rejected"
+  ],
+  "phases": {
+    "build": {
+      "child_pid": 2046029,
+      "child_exit": 0,
+      "wrapper_pid": 2046028,
+      "wrapper_exit": 0,
+      "wall_s": 23.374,
+      "isolation": {
+        "cpu": [
+          0
+        ],
+        "uid": 1000,
+        "network": "net:[4026535317]",
+        "interfaces": [
+          "lo"
+        ],
+        "home": false
+      },
+      "memory_max": 8912896000,
+      "swap_max": 0,
+      "scope_peak": 732745728,
+      "memory_events": [
+        "low 0",
+        "high 0",
+        "max 0",
+        "oom 0",
+        "oom_kill 0",
+        "oom_group_kill 0",
+        "sock_throttled 0"
+      ],
+      "scratch_caps": [
+        536870912,
+        16777216
+      ],
+      "scratch_sample_max": 2281472,
+      "start": 1798225164.1091907,
+      "end": 1798225191.8854022,
+      "cpu_s": 23.265168,
+      "argv": [
+        "make",
+        "-j1",
+        "CFLAGS_DEFINES=-DSEED=923 -DUPDATE_LIMIT=3000 -include stdint.h",
+        "prof_use"
+      ],
+      "mounts": [
+        "cpp_infer",
+        "makefile",
+        "pgo_data",
+        "src"
+      ],
+      "allocated": 335114240,
+      "files": {
+        "child.status": {
+          "bytes": 221,
+          "sha256": "0d46e7c0319df864f1b3900d38d2c74f63f46641e36a37f89932d8976181df30"
+        },
+        "cmix": {
+          "bytes": 454952,
+          "sha256": "856aa9b8828cfd3f095ca351352e81c085acfd6fcf99e023582e31b87ca92eb0"
+        },
+        "command.json": {
+          "bytes": 2165,
+          "sha256": "d311ef1cf83c411f0ca5cb2d781e251e59687e45834e3d8c4448c1f4990e40db"
+        },
+        "wait.json": {
+          "bytes": 57,
+          "sha256": "492e9a8e5a001f5bca6b5385d8083d7c4958e3c7938ebfe50da7c2f394b8db41"
+        }
+      },
+      "scope_peak_MiB": 698.801
+    },
+    "control-encode": {
+      "child_pid": 2047156,
+      "child_exit": 0,
+      "wrapper_pid": 2047155,
+      "wrapper_exit": 0,
+      "wall_s": 25.894,
+      "isolation": {
+        "cpu": [
+          0
+        ],
+        "uid": 1000,
+        "network": "net:[4026535321]",
+        "interfaces": [
+          "lo"
+        ],
+        "home": false
+      },
+      "memory_max": 8912896000,
+      "swap_max": 0,
+      "scope_peak": 5611016192,
+      "memory_events": [
+        "low 0",
+        "high 0",
+        "max 0",
+        "oom 0",
+        "oom_kill 0",
+        "oom_group_kill 0",
+        "sock_throttled 0"
+      ],
+      "scratch_caps": [
+        536870912,
+        16777216
+      ],
+      "scratch_sample_max": 2584576,
+      "checks": {
+        "offsets": {
+          "bytes": 128,
+          "sha256": "e81cc4ca7e24cd573782260a00aa6996456dfc078b21681aed6e891a2fc94cfa"
+        },
+        "before": {
+          "bytes": 1844,
+          "sha256": "74f66835050b1aa48f1328ed7cdcc891ec4944fbad84f78c65f571177acc2dc1"
+        },
+        "after": {
+          "bytes": 1844,
+          "sha256": "74f66835050b1aa48f1328ed7cdcc891ec4944fbad84f78c65f571177acc2dc1"
+        },
+        "stretched": -0.8498134613037109,
+        "events": 524288,
+        "first_active": 0,
+        "eligible": 524288,
+        "changes": 0,
+        "reference": {
+          "pass": true,
+          "counts": "524288 5830\n",
+          "body": {
+            "bytes": 5831,
+            "sha256": "117f71e8a20ae6974092581c9c84fb8c6cf4c9ef2ba9bf781bef29b364414bfd"
+          },
+          "settled_compared": 5830,
+          "settled_first_difference": null,
+          "body_compared": 5831,
+          "body_first_difference": null
+        },
+        "terminated": 5831,
+        "counts": "524288 5830",
+        "delta": 0
+      },
+      "start": 1798225210.0560477,
+      "end": 1798225236.5804377,
+      "cpu_s": 25.893969,
+      "argv": [
+        "./codec",
+        "encode"
+      ],
+      "mounts": [
+        ".dict",
+        ".tfweights",
+        "codec",
+        "header",
+        "prefix"
+      ],
+      "allocated": 336982016,
+      "files": {
+        "audit": {
+          "bytes": 3816,
+          "sha256": "6a349b53317fa66dadf6b350078546ae3cd22fb419a59d3d328b4e44a372f276"
+        },
+        "body": {
+          "bytes": 5831,
+          "sha256": "117f71e8a20ae6974092581c9c84fb8c6cf4c9ef2ba9bf781bef29b364414bfd"
+        },
+        "child.status": {
+          "bytes": 221,
+          "sha256": "70fc856d62d86702e0eee231fb76088aa00b86eb29f6c9b2bca62d42bd940370"
+        },
+        "command.json": {
+          "bytes": 1954,
+          "sha256": "e7c1fd5831ac1fa9e8a1f0846df444720f76d011e84d89f0eae41032d94e3385"
+        },
+        "counts": {
+          "bytes": 12,
+          "sha256": "13decf3885f2256e34f49b76ffafe957abae0a686f5878859d6ec8ab9c11a936"
+        },
+        "grid": {
+          "bytes": 1048576,
+          "sha256": "85af514594558c61fac4b767b5dead3246d8691146916781dd3b946c3182017c"
+        },
+        "stats": {
+          "bytes": 18,
+          "sha256": "b64a0ab83f587543406e7ef441a6b8eb47dd3a49a38cd9426e80b674cd376ef1"
+        },
+        "stream": {
+          "bytes": 5868,
+          "sha256": "6819cc3e832527cd49ea93f4e5fb61fbb28c3a28b04aa4c60d4a3051b65519b6"
+        },
+        "wait.json": {
+          "bytes": 54,
+          "sha256": "e308306344b23ce1f38c95895de8e5f4b8e2de8a036df4e9c36951b11224c457"
+        }
+      },
+      "scope_peak_MiB": 5351.082
+    },
+    "control-decode": {
+      "child_pid": 2048023,
+      "child_exit": 0,
+      "wrapper_pid": 2048022,
+      "wrapper_exit": 0,
+      "wall_s": 25.944,
+      "isolation": {
+        "cpu": [
+          0
+        ],
+        "uid": 1000,
+        "network": "net:[4026535584]",
+        "interfaces": [
+          "lo"
+        ],
+        "home": false
+      },
+      "memory_max": 8912896000,
+      "swap_max": 0,
+      "scope_peak": 5694992384,
+      "memory_events": [
+        "low 0",
+        "high 0",
+        "max 0",
+        "oom 0",
+        "oom_kill 0",
+        "oom_group_kill 0",
+        "sock_throttled 0"
+      ],
+      "scratch_caps": [
+        536870912,
+        16777216
+      ],
+      "scratch_sample_max": 2535424,
+      "checks": {
+        "offsets": {
+          "bytes": 128,
+          "sha256": "e81cc4ca7e24cd573782260a00aa6996456dfc078b21681aed6e891a2fc94cfa"
+        },
+        "before": {
+          "bytes": 1844,
+          "sha256": "74f66835050b1aa48f1328ed7cdcc891ec4944fbad84f78c65f571177acc2dc1"
+        },
+        "after": {
+          "bytes": 1844,
+          "sha256": "74f66835050b1aa48f1328ed7cdcc891ec4944fbad84f78c65f571177acc2dc1"
+        },
+        "stretched": -0.8498134613037109,
+        "events": 524288,
+        "first_active": 0,
+        "eligible": 524288,
+        "changes": 0,
+        "compared": 65536
+      },
+      "start": 1798225241.1154647,
+      "end": 1798225267.9953606,
+      "cpu_s": 25.932765,
+      "argv": [
+        "./codec",
+        "decode"
+      ],
+      "mounts": [
+        ".dict",
+        ".tfweights",
+        "codec",
+        "stream"
+      ],
+      "allocated": 338894848,
+      "files": {
+        "audit": {
+          "bytes": 3816,
+          "sha256": "6a349b53317fa66dadf6b350078546ae3cd22fb419a59d3d328b4e44a372f276"
+        },
+        "child.status": {
+          "bytes": 221,
+          "sha256": "9bd1e005c4439418e55591f2bcbbb5f9a160bdfdadb733becf1f73c3ab53122f"
+        },
+        "command.json": {
+          "bytes": 1848,
+          "sha256": "a2dc22a07b57318e23f3b1a1adf8eb140462fa192684d8ec4ad2da4be625cac0"
+        },
+        "grid": {
+          "bytes": 1048576,
+          "sha256": "85af514594558c61fac4b767b5dead3246d8691146916781dd3b946c3182017c"
+        },
+        "restored": {
+          "bytes": 65536,
+          "sha256": "9fbddcfcb1973957b92e2d5d1fe3c0d3f59fa11d1fbcc788224b166a141b000d"
+        },
+        "stats": {
+          "bytes": 18,
+          "sha256": "b64a0ab83f587543406e7ef441a6b8eb47dd3a49a38cd9426e80b674cd376ef1"
+        },
+        "wait.json": {
+          "bytes": 57,
+          "sha256": "2020cadb5fa6c99c576406b54cba7883a44247a7cc208b94933dbeda0dc9a2b4"
+        }
+      },
+      "scope_peak_MiB": 5431.168
+    }
+  }
+}
