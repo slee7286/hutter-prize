@@ -17,3 +17,7 @@
 3. Up to 8 min: check the specified changes against both source paths, causal state, update timing, mixer dimensions and the local predictor identities. No future state or reader-only guess.
 4. Up to 6 min: seek a matched terminated comparison with the controls above. Screen any later comparator for the same caps and 240 s per isolated offline phase.
 5. Up to 6 min: cross-check the revision comparison independently, including contrary evidence, and recompute any reported contrasts. Stop early on a decisive exclusion or missing mandatory evidence. Pass only for remaining causal predictors, independently corroborated positive isolated savings surviving known costs, controls and a feasible bounded comparator. Fail if already absent or a valid fixed-replacement comparison is nonpositive. If only replacement helps, redirect to it separately. Otherwise block at the first unresolved prerequisite and specify exactly what would reopen it. Unknown local savings stay null.
+
+## Evidence
+
+[Pinned parent, child and donor comparison](donor-predictor-pruning-attribution-evidence.md) · matching registrations, causal paths, cross-checks, cost discrepancies and search boundaries.
