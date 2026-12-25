@@ -13,3 +13,7 @@
 **Decision and controls.** Use outward log bounds on factorial products and the best fixed Bernoulli likelihood. Check independently by half-count recurrence in canonical order using separate arithmetic and parsing; compare both partitions. Check empty, singleton, swapped, legal extreme, one-sided and contrasting synthetic cells; reject malformed counts and ambiguous thresholds. Fail above 442,178 B for both tags, robust above 447,216 B. Apply the wider family exclusion only if fitted tag requirements also exceed budget. Otherwise limit the exclusion to KT or, on survival, require attainable total costs before implementation. Block on missing inputs, invalid composition, a failed check, unresolved boundary or cap. No inference about order-dependent contexts.
 
 **Limits.** One integrator, no optional workers. Offline static Python arithmetic. CPU 0, 100% quota, 8,500 MiB RAM, no swap, 5 GB additional disk. Up to 4/5/8/6/5 min for validation, contract, factorial calculation, independent verification and decision; 2 min reserve. Keep exact invocations and receipts in `build/packed11-exchangeable-sign-cost-gate/`. Git and mandatory closeout planning separate.
+
+## Evidence
+
+[Two-copy calculation, replay and Lean length check](packed11-exchangeable-sign-cost-gate-evidence.md) · [Directed factorial bounds](../tools/sign_cost.py) · [Independent half-count recurrence](../tools/verify_sign_cost.py).
