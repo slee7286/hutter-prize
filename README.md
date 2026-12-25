@@ -24,4 +24,6 @@ The integrator [checkpoints each meaningful change](research/agent-lab.md#commit
 
 ## After each graded experiment
 
+If the same missing fact blocks progress again or three studies in a row are blocked, the closeout hook can ask [one fresh worker](research/delegation.md#one-fresh-perspective-on-a-stall) for a falsifiable alternative. It shares the existing economy allowance and cannot run a study or choose the winner.
+
 The [active proposal](research/next.md) is not a queue. The final grader calls `research.tools.handoff.complete(result)`; when recording a grade by hand, the integrator runs `make finish` as part of [closing the study](research/agent-lab.md#finish-the-active-study-not-just-its-last-command). This **online** step searches for alternatives, ranks three, saves the exact outgoing proposal in [experiment history](research/experiments/archive/README.md), and writes one new proposal. No experiment starts automatically. `make status` and `make check` stay offline and reject pending grades or broken history.

@@ -10,7 +10,7 @@ import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
 
-from . import next_search
+from . import next_search, scout
 from .weight_integration import ROOT, need, sha
 
 LAB = ROOT / "research"
@@ -274,7 +274,8 @@ def complete(result=None, *, lab=LAB, search=None):
         before = local(lab / "next.md").read_bytes()
         token = f"{study(before)}:{sha(before)}"
         with tempfile.TemporaryDirectory(dir=lab) as temporary:
-            successor = advance(lab, Path(temporary), result, search or next_search.search)
+            successor = advance(lab, Path(temporary), result, search or next_search.search,
+                                allow_scout=lab == LAB and search is None)
         # Only the integrator's checkout publishes. A scratch lab never touches Git.
         if lab == LAB:
             from . import checkpoint
@@ -291,7 +292,7 @@ def complete(result=None, *, lab=LAB, search=None):
         os.close(directory)
 
 
-def advance(lab, staging, result, search):
+def advance(lab, staging, result, search, *, allow_scout=False):
     plan = local(lab / "next.md")
     before = plan.read_bytes()
     name = study(before)
@@ -303,7 +304,8 @@ def advance(lab, staging, result, search):
     index = archive / "README.md"
     previous_index = index.read_bytes()
     snapshot = local(lab / "README.md").read_text()
-    require_level = bool(decision_context(snapshot))
+    card = decision_context(snapshot)
+    require_level = bool(card)
     replay = saved.exists()
     if replay:
         _, decision = read_archive(saved)
@@ -334,10 +336,18 @@ def advance(lab, staging, result, search):
         decision = json.loads(pending.read_bytes())
     elif not replay:
         store = local(lab.parent / "build/dispatch")
-        workers = workers_for(store, inputs["plan_sha256"])
-        attempt = reserve_planner(store, inputs["plan_sha256"])
+        frozen = inputs["plan_sha256"]
+        workers = workers_for(store, frozen)
+        recovering = any(local(store / "planning" / frozen).glob("*"))
+        attempt = reserve_planner(store, frozen)
+        planning_input = context
+        reason = scout.trigger(prior, result) if allow_scout and require_level else None
+        if reason:
+            planning_input, report = scout.advise(context, reason, card, result, store, plan,
+                                                  cache_only=recovering)
+            workers = workers_for(store, frozen)
         decision = dict(
-            search(context),
+            search(planning_input),
             routing_version=1,
             closed=datetime.now(UTC).isoformat(),
             workers=workers,
@@ -345,6 +355,8 @@ def advance(lab, staging, result, search):
             evidence_bytes=len(context.encode()),
             **inputs,
         )
+        if reason:
+            decision["scout"] = report
     need(
         isinstance(decision, dict)
         and all(decision.get(k) == v for k, v in inputs.items()),

@@ -633,6 +633,90 @@ class Handoff(unittest.TestCase):
 - Counterevidence: Prior reset mismatch
 """
 
+    def test_stalled_closeout_sends_one_blinded_rival_to_the_real_ranking_path(self):
+        from research.tools import dispatch, next_search, study
+
+        (self.lab / "README.md").write_text(self.decision_context())
+        self.git_lab()
+        search = self.enterContext(patch.object(next_search, "search", self.search))
+        idea = {"hypothesis": "Length flags dominate small streams.",
+                "test": "Count mandatory flags per block in bytes.",
+                "falsifier": "No per-block flags exist."}
+        worker = self.enterContext(patch.object(dispatch, "worker", return_value={
+            "answer": json.dumps(idea), "usage": {"input": 17},
+            "runtime_model": dispatch.ROUTES["extract"][1],
+        }))
+        for i in range(2):
+            key = study.active(lab=self.lab)
+            grade = dict(self.result, plan_sha256=key.split(":")[1], evidence_level="none",
+                         verdict="blocked", blocked_on="exact-lengths", reopen="Obtain emitted lengths.")
+            self.proposal["study"] = f"option-{i}"
+            handoff.complete(grade, lab=self.lab)
+            if i == 0:
+                worker.assert_not_called()
+        worker.assert_called_once()
+        model, prompt = worker.call_args.args
+        self.assertEqual(model, dispatch.ROUTES["extract"][1])
+        for included in ("Donor only", "Old threshold", "Pending, not awarded", "exact-lengths"):
+            self.assertIn(included, prompt)
+        for omitted in (grade["finding"], grade["reopen"], "Test the smaller container",
+                        "Prior reset mismatch", self.proposal["test"], "midpoint tables"):
+            self.assertNotIn(omitted, prompt)
+        self.assertEqual(search.call_count, 2)
+        context = search.call_args.args[0]
+        for included in (*idea.values(), grade["finding"], "REPEAT BLOCK", "Prior reset mismatch"):
+            self.assertIn(included, context)
+        self.assertLess(len(context.encode()), 10000)
+        _, saved = handoff.read_archive(self.archive / "option-0")
+        self.assertEqual(saved["workers"][0]["usage"], {"input": 17})
+        self.assertEqual(saved["scout"]["trigger"], "repeat-block")
+        self.assertEqual(saved["scout"]["status"], "supplied")
+        self.assertEqual(saved["scout"]["input_sha256"], handoff.sha(context.encode()))
+        self.assertNotIn(idea["hypothesis"], json.dumps(saved))
+        self.assertIn("option-1", study.verify(key, lab=self.lab))
+        self.assertIn("Scout", study.cycle(self.lab))
+        self.assertNotIn(idea["hypothesis"], study.cycle(self.lab))
+        worker.assert_called_once()
+        self.assertEqual(search.call_count, 2)
+
+    def test_third_supplied_idea_prompts_review_even_after_routing_pilot(self):
+        from research.tools import study
+
+        names = [f"study-{i}" for i in range(9)]
+
+        def read(path):
+            decision: dict = dict(self.search.return_value, routing_version=1)
+            if path.name in ("study-0", "study-3", "study-8"):
+                decision["scout"] = {"status": "supplied"}
+            elif path.name == "study-5":
+                decision["scout"] = {"status": "unavailable"}
+            return self.result, decision
+
+        with patch.object(handoff, "read_archive", side_effect=read):
+            note = study.routing_note(self.archive, names, handoff.render(self.result, self.proposal))
+        self.assertIn("review the first three", note)
+        self.assertNotIn("Routing pilot", note)
+
+    def test_recovering_a_prior_day_does_not_start_a_new_scout(self):
+        from research.tools import dispatch, next_search, study
+
+        (self.lab / "README.md").write_text(self.decision_context())
+        self.git_lab()
+        self.enterContext(patch.object(next_search, "search", self.search))
+        worker = self.enterContext(patch.object(dispatch, "worker", side_effect=AssertionError))
+        grade = dict(self.result, evidence_level="none", verdict="blocked",
+                     blocked_on="missing-control", reopen="Obtain control.")
+        handoff.complete(grade, lab=self.lab)
+        frozen = study.active(lab=self.lab).split(":")[1]
+        prior = self.lab.parent / "build/dispatch/planning" / frozen
+        prior.mkdir(parents=True)
+        (prior / "2000-01-01-1").write_text("prior planner attempt")
+        self.proposal["study"] = "recovered"
+        handoff.complete(dict(grade, plan_sha256=frozen), lab=self.lab)
+        worker.assert_not_called()
+        self.assertNotIn("Scout", study.cycle(self.lab))
+        self.assertIn("REPEAT BLOCK", self.search.call_args.args[0])
+
     def test_decision_context_survives_long_notes_and_repeat_blocks(self):
         snapshot = "Old news. " * 800 + "\n" + self.decision_context() + "\n## Noise\n" + "x" * 8000
         (self.lab / "README.md").write_text(snapshot)

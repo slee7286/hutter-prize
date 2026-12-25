@@ -44,12 +44,20 @@ def routing_note(archive, predecessors, plan):
     need(plan == handoff.render(result, decision["proposal"]), "not the exact successor; stop")
     if decision.get("routing_version") != 1:
         return ""
-    number = 1 + sum(handoff.read_archive(archive / name)[1].get("routing_version") == 1
-                     for name in predecessors[:-1])
+    number, supplied = 1, 0
+    for name in predecessors[:-1]:
+        _, earlier = handoff.read_archive(archive / name)
+        number += earlier.get("routing_version") == 1
+        supplied += earlier.get("scout", {}).get("status") == "supplied"
+    note = ""
+    if decision.get("scout", {}).get("status") == "supplied":
+        note = "\nScout suggestion supplied: record novelty, effect on selection, decision resolved and cost."
+        if supplied == 2:
+            note += " At close, review the first three suggestions under research/delegation.md."
     if number > 6:
-        return ""
+        return note
     task = "compare with the preceding six at close" if number == 6 else "record decision and cost"
-    return f"\nRouting pilot {number}/6: {task}."
+    return f"\nRouting pilot {number}/6: {task}." + note
 
 
 def cycle(lab=handoff.LAB):
@@ -111,7 +119,7 @@ def goal(lab=handoff.LAB):
 Outcome: Grade once from observed evidence, archive the frozen plan and propose one successor. A negative or justified blocked verdict counts.
 Verify: Report decisive evidence, verified origin/main checkpoints, passing `make check` and `python3 -m research.tools.study verify {token}`.
 Constraints: First run make check and python3 -m research.tools.study preflight {token}. Before measuring, preregister with python3 -m research.tools.checkpoint register {token}. Use checkpoint save for every coherent tested change as it lands. Never rerun a graded study or spend on automatic retries.
-Scope: Follow research/agent-lab.md and research/next.md within their caps. No optional agents, full replay, prize submission, background monitoring or successor execution.
+Scope: Follow research/agent-lab.md and research/next.md within their caps. Only the closeout hook may request a stall scout. No other agents, full replay, prize submission, background monitoring or successor execution.
 Stop when: The study closes, the plan changed, closeout fails, or work needs more authority or an unattended wait. Preserve evidence; ask rather than continuing."""
 
 

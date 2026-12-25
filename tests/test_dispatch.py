@@ -1,3 +1,5 @@
+import json
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -62,6 +64,23 @@ class DispatchTests(unittest.TestCase):
         self.assertEqual(run.call_args.kwargs["timeout"], 90)
         self.assertEqual(argv[argv.index("--max-turns") + 1], "1")
         self.assertEqual(argv[argv.index("-t") + 1], "todo")
+
+    def test_cli_cannot_start_an_untriggered_scout(self):
+        path = self.store / "ticket.json"
+        path.write_text(json.dumps(dict(self.t, kind="scout")))
+        with (patch("sys.argv", ["dispatch", str(path), "--run"]),
+              patch.object(d, "dispatch", side_effect=AssertionError),
+              patch("sys.stderr"), self.assertRaises(SystemExit)):
+            d.main()
+
+    def test_worker_using_a_tool_is_not_an_independent_answer(self):
+        model = d.ROUTES["scout"][1]
+        events = [{"type": "system", "subtype": "init", "model": model},
+                  {"type": "tool_use", "name": "todo"},
+                  {"type": "result", "exit_code": 0, "text": "Idea"}]
+        result = subprocess.CompletedProcess([], 0, "\n".join(map(json.dumps, events)))
+        with patch.object(d.subprocess, "run", return_value=result), self.assertRaises(ValueError):
+            d.worker(model, "brief")
 
     def test_reuse_instead_of_second_dispatch(self):
         a = self.go()
