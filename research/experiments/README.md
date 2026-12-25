@@ -69,12 +69,13 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Sign prediction on packed11](packed11-causal-sign-transfer-gate.md) — **blocked at writer identity**. [The reader selects a sign context](packed11-causal-sign-transfer-gate-evidence.md), but the offline evidence lacks a verified BFSGA002 producer. A training export labeled FX2TFWP5 is not enough. No transfer test or local savings measurement.
 
-[Brainfreeze producer provenance](brainfreeze-producer-provenance-audit.md) — preregistered comparison of the named export path with the shipped sign reader.
+[Brainfreeze producer provenance](brainfreeze-producer-provenance-audit.md) — **blocked on the required writer again**. [The selected exporter writes FX2TFWP5](brainfreeze-producer-provenance-audit-evidence.md), not BFSGA002. No conversion verified. Park direct replication; no local score change. [Six-cycle routing comparison](brainfreeze-producer-provenance-audit-pilot.md).
 
 ## What not to repeat without new evidence
 
 | Hypothesis | Outcome | What would change the decision? |
 |---|---|---|
+| [Direct sign-stream replication](brainfreeze-producer-provenance-audit.md) | The training export and release reader disagree on fields and coding events | An authenticated BFSGA002 writer or producer trace at the pinned revision, not another inventory or a decoder-derived guess |
 | [Final-mixer updates lost to rounding](persistent-mixer-rounding-witness.md) | The archive cannot distinguish a lost addition from a zero update | Synchronized old/new weight bits, attempted operands and update identities under known arithmetic; not another grid audit |
 | [Fixed continuation vote](postprefix-vote-residual-screen-scores.json) | Higher loss in all eight quarters; the vote was right on only 114 of 1,562 strict disagreements | A distinct causal signal supported by primary evidence and fresh evaluation, not a weight search on the same windows |
 | [Adjacent order deltas](order-deltas-result.json) | Reject: 8,329 B larger, one order copy | A lower **compressed** cost, not a shorter intermediate representation |

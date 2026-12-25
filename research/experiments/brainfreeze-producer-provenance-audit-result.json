@@ -1,0 +1,75 @@
+{
+  "study": "brainfreeze-producer-provenance-audit",
+  "plan_sha256": "bc7188b07fb513f057024ac201d2b703aa832486be343299acde471069cd7241",
+  "baseline": "a6c391a6c6665188f76f69acad1c1ae5eed49ee5",
+  "trial": "build/brainfreeze-producer-provenance-audit",
+  "verdict": "blocked",
+  "evidence_level": "mechanism",
+  "blocked_on": "brainfreeze-bfsga002-writer",
+  "reopen": "An authenticated BFSGA002 writer or producer trace for the pinned Brainfreeze revision that shows its dispatch, exact magic, fields, parameters, traversal, resets and coding events against the reader.",
+  "finding": "The named exporter writes FX2TFWP5, not BFSGA002. Reject direct export (A). A separate production step is necessary (B), but the reviewed route supplies no authenticated conversion. The training caller checks FX2TFWP5 and the documented build appends its input unchanged. The reader needs separate magnitude and sign streams, seven signed bytes for each A INT4W tensor and different precision for some other values. Stop blocked on the second writer gate: park direct replication until a specific authenticated writer or producer trace links these fields and events. No local transfer result or measured saving. Recommendation: do not repeat the inventory or infer the writer from the reader. Consider bounding an independent local sign-only change under fixed non-sign decisions. Account for the whole affected stream with both copies, framing, code and options. Raw sign counts or a fraction of a shared coder are not removable bytes. Separate the 877,646 B current shortfall from the conditional challenger scenario. If existing evidence cannot give a discriminating bound, prefer a distinct mechanism or necessary instrument.",
+  "evidence": [
+    {
+      "path": "research/experiments/brainfreeze-producer-provenance-audit-evidence.md",
+      "bytes": 12828,
+      "sha256": "524ad3c88698410d971ea7829539b63496264dced28657379759b66cf69ad398"
+    },
+    {
+      "path": "research/experiments/brainfreeze-producer-provenance-audit-pilot.md",
+      "bytes": 7658,
+      "sha256": "b1b9fe8009bc340958fb3fefd8e440fe2df1315ffe6150cc9eb56e5209a7564a"
+    }
+  ],
+  "revision": "dd24b26ba10332d250e56eb5234a1ffb2b9bf900",
+  "verified_source_blobs": 11,
+  "retrieved_source_bytes": 199802,
+  "selected_output_magic": "FX2TFWP5",
+  "direct_bfsga002_export": false,
+  "post_export_conversions_in_reviewed_path": 0,
+  "actual_release_conversion_count": null,
+  "shipped_magic_observed": null,
+  "producer_reader_agreement": null,
+  "header_bytes": {
+    "selected_export": 24,
+    "pinned_reader": 32
+  },
+  "paper_controls": {
+    "wrong_sign_coordinate_detected": true,
+    "swapped_lengths_detected_at_offsets": [
+      24,
+      28
+    ]
+  },
+  "measured_local_pair_saving_bytes": null,
+  "builds": 0,
+  "codec_runs": 0,
+  "parent_usage": null,
+  "optional_workers": 0,
+  "routing_pilot": {
+    "cycle": 6,
+    "override": false,
+    "decisions_resolved": 1,
+    "decision_scope": "Rejected the direct writer only. Full producer chain remains unresolved.",
+    "repeated_block": true,
+    "verification_failures": 0,
+    "retrospective_query_errors_corrected": 1,
+    "comparison": "research/experiments/brainfreeze-producer-provenance-audit-pilot.md"
+  },
+  "resources": {
+    "entry_to_stop_s": 310,
+    "phase_seconds_approx": {
+      "identity": 13,
+      "retrieval": 40,
+      "forward": 24,
+      "reverse_and_controls": 24,
+      "decision": 8
+    },
+    "cpus": [
+      0
+    ],
+    "memory_limit_mib": 8500,
+    "swap_limit_bytes": 0,
+    "peak_rss_kib": null,
+    "sampled_trial_allocated_bytes": 270336
+  }
+}

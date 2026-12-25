@@ -1,0 +1,60 @@
+{
+  "model": "gpt-6.3-astra",
+  "usage": {
+    "input": 8727,
+    "output": 1405,
+    "total": 10132,
+    "cache_read": 3991,
+    "cache_write": 0
+  },
+  "queries": [
+    {
+      "query": "Hutter Prize Ivanov fx2 source code transformer model compression weights GitHub",
+      "urls": [
+        "https://github.com/blucca/fx2-cmix-transformer-v1",
+        "https://github.com/Sejder/fx2-cmix-T2"
+      ]
+    },
+    {
+      "query": "Hutter Prize Brainfreeze model weights sign compression arithmetic coding GitHub",
+      "urls": [
+        "https://github.com/RileyLeff/cmix-neif-brainfreeze",
+        "https://github.com/andre15silva/hutter-prize"
+      ]
+    }
+  ],
+  "proposal": {
+    "study": "packed11-sign-stream-removal-ceiling",
+    "ranked": [
+      {
+        "title": "Bound the packed11 sign-only removal ceiling",
+        "why": "Advance: Can even a free sign inverse close the 877,646 B current gap with non-sign decisions fixed? A conservative whole-stream bound could eliminate the mechanism without implementing it. The previous-zero context lost 794 B per copy, and two Brainfreeze copies cost 641,140 B more, so neither supports assumed savings. Net contribution is unknown. Rank first for a potentially decisive exclusion within 30 minutes; surviving the bound warrants measurement, not adoption."
+      },
+      {
+        "title": "Instrument the packed11 coder dependency boundary",
+        "why": "Unblock: Can sign-dependent output be isolated from mandatory non-sign output when coder state is shared? A validated boundary and termination trace would enable a tighter bound if existing layout evidence is insufficient. Shared arithmetic state makes event counts and fractional coding costs inadequate. Net contribution is unknown and instrumentation itself saves nothing. Rank second because a bounded 20 to 30 minute acquisition is useful only if the cheaper structural bound cannot discriminate."
+      },
+      {
+        "title": "Diagnose the challenger donor-payload deficit",
+        "why": "Challenge: Does the pending challenger make retaining the packed11 donor payload strategically untenable? A public component-accounting audit could redirect research toward payload prediction rather than model packaging. The donor alone exceeds the reported challenger by 1,390,699 B, but the challenger is neither awarded nor locally reproduced, and comparable component boundaries remain unverified. Net contribution is unknown. Rank third because a 15 to 25 minute audit addresses a conditional target rather than the immediate award gap."
+      }
+    ],
+    "lead": "https://github.com/blucca/fx2-cmix-transformer-v1",
+    "relevance": "Check whether this public implementation documents independently terminated model streams, their framing and the embedding of model copies. Use any matching structure only to locate corresponding pinned local evidence, never to establish packed11 byte ownership by analogy. A shared coder would weaken the exclusion bound and favor instrumentation. This search hit is an unverified lead, not evidence of local equivalence.",
+    "control": "Freeze the local packed11 artifacts underlying 100,298,070 B before options, including the unchanged 93,768,588 B donor payload. Require existing artifact identities, both charged model-copy locations, container boundaries and matching local encoder and decoder evidence. Hold model values, traversal, non-sign coding decisions, donor bytes and unrelated code fixed. Compare against 99,420,424 B for the current award scenario and separately 91,454,110 B only if the reported challenger becomes awarded. Neither local correctness nor resource qualification is established.",
+    "test": "1. Spend 4 minutes checking read-only permission, pinned artifact identities and availability of existing local layout and coding evidence. Do not retrieve or reconstruct the parked Brainfreeze producer. 2. Spend 8 minutes tracing where sign decisions can influence serialized output, including shared coder state, carry propagation, resets, finalization, length fields and enclosing compression. Hypothesis A is that all potentially removable charged bytes together fall short of the current gap; hypothesis B is that their total reaches it. The cheapest discriminator is the union length in charged bytes of conservatively identified affected regions across both copies. 3. Spend 7 minutes mapping those regions to physical offsets. Include each entire affected shared stream through its independent termination, affected framing, padding and any demonstrably removable sign-specific code or charged options. Merge overlaps, count distinct physical copies separately and never count an embedded region twice. Grant zero replacement cost and a free inverse solely for the optimistic ceiling. Keep unknown nonnegative baseline option costs at zero for exclusion; do not credit removal of options absent from the baseline. 4. Spend 6 minutes independently reconciling the interval union against total charged bytes minus proven unaffected bytes using a second layout derivation from reader boundaries or existing extraction records. Require exact agreement and reconciliation to the pinned total. As negative checks, verify the unchanged donor is excluded and duplicated interval entries leave the union unchanged. Check sensitivity by expanding uncertain boundaries to the next proven independent reset or enclosing container and evaluating the equality case at 877,646 B. 5. Spend 5 minutes recording the conservative ceiling, current break-even headroom in bytes and separate conditional challenger result. Preserve original artifacts and unused evaluation data untouched. This is offline static accounting only, with one CPU, 8500 MiB RAM, no swap and 5 GB scratch; no codec execution, full run, external contact or publication.",
+    "budget": 30,
+    "pass": "A verified conservative ceiling of at least 877,646 B leaves the current sign-only hypothesis alive only if the affected boundary is sufficiently resolved to distinguish sign-dependent scope from an indiscriminately included outer container. Record ceiling minus 877,646 B as maximum allowable residual and incremental costs combined, before unknown baseline options. Equality leaves zero headroom. Advance to a tighter measurement only if it can discriminate within the remaining headroom; do not claim feasible savings. The unchanged donor independently rules out the conditional 91,454,110 B target.",
+    "fail": "A verified conservative ceiling strictly below 877,646 B even after expanding uncertain boundaries falsifies sign-only gap closure under the frozen scope. Park that mechanism for the current target and redirect effort toward a change affecting additional charged bytes. Report the minimum residual shortfall as 877,646 B minus the ceiling, before options. This does not reject sign coding as a smaller contribution to a different design.",
+    "stop": "Block as inconclusive if permission, pinned identities, both copy boundaries, code ownership, causal decoding evidence or independent reconciliation is missing; if a shared enclosing stream makes the ceiling non-discriminating; or if any resource or time limit would be exceeded. Request the specific missing packed11 boundary observable through the second-ranked instrument rather than infer removable bytes from sign counts, entropy estimates or coder fractions. Keep Brainfreeze replication parked until an authenticated BFSGA002 writer or producer trace establishes the required fields and events."
+  },
+  "routing_version": 1,
+  "closed": "2026-12-25T17:34:25.521703+00:00",
+  "workers": [],
+  "planner_attempts": 1,
+  "evidence_bytes": 6278,
+  "result_sha256": "72c5ebd729f5cd0c9ecbbc3e83057f2f5d0ad82bb39c1dd6f0401e019ade49e0",
+  "plan_sha256": "bc7188b07fb513f057024ac201d2b703aa832486be343299acde471069cd7241",
+  "context_sha256": "568859413f73e213a41109d7e07d649ff2fd36aea75d73c994eaee704e250e63",
+  "sources_sha256": "fac85bf0c85b7c2755d2473098ad9027eccb75a736375fea76bd1dd4196025bf"
+}
