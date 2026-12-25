@@ -17,3 +17,11 @@
 ## Physical evidence
 
 [Writer and reader trace, interval maps and arithmetic](packed11-sign-stream-removal-ceiling-evidence.md). Both directions recover the same charged regions. No sign-specific boundary appears inside either range stream.
+
+## Decision · blocked on the mandatory non-sign cost
+
+The forecast held for physical coverage only. Each `q + 7` path combines sign and magnitude; even the shared suffix alone spans 5,802,250 B across both files. With tables and potentially affected fields the envelope is 5,806,556 B. Of that, at most 4,928,910 B could be retained or spent on replacement and incremental costs to meet today's target before options. We cannot tell whether the required residual fits. Neither accept nor reject sign-only closure. No measured saving. Even removing everything outside the donor would miss the conditional target by 2,314,478 B.
+
+**Reopen** with a checked coder trace or proof bounding the bytes that must remain under fixed non-sign decisions. Require a precise definition of those decisions for the joint tree, unchanged settled bytes on the control, carry and termination accounting, and agreement with independent decoding. A trace of where bytes are emitted alone is insufficient. Do not repeat the inventory or implement a new predictor on this evidence.
+
+**Receipt.** One static check on 25 December, 17:42:47–17:44:31 UTC (approximately 24/28/17/23/12 s by phase; 346 s from cycle entry through the decision including setup). All controls behaved as specified. CPU 0; read back `cpu.max` 100000/100000, 8,912,896,000 B limit, swap limit and observed swap peak zero. Largest sampled scope `memory.peak` 210,944,000 B, not continuous whole-study telemetry. Trial allocation `du -sB1` 28,672 B after receipts. No optional workers. Parent token use unknown. No new round trip, qualification, candidate or confirmation data. [Grade](packed11-sign-stream-removal-ceiling-result.json).

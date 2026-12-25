@@ -2,16 +2,16 @@
 
 **[Current proposal](next.md)** · [Completed plans and search decisions](experiments/archive/README.md) · [How to finish a study](agent-lab.md#finish-the-active-study-not-just-its-last-command)
 
-[The pinned training exporter](experiments/brainfreeze-producer-provenance-audit-evidence.md) writes FX2TFWP5. The release reader needs separate magnitude and sign streams that the documented build does not add. Park direct replication; no converter was verified. [Both programs need the model](experiments/brainfreeze-model-dependency-gate.md); the [1,041,562 B reduction](experiments/transformer-container-verbatim-gate.md) relative to the public parent is not a sign-coding measurement or a local saving. [Six-cycle routing comparison](experiments/brainfreeze-producer-provenance-audit-pilot.md).
+[Both packed11 copies](experiments/packed11-sign-stream-removal-ceiling-evidence.md) code sign and magnitude together. The 5,806,556 B affected envelope includes mandatory content and framing. To meet the current target, at most 4,928,910 B of that budget could return as retained bytes and new costs before options. No measured saving. [Direct Brainfreeze replication](experiments/brainfreeze-producer-provenance-audit-evidence.md) stays parked pending an authenticated BFSGA002 writer or producer trace. [Six-cycle routing comparison](experiments/brainfreeze-producer-provenance-audit-pilot.md).
 
 ## Decision context
 
 - Control: Local [packed11](experiments/packed11-release.json) 100,298,070 B before options, including 93,768,588 B reused donor payload. Only bounded checks, no full round trip or resource qualification.
 - Award: [Table](https://www.hutter1.net/prize/#prev) checked 21 Dec 2026: Ivanov 100,424,672 B. [Rule](https://www.hutter1.net/prize/hrules.htm) and table imply conservative target 99,420,424 B; local gap 877,646 B before options.
 - Challenger: [Mahoney, 19 Dec 2026](https://groups.google.com/g/hutter-prize/c/cgyR49zT6sk) reports Brainfreeze passed testing at 92,377,889 B, open for comment, not an award. [Donor alone exceeds it by 1,390,699 B](experiments/adaptive-ctw-discount-evidence-gate-evidence.md). If awarded, a 1% cut implies 91,454,110 B, gap 8,843,960 B before options.
-- Lead: Can a sign-only change on packed11 cover the current gap even with a free inverse? Bound the whole affected stream under fixed non-sign choices, not raw sign counts.
-- Blocker: [Direct replication parked](experiments/brainfreeze-producer-provenance-audit.md) after two blocks. Require a new authenticated BFSGA002 writer or producer trace covering headers, parameters, order and events.
-- Counterevidence: The exporter writes FX2TFWP5. Two Brainfreeze copies cost 641,140 B more than packed11. The [previous-zero context](experiments/packed-eleven-causal-weight-context-screen.md) added 794 B per copy vs adaptive control.
+- Lead: Can a checked lower bound on mandatory non-sign output rule out a 438,823 B cut per identical model copy?
+- Blocker: [Joint signed leaves](experiments/packed11-sign-stream-removal-ceiling.md) have no sign stream. Need a verified bound with non-sign choices explicit, carry and termination included, and both copies charged. Physical coverage is not savings.
+- Counterevidence: [Both range suffixes](experiments/packed11-sign-stream-removal-ceiling-evidence.md) span 5,802,250 B together, including other tensors. The [previous-zero context](experiments/packed-eleven-causal-weight-context-screen.md) added 794 B per copy vs adaptive control.
 
 Routing check, 21 Dec: the first selection failed validation, not a scientific test. It copied long role descriptions instead of the literal `Advance:`, `Unblock:` and `Challenge:` prefixes in `why`. Its second title began with `Establish`, outside the allowed first words `Benchmark`, `Bound`, `Diagnose`, `Instrument`, `Review`, `Derive`, `Reproduce`, `Test`.
 

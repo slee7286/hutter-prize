@@ -1,0 +1,60 @@
+{
+  "model": "gpt-6.3-astra",
+  "usage": {
+    "input": 12878,
+    "output": 1575,
+    "total": 14453,
+    "cache_read": 8248,
+    "cache_write": 0
+  },
+  "queries": [
+    {
+      "query": "range coder implementation ShiftLow carry cache FlushData LZMA SDK RangeEnc 7zip github",
+      "urls": [
+        "https://github.com/CommitteeOfZero/lzma-sdk/blob/master/C/LzmaEnc.c",
+        "https://github.com/ulwanski/lzma/blob/master/sdk/LzmaEnc.c"
+      ]
+    },
+    {
+      "query": "arithmetic coding finite precision termination pending bits underflow reference implementation Nayuki arithmetic coder",
+      "urls": [
+        "https://github.com/nayuki/Reference-arithmetic-coding/blob/master/java/src/ArithmeticEncoder.java",
+        "https://www.nayuki.io/page/reference-arithmetic-coding"
+      ]
+    }
+  ],
+  "proposal": {
+    "study": "joint-leaf-magnitude-floor",
+    "ranked": [
+      {
+        "title": "Derive a mandatory magnitude coding floor",
+        "why": "Advance: Can perfect sign information close the gap while preserving the existing joint model's magnitude probabilities? Derive a finite-precision lower bound for that explicitly restricted family before building a predictor. A floor above 4,928,910 B across both copies eliminates it; a lower floor leaves it open, not proven profitable. Net contribution is unknown. The 5,806,556 B coverage includes unrelated content, and the previous-zero context lost 794 B per copy. First because a checked inequality could retire the mechanism within 30 minutes without a codec run."
+      },
+      {
+        "title": "Instrument exact joint leaf probability recovery",
+        "why": "Unblock: Can the pinned writer and reader independently recover both sign alternatives from the same pre-symbol state without changing adaptation? A bounded read-only instrumentation design would supply the missing probability observable if the derivation cannot establish it; disagreement would block the marginal model. Allow 20 minutes for feasibility, with no direct charged-byte contribution. The joint q+7 path supplies no separate sign event, and a byte trace alone cannot establish the floor. Second because this enables a decision rather than making one."
+      },
+      {
+        "title": "Bound the donor replacement break-even",
+        "why": "Challenge: Would an independently available, causally decodable donor alternative make replacing the payload a stronger baseline than shrinking the model? A qualified existing comparator below the residual payload budget would redirect research; none would leave replacement unsubstantiated. Allow 10 minutes for a comparator eligibility check; net contribution is unknown. The donor alone exceeds the conditional target by 2,314,478 B, but the pending challenger is neither awarded nor a local interchangeable payload. Third because no qualified alternative is identified and the current award does not itself force replacement."
+      }
+    ],
+    "lead": "https://github.com/ulwanski/lzma/blob/master/sdk/LzmaEnc.c",
+    "relevance": "Check the candidate implementation's range normalization, delayed carry and final flush for proof obligations that might also apply locally. Contrast the alternative Nayuki arithmetic-coder search lead on buffered termination. Neither search hit establishes the packed11 convention; only the pinned local transitions can justify a byte bound.",
+    "control": "Freeze the reported packed11 total of 100,298,070 B before options, including the unchanged 93,768,588 B donor, both identical charged asset copies and all bytes outside the established affected union. Use the pinned writer and EOF reader as matched controls, not a reconstructed Brainfreeze producer. Preserve tensor traversal, actual decoded values, pre-symbol model state, adaptation after each complete value, unrelated coding choices, stream resets and termination convention. Restrict the rival to coding magnitude with the sum of the original signed leaf probabilities at that state, zero counted once, followed by a free sign oracle solely for an optimistic bound. Exclude sign-conditioned magnitude prediction, changed adaptation and arbitrary recoding. The oracle is not a deployable causal decoder. Use 99,420,424 B as the current scenario target; 91,454,110 B is conditional on a future award, not a local result.",
+    "test": "1. In 4 minutes check permission for read-only analysis and availability of pinned local transition definitions, independent reader evidence and existing exact state records or certified aggregate bounds. Do not run codecs or acquire external material. Stop if the inputs cannot support a whole-asset inequality. 2. In 7 minutes define the competing explanations: mandatory magnitude and unrelated output alone exceed the return budget, or the fixed marginal model leaves enough theoretical room that this exclusion fails. At each signed value derive both legal leaf masses from the same pre-value state, including branch-local updates on hypothetical paths; sum opposite signs only for equal magnitudes. Preserve actual-value updates afterward. Require a specified integer cumulative-frequency construction, rounding rule and magnitude order shared by encoder and decoder. 3. In 9 minutes derive a conservative upper bound on retained interval width per fixed event over all permitted normalized input states, including integer rounding. Compose these bounds with the actual normalization radix and proven initial and terminal width limits to lower-bound required normalization digits. Convert to mandatory settled bytes only through a proved local invariant accounting for cached digits, carry chains, resets and final flush. Include unrelated events in shared streams and only independently mandatory framing inside the union; give all unproved costs a zero floor. Count disjoint streams once per charged copy. The cheapest discriminator is the certified total floor in B, not entropy or emitted-byte attribution. 4. In 7 minutes independently check the recurrence against reader interval boundaries and existing untouched control records, requiring exact settled-byte agreement through termination and independent recovery of original values. Check zero, extreme legal leaves, a carry chain and finalization. As negative controls require the unfurled tree to admit the actual control length and prohibit double-counting zero. Widen rounding and pending-byte allowances conservatively and check whether the decision survives. Reserve an existing independent stream or trace segment for verification rather than fitting the inequality. 5. In 3 minutes compare the conservative two-copy floor with 4,928,910 B. Record assumptions and any unbounded term. No full run, predictor implementation, producer search or new data collection.",
+    "budget": 30,
+    "pass": "A verified mandatory floor of at least 4,928,911 B across the affected union, surviving conservative sensitivity checks and independent control validation, caps the possible reduction below 877,646 B before options. Retire this fixed-marginal sign-only family for the current target, not all joint-model changes. The conditional challenger target is already unreachable with the donor fixed.",
+    "fail": "A valid floor of at most 4,928,910 B fails to exclude the family. Report the remaining upper bound on gross savings as 5,806,556 B minus the floor, not measured savings. If the bound is loose, seek a tighter exact observable; only a separately verified attainable coding cost with room for causal sign prediction and implementation overhead would justify an intervention.",
+    "stop": "Block as inconclusive if permission, exact whole-asset inputs, counterfactual leaf probabilities, integer coding rules, carry or termination invariants, independent decoding evidence or untouched validation records are missing, or if a control disagrees. Name the missing instrument: a synchronized pre-value writer and independent reader state record with branch probabilities, interval transitions, pending carry, settled bytes and flush boundaries. Do not substitute physical coverage or fractional bit estimates. Park after a second block on the same fact without that new instrument. Stop at 30 minutes total, one CPU, 8500 MiB RAM, no swap and 5 GB scratch; no codec execution is authorized, and any separately authorized future phase would require offline isolation and a 240 s cap."
+  },
+  "routing_version": 1,
+  "closed": "2026-12-25T17:48:40.661650+00:00",
+  "workers": [],
+  "planner_attempts": 1,
+  "evidence_bytes": 6053,
+  "result_sha256": "ee34602f55df598c8838be2146f42f7c166ea4e4211dce8c07490536072e97c7",
+  "plan_sha256": "bc328aedf54187f40abb7132619831fc5ed2a44cd224866e77db0b43f06f37c0",
+  "context_sha256": "95176ab59d51e2f86cf9a12965ee2861ec348befe345609d49291d47c385a92f",
+  "sources_sha256": "193c7bf4aba9babd44965c6025ff9a665cc1be87cb193d0e95a6ae9384c90185"
+}

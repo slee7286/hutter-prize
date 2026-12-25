@@ -1,0 +1,195 @@
+{
+  "study": "packed11-sign-stream-removal-ceiling",
+  "plan_sha256": "bc328aedf54187f40abb7132619831fc5ed2a44cd224866e77db0b43f06f37c0",
+  "baseline": "caaed089c30f38b74c6ada0a057b321e3a58490c",
+  "trial": "build/packed11-sign-stream-removal-ceiling",
+  "verdict": "blocked",
+  "evidence_level": "measured",
+  "blocked_on": "packed11-mandatory-nonsign-bytes",
+  "reopen": "A checked bound on mandatory output for explicit fixed non-sign decisions in the joint tree. Validate unchanged settled control bytes, carry and finalization, independent decoding and both charged copies.",
+  "finding": "Both pinned copies match the complete packed11 asset. Writer and EOF reader maps agree. A signed INT4 value is one q+7 path, not magnitude plus a separate sign event. The shared range streams span 5,802,250 B together. Including packed tables, padding, possible tags and length fields gives 5,806,556 B of physical coverage; at most 4,928,910 B can return as mandatory content and new costs to close the current 877,646 B gap before options. This does not isolate sign cost: neither exclusion nor feasibility follows. No measured savings. The donor alone exceeds the conditional 91,454,110 B target by 2,314,478 B. Recommendation: seek a discriminating local instrument or derivation before any sign predictor. Specify which non-sign choices are fixed in this joint tree and how to bound their mandatory output. A byte-emission trace, raw counts or fractional allocations alone cannot do that. Do not repeat layout accounting. Keep direct Brainfreeze replication parked without a new authenticated BFSGA002 writer or producer trace.",
+  "evidence": [
+    {
+      "path": "research/experiments/packed11-sign-stream-removal-ceiling-evidence.md",
+      "bytes": 9628,
+      "sha256": "cfbaf241cbda7d2570dec89c401576036f8e35999d1b78c093e86fcd41c9b0e0"
+    }
+  ],
+  "files": {
+    "cmix": {
+      "spans": {
+        "code": [
+          0,
+          167504
+        ],
+        "dictionary": [
+          167504,
+          267600
+        ],
+        "order": [
+          267600,
+          455294
+        ],
+        "weights": [
+          455294,
+          3358572
+        ],
+        "footer": [
+          3358572,
+          3358588
+        ]
+      },
+      "model": {
+        "header": [
+          455294,
+          455310
+        ],
+        "tables": [
+          455310,
+          457447
+        ],
+        "range_stream": [
+          457447,
+          3358572
+        ],
+        "padding_bits": 2
+      },
+      "cost": {
+        "range": 2901125,
+        "body": 2903262,
+        "fields": 2903278,
+        "model_word": 2903282,
+        "model_footer": 2903294,
+        "stress": 3070798
+      },
+      "total": 3358588
+    },
+    "archive9": {
+      "spans": {
+        "code": [
+          0,
+          167504
+        ],
+        "dictionary": [
+          167504,
+          267600
+        ],
+        "weights": [
+          267600,
+          3170878
+        ],
+        "payload": [
+          3170878,
+          96939466
+        ],
+        "footer": [
+          96939466,
+          96939482
+        ]
+      },
+      "model": {
+        "header": [
+          267600,
+          267616
+        ],
+        "tables": [
+          267616,
+          269753
+        ],
+        "range_stream": [
+          269753,
+          3170878
+        ],
+        "padding_bits": 2
+      },
+      "cost": {
+        "range": 2901125,
+        "body": 2903262,
+        "fields": 2903278,
+        "model_word": 2903282,
+        "model_footer": 2903294,
+        "stress": 3070798
+      },
+      "total": 96939482
+    }
+  },
+  "accounting_columns": [
+    "union_bytes",
+    "complement_bytes",
+    "current_headroom_bytes",
+    "conditional_shortfall_bytes"
+  ],
+  "pair_accounting": {
+    "range": [
+      5802250,
+      94495820,
+      4924604,
+      3041710
+    ],
+    "body": [
+      5806524,
+      94491546,
+      4928878,
+      3037436
+    ],
+    "fields": [
+      5806556,
+      94491514,
+      4928910,
+      3037404
+    ],
+    "model_word": [
+      5806564,
+      94491506,
+      4928918,
+      3037396
+    ],
+    "model_footer": [
+      5806588,
+      94491482,
+      4928942,
+      3037372
+    ],
+    "stress": [
+      6141596,
+      94156474,
+      5263950,
+      2702364
+    ]
+  },
+  "control_bytes": 100298070,
+  "current_target_bytes": 99420424,
+  "current_gap_bytes": 877646,
+  "conditional_target_bytes": 91454110,
+  "conditional_gap_bytes": 8843960,
+  "donor_bytes": 93768588,
+  "conditional_donor_excess_bytes": 2314478,
+  "duplicate_checks": 12,
+  "donor_overlaps_rejected": 6,
+  "identity_checks": 27,
+  "mandatory_nonsign_bytes": null,
+  "measured_local_pair_saving_bytes": null,
+  "option_cost_bytes": null,
+  "builds": 0,
+  "codec_runs": 0,
+  "parent_usage": null,
+  "optional_workers": 0,
+  "resources": {
+    "entry_to_stop_s": 346,
+    "phase_seconds_approx": {
+      "identity": 24,
+      "dependency_trace": 28,
+      "forward_map": 17,
+      "reverse_and_controls": 23,
+      "decision": 12
+    },
+    "cpus": [
+      0
+    ],
+    "cpu_quota_percent": 100,
+    "memory_limit_mib": 8500,
+    "swap_limit_bytes": 0,
+    "largest_sampled_scope_peak_bytes": 210944000,
+    "sampled_trial_allocated_bytes": 28672
+  }
+}
