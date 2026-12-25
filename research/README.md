@@ -2,16 +2,16 @@
 
 **[Current proposal](next.md)** · [Completed plans and search decisions](experiments/archive/README.md) · [How to finish a study](agent-lab.md#finish-the-active-study-not-just-its-last-command)
 
-[The donor already has the fx2-cmix removals](experiments/donor-predictor-pruning-attribution-evidence.md). No local saving measured. [Matrix and magnitude alone](experiments/packed11-exchangeable-sign-cost-gate-evidence.md) cannot close the gap with a separate arithmetic sign tag. [Direct Brainfreeze replication](experiments/brainfreeze-producer-provenance-audit-evidence.md) stays parked pending an authenticated BFSGA002 writer or producer trace. [Six-cycle routing comparison](experiments/brainfreeze-producer-provenance-audit-pilot.md).
+[Muting the first surviving word match](experiments/surviving-match-neutralization-gate.md) changed predictions but saved no bytes on the diagnostic prefix. [Historical removals](experiments/donor-predictor-pruning-attribution-evidence.md) are already in the donor. [Matrix and magnitude alone](experiments/packed11-exchangeable-sign-cost-gate-evidence.md) cannot close the gap with a separate arithmetic sign tag. [Direct Brainfreeze replication](experiments/brainfreeze-producer-provenance-audit-evidence.md) stays parked pending an authenticated BFSGA002 writer or producer trace. [Six-cycle routing comparison](experiments/brainfreeze-producer-provenance-audit-pilot.md).
 
 ## Decision context
 
 - Control: Local [packed11](experiments/packed11-release.json) 100,298,070 B before options, including 93,768,588 B reused donor payload. Only bounded checks, no full round trip or resource qualification.
 - Award: [Table](https://www.hutter1.net/prize/#prev) checked 21 Dec 2026: Ivanov 100,424,672 B. [Rule](https://www.hutter1.net/prize/hrules.htm) and table imply conservative target 99,420,424 B; local gap 877,646 B before options.
 - Challenger: [Mahoney, 19 Dec 2026](https://groups.google.com/g/hutter-prize/c/cgyR49zT6sk) reports Brainfreeze passed testing at 92,377,889 B, open for comment, not an award. [Donor alone exceeds it by 1,390,699 B](experiments/adaptive-ctw-discount-evidence-gate-evidence.md). If awarded, a 1% cut implies 91,454,110 B, gap 8,843,960 B before options.
-- Lead: Can we isolate a decoder-visible change to a still-active predictor using paired, terminated streams on the [qualified prefix](experiments/packed-eleven-exit-requalification.md)?
-- Blocker: A copied donor or [settled bytes without flush](experiments/continuous-donor-extension-gate.md) cannot measure a changed stream. Require matched initialization, a byte-exact unchanged arm, fresh candidate encode/decode and separate charged costs.
-- Counterevidence: [fx2-cmix pruning](experiments/donor-predictor-pruning-attribution-evidence.md) already removed six matches and seven double-indirect keys. The 1,785,194 B historical difference is for whole packages, not pruning alone.
+- Lead: Does a matched parent comparison for the challenger identify a distinct decoder-causal prediction change worth testing on the donor?
+- Blocker: Package differences cannot identify mechanisms. Require isolated settings and component costs. [Direct sign replication](experiments/brainfreeze-producer-provenance-audit.md) needs a verified BFSGA002 producer or trace.
+- Counterevidence: [Muting match 433](experiments/surviving-match-neutralization-gate.md) changed 81,884 coder inputs but both bodies were 5,831 B with exact inverses. Used prefix only. Historical fx2 removals are already present.
 
 Routing check, 21 Dec: the first selection failed validation, not a scientific test. It copied long role descriptions instead of the literal `Advance:`, `Unblock:` and `Challenge:` prefixes in `why`. Its second title began with `Establish`, outside the allowed first words `Benchmark`, `Bound`, `Diagnose`, `Instrument`, `Review`, `Derive`, `Reproduce`, `Test`.
 

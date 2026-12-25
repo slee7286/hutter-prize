@@ -1,0 +1,27 @@
+{
+  "study": "surviving-match-neutralization-gate",
+  "plan_sha256": "d0b6d34e71461225c58872ea793caa8539e659b4e789860ad93ba66aef9b821c",
+  "baseline": "6e3325f0d71a8d8fb6ac42977363da3d5e6287ce",
+  "trial": "build/surviving-match-neutralization-gate",
+  "verdict": "park",
+  "evidence_level": "measured",
+  "finding": "Park neutralization of the first surviving word match (outer slot 433). On the previously used 65,536-byte intermediate prefix, the control matched the archived flushed body byte for byte. The candidate zeroed 524,288 nonneutral contributions. All 16 indirect initialization offsets and the first unmodified vector agreed. Only slot 433 changed at intervention. The coder grid first changed at bit 107 and differed on 81,884 bits. The streams differed but both terminated at 5,831 B and decoded exactly in separate sandboxes. Difference 0 B, not a no-op. Neither harmful interference nor useful contribution was resolved at one-byte sensitivity. No conclusion on untouched data, redundancy, program or net package cost. Recommendation: keep the paired instrument, not a slot sweep. Seek a distinct high-impact decoder-causal mechanism with primary evidence, preferably a matched comparison of the challenger with its documented parent. Do not attribute bundled package differences, revive the fixed continuation blend or repeat the BFSGA002 audit without an authenticated producer or trace.",
+  "control_body_bytes": 5831,
+  "candidate_body_bytes": 5831,
+  "candidate_minus_control_bytes": 0,
+  "selector_cost_bytes": null,
+  "decoder_delta_bytes": null,
+  "pair_saving_bytes": null,
+  "evidence": [
+    {
+      "path": "research/experiments/surviving-match-neutralization-gate-control.json",
+      "bytes": 9512,
+      "sha256": "d0dac059a227e1dc6ecf59b078e79338d98e8acec5953d0a9a74f1f919d24a60"
+    },
+    {
+      "path": "research/experiments/surviving-match-neutralization-gate-capture.json",
+      "bytes": 7151,
+      "sha256": "089eafbd88b2eddeefab087e18374483dabc638529bc04f4df5e38c3550729ef"
+    }
+  ]
+}

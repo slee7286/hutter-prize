@@ -1,0 +1,60 @@
+{
+  "model": "gpt-6.3-astra",
+  "usage": {
+    "input": 12909,
+    "output": 1222,
+    "total": 14131,
+    "cache_read": 8228,
+    "cache_write": 0
+  },
+  "queries": [
+    {
+      "query": "Brainfreeze Hutter prize compressor source code parent cmix prediction ablation",
+      "urls": [
+        "https://github.com/RileyLeff/cmix-neif-brainfreeze",
+        "https://github.com/RileyLeff/cmix-neif-brainfreeze/releases/tag/v1.0"
+      ]
+    },
+    {
+      "query": "cmix-neif-2.0 enwik9 compression improvements preprocessing dictionary executable size breakdown parent baseline",
+      "urls": [
+        "https://encode.su/threads/4621-prep9-the-enwik9-preprocessor-from-cmix-neif-2-0",
+        "https://github.com/sgyorgy/cmix-neif-2.0"
+      ]
+    }
+  ],
+  "proposal": {
+    "study": "brainfreeze-parent-attribution-gate",
+    "ranked": [
+      {
+        "title": "Review Brainfreeze against its documented parent for isolated prediction gains",
+        "why": "Advance: Does the challenger supply evidence for a distinct decoder-causal prediction change transferable to the donor? A 25-minute primary-source audit could qualify one intervention or reject attribution from the available comparisons. Net contribution is unknown. The pending result is not an award or a local measurement, and the slot 433 result shows that changed coder inputs need not save even one byte. First because it can redirect donor research without another speculative codec run."
+      },
+      {
+        "title": "Instrument charged component accounting for the challenger and parent",
+        "why": "Unblock: Can payload changes be separated from executable, dictionary, transformer and other charged component changes? A bounded 20-minute accounting feasibility check could establish whether a matched comparison is observable or requires unavailable artifacts. Net contribution is unknown. Even exact component totals cannot isolate bundled predictor changes, so this ranks below examining whether primary evidence already provides that isolation."
+      },
+      {
+        "title": "Bound preprocessing gains against dictionary and reconstruction costs",
+        "why": "Challenge: Could a reversible preprocessing change outperform predictor modification after charging its dependencies? Retain preprocessing as the independent rival because the parent search lead suggests a concrete dictionary tradeoff, while the failed slot intervention weakens arbitrary predictor selection. No separate scout proposal was supplied. A 20-minute evidence-based break-even check could promote preprocessing or eliminate a documented variant. Net contribution is unknown; a different corpus or compressed dictionary proxy cannot establish donor savings. Third because transfer and matched charged costs remain unverified."
+      }
+    ],
+    "lead": "https://github.com/RileyLeff/cmix-neif-brainfreeze/releases/tag/v1.0",
+    "relevance": "The search result identifies a possible release and names cmix-neif-2.0 commit 35d1957 as its parent. Verify both identities, the relationship to the 19 Dec 2026 pending report, and whether release records contain isolated settings, matched measurements and component costs. The search snippet establishes none of those comparisons.",
+    "control": "Use the verified Brainfreeze submission revision and its verified immediate documented parent, provisionally cmix-neif-2.0 commit 35d1957. Require an existing matched comparison on identical input and extent with fixed preprocessing, dictionaries, model assets, arithmetic, initialization, update order, coder termination and charging conventions except for one identified change. Local packed11 remains a separate unqualified reference at 100,298,070 B before options, including 93,768,588 B of donor payload. Its current gap is 877,646 B; the conditional gap is 8,843,960 B only if the reported challenger is awarded. Neither gap establishes transfer.",
+    "test": "1. Spend 4 minutes confirming permission for read-only review and availability of the public release, parent and measurement records within the resource limits. Do not run codecs or retrieve executable artifacts for execution. 2. Spend 5 minutes authenticating the release-to-report mapping and resolving the parent revision from primary provenance. Record conflicting identities rather than choosing by package size. 3. Spend 6 minutes checking the competing explanations: A, an isolated causal predictor improves coding; B, preprocessing, assets, packaging or bundled settings account for the apparent advantage. Locate the cheapest separating observation: an existing paired, terminated payload difference in integer bytes with the predictor alone switched, plus separately charged component differences in bytes. Require documented exact reconstruction and trace the prediction to state available before decoding the affected symbol. 4. Spend 6 minutes checking matched settings and negative controls: unchanged-arm identity where recorded, unchanged unrelated components, no historical pruning already present in the donor, no future-symbol dependency and no unexplained residual in package accounting. Compute parent minus candidate charged bytes once from disjoint components; require one-byte resolution and check whether rounding or documented run variability could reverse the sign. 5. Spend 4 minutes independently reconciling the comparison against a separate primary measurement record or independently checkable component manifest and the corresponding source change. Check whether the mechanism is absent from the active donor and can be isolated without an unavailable producer. Preserve all local inputs, including untouched data, for later authorized testing; the used prefix is not independent evidence. Review only, one CPU, 8500 MiB RAM, no swap, 5 GB scratch, no codec phases or full run.",
+    "budget": 25,
+    "pass": "Qualify one mechanism for a separately authorized donor test only if verified matched records isolate it, demonstrate exact reconstruction, show at least 1 B of positive charged savings beyond reported uncertainty, reconcile component accounting independently and establish a distinct decoder-causal donor intervention. Report the observed scope and byte delta without extrapolating to either gap. This qualifies a hypothesis, not a local improvement.",
+    "fail": "Reject the proposed predictor attribution if a verified isolated comparison has nonpositive charged savings at adequate sensitivity, the apparent saving is fully attributable to other components, or the mechanism is already present or decoder-infeasible on the donor. Redirect attention to the independently supported alternative rather than another match-slot sweep. A negative result does not invalidate the challenger's reported package performance.",
+    "stop": "Stop as inconclusive at 25 minutes or immediately if permission, provenance, isolated settings, exact byte accounting, independent verification or causal observability is missing. A bundled release comparison, rounded rate, source diff alone or unverified search hit is insufficient. Name the missing record and pursue component instrumentation only if a specific accessible artifact can supply it; otherwise park attribution. Do not reopen direct sign replication without an authenticated BFSGA002 producer or trace, execute codecs, contact anyone or publish."
+  },
+  "routing_version": 1,
+  "closed": "2026-12-25T19:06:42.546939+00:00",
+  "workers": [],
+  "planner_attempts": 1,
+  "evidence_bytes": 5901,
+  "result_sha256": "7cdca0efc8b0b5f04c81c4e27ed8f84c46fe6bb4738aad3b8b714d2670a93edf",
+  "plan_sha256": "d0b6d34e71461225c58872ea793caa8539e659b4e789860ad93ba66aef9b821c",
+  "context_sha256": "81c437d68e5dc7f9951cc71215d1770b60a00a86f833ea3cfb19b9f09dc0450f",
+  "sources_sha256": "3b7bf9fd4de7dfebe6c5f8205252c9169738c73859732b50b650a5952edda411"
+}

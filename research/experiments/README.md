@@ -79,12 +79,13 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Donor predictor pruning](donor-predictor-pruning-attribution.md) — **fail for transfer**. [Source comparison](donor-predictor-pruning-attribution-evidence.md) places the donor on the already-pruned side. The 1,785,194 B historical package difference includes other changes; the pruning-only effect is unknown. [Grade](donor-predictor-pruning-attribution-result.json).
 
-[One surviving match input](surviving-match-neutralization-gate.md) — registered. Compare two fresh terminated streams with independent prefix inverses.
+[One surviving match input](surviving-match-neutralization-gate.md) — **park**. Muting word key `{0}` changed 81,884 coding probabilities but the [control](surviving-match-neutralization-gate-control.json) and [candidate](surviving-match-neutralization-gate-capture.json) both terminated at 5,831 B. Both restored all 65,536 bytes. [Grade](surviving-match-neutralization-gate-result.json).
 
 ## What not to repeat without new evidence
 
 | Hypothesis | Outcome | What would change the decision? |
 |---|---|---|
+| [Mute outer match 433](surviving-match-neutralization-gate.md) | Distinct streams but no resolved byte benefit on the used prefix | Independent evidence predicting a resolvable effect on a different authorized extent, not a slot sweep |
 | [Repeat fx2-cmix pruning](donor-predictor-pruning-attribution-evidence.md) | All six removed outer matches and seven dropped double-indirect keys are already absent | Show a target on the active donor path and isolate its effect with surviving state fixed; no count-based deletions |
 | [Direct sign-stream replication](brainfreeze-producer-provenance-audit.md) | The training export and release reader disagree on fields and coding events | An authenticated BFSGA002 writer or producer trace at the pinned revision, not another inventory or a decoder-derived guess |
 | [Final-mixer updates lost to rounding](persistent-mixer-rounding-witness.md) | The archive cannot distinguish a lost addition from a zero update | Synchronized old/new weight bits, attempted operands and update identities under known arithmetic; not another grid audit |
