@@ -75,7 +75,7 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Joint-leaf magnitude floor](joint-leaf-magnitude-floor.md) — **fail to exclude**. [Even with free signs](joint-leaf-magnitude-floor-evidence.md), both copies require at least 4,486,732 B. At most 442,178 B remain for real signs and all other costs above the floor. No measured saving.
 
-[Matrix and magnitude sign bound](packed11-exchangeable-sign-cost-gate.md) — registered comparison of causal half-count predictions and fitted sign probabilities against the two-copy allowance.
+[Matrix and magnitude sign bound](packed11-exchangeable-sign-cost-gate.md) — **fail**. [Best fixed probabilities](packed11-exchangeable-sign-cost-gate-evidence.md) still require 654,541 B per copy against 221,089 B available. The causal half-count estimator needs at least 655,153 B. Excludes closing the gap under the separate-tag contract, not history-dependent prediction.
 
 ## What not to repeat without new evidence
 

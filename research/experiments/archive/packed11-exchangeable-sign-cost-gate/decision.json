@@ -1,0 +1,60 @@
+{
+  "model": "gpt-6.3-astra",
+  "usage": {
+    "input": 13014,
+    "output": 1265,
+    "total": 14279,
+    "cache_read": 8318,
+    "cache_write": 0
+  },
+  "queries": [
+    {
+      "query": "Hutter Prize Ivanov fx2 implementation github prediction context mixing enwik9 source",
+      "urls": [
+        "https://github.com/Sejder/fx2-cmix-T2",
+        "https://github.com/403access/hutter-prize"
+      ]
+    },
+    {
+      "query": "site:groups.google.com Hutter Prize Brainfreeze fx2-cmix-T improvements compression prediction ablation runtime",
+      "urls": [
+        "https://groups.google.com/g/Hutter-Prize/c/pNcHQfyrF3U",
+        "https://groups.google.com/g/Hutter-Prize/c/NcFEFMNMsd8/m/c1ICyF7ZAAAJ"
+      ]
+    }
+  ],
+  "proposal": {
+    "study": "donor-predictor-pruning-attribution",
+    "ranked": [
+      {
+        "title": "Review predictor pruning against its parent",
+        "why": "Advance: Can removing redundant predictors improve donor compression rather than merely release compute for another model? A public discussion lead names concrete removals, making causal attribution cheaper than implementing a speculative predictor. The measured sign ceiling redirects attention to the donor. Net contribution unknown; the strongest contrary indication is that pruning bought time for increased complexity elsewhere. Rank first because a matched ablation could qualify or eliminate a specific intervention within 30 minutes."
+      },
+      {
+        "title": "Instrument donor prediction event accounting",
+        "why": "Unblock: Can the pinned donor expose synchronized prediction events and actual arithmetic output bytes for matched bounded comparisons? A validated observable would distinguish prediction changes from coder overhead and enable subsequent interventions. Allow 30 minutes for feasibility and instrumentation only; direct net contribution is zero. The reused payload does not establish availability of a compatible producer or replay state. Rank second because measurement infrastructure alone cannot identify which mechanism deserves testing."
+      },
+      {
+        "title": "Review transformer successor against its parent",
+        "why": "Challenge: Does an independently developed fx2-cmix-T successor offer stronger evidence for changing the neural predictor instead of pruning conventional predictors? The repository lead suggests a named parent comparison, but neither an isolated improvement nor compatibility with the local donor is established. Net contribution unknown; allow 25 minutes for source review. Rank third because bundled architecture changes and additional model costs could obscure attribution, and the search hit establishes neither an award nor local feasibility."
+      }
+    ],
+    "lead": "https://groups.google.com/g/Hutter-Prize/c/NcFEFMNMsd8/m/c1ICyF7ZAAAJ",
+    "relevance": "Check the original dated discussion for the reported removal of seven indirect nonstationary predictors, six match predictors and three mixers. Seek the author's exact parent and child implementations, isolated byte comparisons and evidence that slower replacement modeling consumed the released compute. The snippet suggests a timing tradeoff, not demonstrated payload savings. A bundled improvement alone would not qualify pruning.",
+    "control": "Freeze local packed11 at 100,298,070 B before options, including the unchanged 93,768,588 B donor. The current conservative gap is 877,646 B; the conditional challenger gap is 8,843,960 B, not an awarded or local comparison. For historical attribution require an identified parent revision versus the same revision with only the named pruning change, identical input extent, preprocessing, model assets, initialization, arithmetic coding and termination. Verify the affected predictors still exist in the pinned donor before considering transfer. Historical results never substitute for local charged bytes.",
+    "test": "1. Spend 4 minutes checking permission for public read-only review and access to appropriately licensed source or existing local evidence. No execution, downloads of codecs, contact or publication. 2. Spend 6 minutes locating the dated primary statement and its named implementation revisions. Freeze two explanations: redundant predictions degrade the mixture, so pruning alone lowers coded bytes; or pruning only releases compute and any gain requires replacement modeling. 3. Spend 8 minutes tracing the named predictors through encoder and decoder source, checking identical causal state availability, update order, mixer input dimensions and whether the local donor already incorporates the removals. Reject any change requiring future input or unavailable decoder state. 4. Spend 6 minutes seeking the cheapest separating observation: published matched parent and pruning-only terminated payload lengths in B for identical input, with replacement complexity held fixed. Record executable, model, metadata and option deltas separately in B, runtime in seconds and peak memory in MiB where reported. Seek a negative control with unchanged predictors and a sensitivity comparison with replacement complexity enabled; never attribute the latter's combined delta to pruning. 5. Spend 6 minutes independently cross-checking the revision diff against a separate primary result or archived comparison, recomputing byte differences from reported lengths and checking contrary results. Preserve all local evaluation windows untouched. Record missing observables rather than estimating them from rates. Screen any proposed later bounded test for one CPU, 8500 MiB RAM, no swap, 5 GB scratch, offline isolation and 240 seconds per codec phase; no run is authorized.",
+    "budget": 30,
+    "pass": "Qualify pruning for a separately authorized bounded local test only if the relevant predictors remain in the donor, the causal change is reproducibly specified, independently corroborated matched pruning-only payload savings are positive in B, the unchanged control has zero byte delta, and known additional charged costs do not erase the gain. Require a compatible bounded comparator and a credible resource envelope. Report unknown local contribution explicitly; closing the current gap would require at least 877,646 B net before options on the local artifact, not an extrapolation from a historical slice.",
+    "fail": "Reject pruning as the next payload intervention if the donor already lacks the targeted predictors, or a valid matched comparison shows zero or negative net savings with replacement complexity fixed. If gains appear only with replacement modeling, redirect attention to that model as a distinct mechanism rather than crediting pruning. A speedup alone does not pass.",
+    "stop": "Stop as inconclusive at 30 minutes or earlier if permission, exact revision identity, local predictor correspondence, matched terminated lengths, independent corroboration or bounded comparator feasibility cannot be established. If the isolated byte observation is missing, name the required parent-versus-pruning-only result or synchronized paired coder instrument and defer implementation. After two blocks on the same fact, park the route absent a specific new source or instrument. Do not reopen fixed sign tuning or infer a BFSGA002 producer from a reader."
+  },
+  "routing_version": 1,
+  "closed": "2026-12-25T18:21:12.294007+00:00",
+  "workers": [],
+  "planner_attempts": 1,
+  "evidence_bytes": 6110,
+  "result_sha256": "93344495e774afd3cdab80da7214d657b91af5ffcc1d642fe04b4081406073e3",
+  "plan_sha256": "04bb468e44360c897d70eeeece124d207f090d3a703b2644e4b65cf1bd1bafe3",
+  "context_sha256": "f8e248ec8b6c8c9e806b46a1caca093a06ea1209539a3a86c457dd23577a5948",
+  "sources_sha256": "9ace8f66dd20d0b2d693421e7c339e4e56de66dbd256d1c6c0bfaacb070d1d56"
+}

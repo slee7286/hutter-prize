@@ -1,0 +1,184 @@
+{
+  "study": "packed11-exchangeable-sign-cost-gate",
+  "plan_sha256": "04bb468e44360c897d70eeeece124d207f090d3a703b2644e4b65cf1bd1bafe3",
+  "baseline": "5d39eccc1bfbbb679aafa1df83222136e38cac56",
+  "trial": "build/packed11-exchangeable-sign-cost-gate",
+  "verdict": "fail",
+  "evidence_level": "measured",
+  "finding": "Reject closing the current gap with a separate arithmetic tag for signs conditioned on matrix and decoded magnitude under the fixed packed11 non-sign rule. Among 5,237,049 nonzeros, the causal KT model requires at least 655,153 B per copy, 515 B more than magnitude-only pooling. Even free best fixed Bernoulli parameters per cell require 654,541 B, versus 221,089 B available. The primary gross saving ceiling for this fixed family is 10,742 B across both copies; even the weaker non-sign floor leaves a shortfall of 861,866 B. Independent recurrence and factorial intervals agree; Lean checked the conditional tag and byte inequalities. Not a measured saving, not a result for arbitrary histories, and not a Brainfreeze reproduction. Recommendation: shift priority from sign tuning to a bounded primary-source review of an independent decoder-visible mechanism for reducing the 93,768,588 B payload. Look for a matched comparator, a falsifiable effect and costs before a local test. Check dated Hutter Prize group discussions as leads when public review is in scope. No claim that a challenger payload is interchangeable. Reopen signs only with a different information source or coding contract; direct BFSGA002 replication still requires an authenticated producer.",
+  "evidence": [
+    {
+      "path": "research/experiments/packed11-exchangeable-sign-cost-gate-evidence.md",
+      "bytes": 13107,
+      "sha256": "5b7cb9f988fe057a60a543e3be35f52b8da77254bc389e67625c89620d2f3245"
+    }
+  ],
+  "inputs": {
+    "research/experiments/joint-leaf-magnitude-floor-result.json": "7bd682d68669aa7d14ced3db6c1f1ab0bd7ed19a820017b95adcc8c85db530cc",
+    "research/experiments/joint-leaf-magnitude-floor-counts.tsv": "fd6591d01644dac3e9635b998cb51569a5625014ff2c7a736673cee4434955ce"
+  },
+  "tag_contract": "Separate dyadic interval contained in final probability interval. Required bits and bytes are lower bounds per copy. Intervals are integer units per bit as given by unit.",
+  "per_copy": {
+    "zeros": 631815,
+    "unit": 72057594037927936,
+    "matrix": {
+      "cells": 777,
+      "positive": 2612937,
+      "negative": 2624112,
+      "mixed": 777,
+      "kt": {
+        "interval": [
+          377669701192429980058821,
+          377669701192429985374980
+        ],
+        "bits": 5241220,
+        "bytes": 655153
+      },
+      "fitted": {
+        "interval": [
+          377316794182739608086306,
+          377316794182739618558356
+        ],
+        "bits": 5236323,
+        "bytes": 654541
+      }
+    },
+    "pooled": {
+      "cells": 7,
+      "positive": 2612937,
+      "negative": 2624112,
+      "mixed": 7,
+      "kt": {
+        "interval": [
+          377372863166399534989179,
+          377372863166399535030435
+        ],
+        "bits": 5237101,
+        "bytes": 654638
+      },
+      "fitted": {
+        "interval": [
+          377367809032993809028204,
+          377367809032993819502302
+        ],
+        "bits": 5237031,
+        "bytes": 654629
+      }
+    }
+  },
+  "independent_bit_intervals": {
+    "matrix_kt": [
+      "44304107903426775818894280651310931/8453014397072503773380879530",
+      "605489474680165936191555168901277413/115524530093324218236205353576"
+    ],
+    "matrix_fitted": [
+      "3629542112216820559837600208792184389/693147180559945309417232121460",
+      "3629542112216820559837600208834080781/693147180559945309417232121456"
+    ],
+    "pooled_kt": [
+      "907520364841568176045170740480575791/173286795139986327354308030365",
+      "151253394140261362674195123413436119/28881132523331054559051338394"
+    ],
+    "pooled_fitted": [
+      "3630032841890666932532227869777596757/693147180559945309417232121460",
+      "403336982432296325836914207757721461/77016353395549478824136902384"
+    ]
+  },
+  "control_before_options_bytes": 100298070,
+  "target_bytes": 99420424,
+  "affected_pair_bytes": 5806556,
+  "return_budget_bytes": 4928910,
+  "pair_columns": [
+    "primary",
+    "wider"
+  ],
+  "nonsign_pair_floor_bytes": [
+    4486732,
+    4481694
+  ],
+  "sign_pair_allowance_bytes": [
+    442178,
+    447216
+  ],
+  "pair_bounds_bytes": {
+    "matrix_kt": {
+      "pair_tag": 1310306,
+      "minimum_return": [
+        5797038,
+        5792000
+      ],
+      "gross_ceiling": [
+        9518,
+        14556
+      ],
+      "shortfall": [
+        868128,
+        863090
+      ]
+    },
+    "matrix_fitted": {
+      "pair_tag": 1309082,
+      "minimum_return": [
+        5795814,
+        5790776
+      ],
+      "gross_ceiling": [
+        10742,
+        15780
+      ],
+      "shortfall": [
+        866904,
+        861866
+      ]
+    },
+    "pooled_kt": {
+      "pair_tag": 1309276,
+      "minimum_return": [
+        5796008,
+        5790970
+      ],
+      "gross_ceiling": [
+        10548,
+        15586
+      ],
+      "shortfall": [
+        867098,
+        862060
+      ]
+    },
+    "pooled_fitted": {
+      "pair_tag": 1309258,
+      "minimum_return": [
+        5795990,
+        5790952
+      ],
+      "gross_ceiling": [
+        10566,
+        15604
+      ],
+      "shortfall": [
+        867080,
+        862042
+      ]
+    }
+  },
+  "measured_local_pair_saving_bytes": null,
+  "attainable_tag_bytes": null,
+  "implementation_cost_bytes": null,
+  "parent_usage": null,
+  "optional_workers": 0,
+  "resources": {
+    "entry_to_decision_s": 421,
+    "phase_seconds_approx": [
+      39,
+      19,
+      105,
+      88,
+      51
+    ],
+    "max_recorded_python_scope_sample_bytes": 9158656,
+    "recorded_swap_peak_bytes": 0,
+    "trial_allocation_bytes_after_receipts": 40960,
+    "codec_runs": 0
+  }
+}

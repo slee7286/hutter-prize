@@ -17,3 +17,11 @@
 ## Evidence
 
 [Two-copy calculation, replay and Lean length check](packed11-exchangeable-sign-cost-gate-evidence.md) · [Directed factorial bounds](../tools/sign_cost.py) · [Independent half-count recurrence](../tools/verify_sign_cost.py).
+
+## Decision · fail, including under the wider allowance
+
+The forecast held. KT needs at least 655,153 B per copy, 515 B more than pooling by magnitude. Even free, optimally fitted fixed probabilities need at least 654,541 B against 221,089 B available (223,608 B widened). With the primary non-sign bound, the gross saving cannot exceed **10,742 B** for this fixed family. Even the weaker bound leaves a shortfall of **861,866 B**. This excludes closing the current gap, not a small contribution in combination. No observed saving.
+
+Do not tune the half-count prior or build this tag to close the gap. Reconsider only with a different information source, coding contract or package budget. In particular a dependence on earlier decoded weights is not described by these histograms. Require a costed causal mechanism before another sign test. No inference about the pending challenger or direct transfer.
+
+**Receipt.** 25 December 2026 UTC, 18:12:17–18:17:19, about 39/19/105/88/51 seconds by phase including intermediate checkpoints; 421 s from cycle entry to verified decision. One factorial calculation with sign-swap checks and one independent recurrence across both partitions. Initial header/body input probe corrected before scoring; no control discrepancy, retuning or rerun of a scored arm. Python 3.14.9 and Lean 4.37.1; CPU 0, `cpu.max` 100000/100000, 8,912,896,000 B memory limit, zero swap. Largest Python scope `memory.peak` sample in `commands.json` 9,158,656 B, not whole-study telemetry. `du -sB1` trial allocation after receipts 40,960 B. Zero optional workers or codec runs. Parent usage unknown. Reporting and mandatory planning separate. [Grade](packed11-exchangeable-sign-cost-gate-result.json).

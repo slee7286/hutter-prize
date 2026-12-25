@@ -2,16 +2,16 @@
 
 **[Current proposal](next.md)** · [Completed plans and search decisions](experiments/archive/README.md) · [How to finish a study](agent-lab.md#finish-the-active-study-not-just-its-last-command)
 
-[Even with free signs](experiments/joint-leaf-magnitude-floor-evidence.md), the fixed packed11 magnitude model and unrelated decisions need at least 4,486,732 B across both copies. That leaves at most 442,178 B for signs, overhead and any looseness in the bound. No measured saving. [Direct Brainfreeze replication](experiments/brainfreeze-producer-provenance-audit-evidence.md) stays parked pending an authenticated BFSGA002 writer or producer trace. [Six-cycle routing comparison](experiments/brainfreeze-producer-provenance-audit-pilot.md).
+[Matrix and magnitude alone](experiments/packed11-exchangeable-sign-cost-gate-evidence.md) cannot close the gap with a separate arithmetic sign tag. Even free fitted parameters leave a shortfall of at least 861,866 B under the weaker non-sign bound. No measured saving. [Direct Brainfreeze replication](experiments/brainfreeze-producer-provenance-audit-evidence.md) stays parked pending an authenticated BFSGA002 writer or producer trace. [Six-cycle routing comparison](experiments/brainfreeze-producer-provenance-audit-pilot.md).
 
 ## Decision context
 
 - Control: Local [packed11](experiments/packed11-release.json) 100,298,070 B before options, including 93,768,588 B reused donor payload. Only bounded checks, no full round trip or resource qualification.
 - Award: [Table](https://www.hutter1.net/prize/#prev) checked 21 Dec 2026: Ivanov 100,424,672 B. [Rule](https://www.hutter1.net/prize/hrules.htm) and table imply conservative target 99,420,424 B; local gap 877,646 B before options.
 - Challenger: [Mahoney, 19 Dec 2026](https://groups.google.com/g/hutter-prize/c/cgyR49zT6sk) reports Brainfreeze passed testing at 92,377,889 B, open for comment, not an award. [Donor alone exceeds it by 1,390,699 B](experiments/adaptive-ctw-discount-evidence-gate-evidence.md). If awarded, a 1% cut implies 91,454,110 B, gap 8,843,960 B before options.
-- Lead: Can a specified causal sign model fit within 221,089 B per identical copy, including overhead above the [non-sign floor](experiments/joint-leaf-magnitude-floor-evidence.md)?
-- Blocker: Attainable sign cost unknown. Exclude a fixed family with a proven extra cost above 442,178 B per pair; advance only with independently checked costs fitting the 4,928,910 B return budget including implementation.
-- Counterevidence: The [free-sign ceiling](experiments/joint-leaf-magnitude-floor.md) of 1,319,824 B assumes zero framing and sign costs. The [previous-zero context](experiments/packed-eleven-causal-weight-context-screen.md) added 794 B per copy vs adaptive control.
+- Lead: Which decoder-visible mechanism could reduce the 93,768,588 B donor payload enough to justify a matched local test?
+- Blocker: No interchangeable challenger payload. Require a specified causal change, compatible control and net byte budget; [direct replication](experiments/brainfreeze-producer-provenance-audit.md) needs a verified BFSGA002 producer.
+- Counterevidence: [Fixed sign probabilities by matrix and magnitude](experiments/packed11-exchangeable-sign-cost-gate.md) need at least 654,541 B per copy vs 221,089 B available. Even free fitted parameters allow at most 10,742 B gross savings under the primary separate-tag bound.
 
 Routing check, 21 Dec: the first selection failed validation, not a scientific test. It copied long role descriptions instead of the literal `Advance:`, `Unblock:` and `Challenge:` prefixes in `why`. Its second title began with `Establish`, outside the allowed first words `Benchmark`, `Bound`, `Diagnose`, `Instrument`, `Review`, `Derive`, `Reproduce`, `Test`.
 
