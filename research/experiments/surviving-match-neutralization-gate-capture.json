@@ -1,0 +1,262 @@
+{
+  "study": "surviving-match-neutralization-gate",
+  "plan_sha256": "d0b6d34e71461225c58872ea793caa8539e659b4e789860ad93ba66aef9b821c",
+  "trial": "build/surviving-match-neutralization-gate",
+  "control_receipt": "research/experiments/surviving-match-neutralization-gate-control.json",
+  "control_receipt_sha256": "d0dac059a227e1dc6ecf59b078e79338d98e8acec5953d0a9a74f1f919d24a60",
+  "harness_revision": "f9da2e69756e1c3dbe147152819c4f448b8b4a07",
+  "patch": {
+    "bytes": 4309,
+    "sha256": "80729116511792f232e8d7c52f441c5fc3eb3c9f53947ddf9e17e04810f5a11d"
+  },
+  "phases": {
+    "mute-encode": {
+      "child_pid": 2056382,
+      "child_exit": 0,
+      "wrapper_pid": 2056381,
+      "wrapper_exit": 0,
+      "wall_s": 26.245,
+      "isolation": {
+        "cpu": [
+          0
+        ],
+        "uid": 1000,
+        "network": "net:[4026535186]",
+        "interfaces": [
+          "lo"
+        ],
+        "home": false
+      },
+      "memory_max": 8912896000,
+      "swap_max": 0,
+      "scope_peak": 5618511872,
+      "memory_events": [
+        "low 0",
+        "high 0",
+        "max 0",
+        "oom 0",
+        "oom_kill 0",
+        "oom_group_kill 0",
+        "sock_throttled 0"
+      ],
+      "scratch_caps": [
+        536870912,
+        16777216
+      ],
+      "scratch_sample_max": 2584576,
+      "checks": {
+        "offsets": {
+          "bytes": 128,
+          "sha256": "e81cc4ca7e24cd573782260a00aa6996456dfc078b21681aed6e891a2fc94cfa"
+        },
+        "before": {
+          "bytes": 1844,
+          "sha256": "74f66835050b1aa48f1328ed7cdcc891ec4944fbad84f78c65f571177acc2dc1"
+        },
+        "after": {
+          "bytes": 1844,
+          "sha256": "4bda6c0d4e5eca1222d02dc1bca02f1c0770b1c82b890f1ee1cadba6e817250d"
+        },
+        "stretched": -0.8498134613037109,
+        "events": 524288,
+        "first_active": 0,
+        "eligible": 524288,
+        "changes": 524288,
+        "first_change": [
+          107,
+          34612,
+          34602
+        ],
+        "terminated": 5831,
+        "counts": "524288 5830",
+        "delta": 0
+      },
+      "start": 1798225342.0570068,
+      "end": 1798225369.243913,
+      "cpu_s": 26.225066,
+      "argv": [
+        "./codec",
+        "encode",
+        "mute"
+      ],
+      "mounts": [
+        ".dict",
+        ".tfweights",
+        "codec",
+        "header",
+        "prefix"
+      ],
+      "allocated": 340762624,
+      "files": {
+        "audit": {
+          "bytes": 3816,
+          "sha256": "500975b01f6467cce4c28ea284124fb1cdb77d3a73ba2f2c4bdbcf8a23e39b06"
+        },
+        "body": {
+          "bytes": 5831,
+          "sha256": "c85fda5f35252c96aead5a5d6d9ef7427fdfd878457686a17c0cd01638f5fc39"
+        },
+        "child.status": {
+          "bytes": 221,
+          "sha256": "734edd077ddd6b1efab70e878495405068c1142e9261b91d003ca4a958d656fd"
+        },
+        "command.json": {
+          "bytes": 1962,
+          "sha256": "4a79e0f768f94a54f8b1b94d2b6d7602cf7fa6cac6d1bdfa7c7e19596f0b8c3c"
+        },
+        "counts": {
+          "bytes": 12,
+          "sha256": "13decf3885f2256e34f49b76ffafe957abae0a686f5878859d6ec8ab9c11a936"
+        },
+        "grid": {
+          "bytes": 1048576,
+          "sha256": "fbd7825ac44eeead5de2db04242c6434b9f513bcf4a9b6ce9fdb1b7fffaa7707"
+        },
+        "stats": {
+          "bytes": 23,
+          "sha256": "ef962eabb6e7b68e1ef34990dc3cb759d2d976864cdc839263d44a46d15eb2f9"
+        },
+        "stream": {
+          "bytes": 5868,
+          "sha256": "8a49979ae792ca6b91968070b92be656e73048ef056f7bb3cc01eba3114b5076"
+        },
+        "wait.json": {
+          "bytes": 57,
+          "sha256": "ccff3aadc175796d6a3366136030c7c342d585457ce646f3d618ae50f3ed09b7"
+        }
+      },
+      "scope_peak_MiB": 5358.23
+    },
+    "mute-decode": {
+      "child_pid": 2060446,
+      "child_exit": 0,
+      "wrapper_pid": 2060445,
+      "wrapper_exit": 0,
+      "wall_s": 26.244,
+      "isolation": {
+        "cpu": [
+          0
+        ],
+        "uid": 1000,
+        "network": "net:[4026535695]",
+        "interfaces": [
+          "lo"
+        ],
+        "home": false
+      },
+      "memory_max": 8912896000,
+      "swap_max": 0,
+      "scope_peak": 5691170816,
+      "memory_events": [
+        "low 0",
+        "high 0",
+        "max 0",
+        "oom 0",
+        "oom_kill 0",
+        "oom_group_kill 0",
+        "sock_throttled 0"
+      ],
+      "scratch_caps": [
+        536870912,
+        16777216
+      ],
+      "scratch_sample_max": 2535424,
+      "checks": {
+        "offsets": {
+          "bytes": 128,
+          "sha256": "e81cc4ca7e24cd573782260a00aa6996456dfc078b21681aed6e891a2fc94cfa"
+        },
+        "before": {
+          "bytes": 1844,
+          "sha256": "74f66835050b1aa48f1328ed7cdcc891ec4944fbad84f78c65f571177acc2dc1"
+        },
+        "after": {
+          "bytes": 1844,
+          "sha256": "4bda6c0d4e5eca1222d02dc1bca02f1c0770b1c82b890f1ee1cadba6e817250d"
+        },
+        "stretched": -0.8498134613037109,
+        "events": 524288,
+        "first_active": 0,
+        "eligible": 524288,
+        "changes": 524288,
+        "first_change": [
+          107,
+          34612,
+          34602
+        ],
+        "compared": 65536
+      },
+      "start": 1798225376.8320136,
+      "end": 1798225404.005075,
+      "cpu_s": 26.252625,
+      "argv": [
+        "./codec",
+        "decode",
+        "mute"
+      ],
+      "mounts": [
+        ".dict",
+        ".tfweights",
+        "codec",
+        "stream"
+      ],
+      "allocated": 342675456,
+      "files": {
+        "audit": {
+          "bytes": 3816,
+          "sha256": "500975b01f6467cce4c28ea284124fb1cdb77d3a73ba2f2c4bdbcf8a23e39b06"
+        },
+        "child.status": {
+          "bytes": 221,
+          "sha256": "74aadeb227f5bb80bfbe5e5b046f60b3148ceb2b2d5d0e7e3fb995b06aab114f"
+        },
+        "command.json": {
+          "bytes": 1853,
+          "sha256": "219c9c5cb70d99860c5e21e7d3ebe994e9f21d03edc47f24de7af2e942e7324e"
+        },
+        "grid": {
+          "bytes": 1048576,
+          "sha256": "fbd7825ac44eeead5de2db04242c6434b9f513bcf4a9b6ce9fdb1b7fffaa7707"
+        },
+        "restored": {
+          "bytes": 65536,
+          "sha256": "9fbddcfcb1973957b92e2d5d1fe3c0d3f59fa11d1fbcc788224b166a141b000d"
+        },
+        "stats": {
+          "bytes": 23,
+          "sha256": "ef962eabb6e7b68e1ef34990dc3cb759d2d976864cdc839263d44a46d15eb2f9"
+        },
+        "wait.json": {
+          "bytes": 57,
+          "sha256": "b9ca038bf9109550040bbbd157871aedcc5a7306d5b5c9a3399ca3623309974f"
+        }
+      },
+      "scope_peak_MiB": 5427.523
+    }
+  },
+  "independent_checks": {
+    "slots_changed_at_first": [
+      433
+    ],
+    "first_coding_difference": [
+      107,
+      34612,
+      34602
+    ],
+    "coding_differences": 81884,
+    "stat_delta": 0,
+    "different_bodies": true,
+    "scratch_disk": 342679552,
+    "verified_epoch": 1798225430.9375565
+  },
+  "first_change_fields": [
+    "zero_based_bit",
+    "control_uint16",
+    "candidate_uint16"
+  ],
+  "control_terminated_bytes": 5831,
+  "candidate_terminated_bytes": 5831,
+  "selector_cost_bytes": null,
+  "decoder_delta_bytes": null,
+  "package_saving_bytes": null
+}

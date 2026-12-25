@@ -25,3 +25,19 @@ On the pinned release source under `src/`, `predictor.cpp:251–276,305–359,43
 ## Matched control
 
 [Build and control receipts](surviving-match-neutralization-gate-control.json) include the command per phase and input manifest. `git apply --check` on the prepared runner, reverse check on the new clone and focused tests passed. The comparator accepted the pinned body, detected a last-byte flip at offset 5,830 and rejected a missing flush. The disabled selector left all 461 primary inputs unchanged on all 524,288 calls. The 5,830 settled bytes agreed with the donor; `cmp` verified all 5,831 bytes against both the repeat and supervised reference. An independent decoder restored all 65,536 prefix bytes (`cmp` and Python equality) and reproduced the whole coding grid. The original run with no retained exit was not used as authority.
+
+## Paired measurement
+
+[Candidate and independent checks](surviving-match-neutralization-gate-capture.json). The first substitution was at bit 0. All 16 indirect offsets and all 461 initial primary inputs matched bitwise before intervention. The only changed float was slot 433, from −0.8498134613 to zero. The harness compared the primary array against its expected copy at every step. The selector made 524,288 nonneutral substitutions in each candidate direction. The first differing coder input came later, at zero-based bit 107 (34,612 → 34,602). Comparing the little-endian 16-bit grids outside the codec found 81,884 different entries in 524,288; each decoder's grid exactly matched its own encoder's.
+
+| Phase | Wall s | Scope CPU s | Scope peak MiB | Output B |
+|---|---:|---:|---:|---:|
+| Shared diagnostic build | 23.374 | 23.265 | 698.801 | 454,952 |
+| Control encode | 25.894 | 25.894 | 5,351.082 | 5,831 |
+| Control decode | 25.944 | 25.933 | 5,431.168 | 65,536 |
+| Candidate encode | 26.245 | 26.225 | 5,358.230 | 5,831 |
+| Candidate decode | 26.244 | 26.253 | 5,427.523 | 65,536 |
+
+The two bodies differ, but `stat` gives 5,831 − 5,831 = **0 B**. Each encoder reported 524,288 bits and 5,830 bytes before a one-byte flush. Each framed stream was 5,868 B. Each decoder received just its own stream, the same executable, dictionary and weights as data mounts, never the prefix or donor. Both `cmp` and direct equality verified the full candidate inverse. Rechecked raw child and wrapper exits, invocation, file digests, slot and grids against the receipts. All five phases exited zero with one pinned CPU, loopback only in a new network namespace, 8,500 MiB cap, no swap or memory events. Final allocated disk plus both simultaneous tmpfs caps was 896,327,680 B. Times describe these instrumented runs, not a speed comparison.
+
+Registration to independent verification took 494 s, including 194 s for the four phases and intervening checks, then 27 s for independent verification (rounded). No retries. No other input scored. The build size is not the charged program delta. Selector, decoder and net package effects are unmeasured.
