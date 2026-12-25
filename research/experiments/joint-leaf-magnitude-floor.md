@@ -17,3 +17,5 @@
 ## Proof components
 
 [Integer width bounds](../tools/magnitude_floor.py) · [Lean proof of the carry and termination count](joint-leaf-magnitude-floor-carry.md). The proof checks the length invariant, not the byte content or a deployed coder.
+
+[Whole-stream derivation and independent checks](joint-leaf-magnitude-floor-evidence.md) · [Aggregate counts for replay](joint-leaf-magnitude-floor-counts.tsv). The calculation needs no guessed distribution of sign bytes.
