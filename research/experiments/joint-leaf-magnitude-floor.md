@@ -13,3 +13,7 @@
 **Proof and checks.** Use integer powers on all matrix histograms; bound unrelated events from the control's normalization total and uniform split inequalities. Give unproved costs zero. Check a looser rounding/carry allowance too. Verify the original tree admits its length, reconstruct the tables independently from the held-back values, reject duplicated zero, check extreme leaves, a carry chain, finalization, settled stream equality and independent recovery. Use Lean for the pending-byte invariant if available. Stop blocked on a missing input, unresolved arithmetic, missing validation, disagreement or cap. A second block on mandatory non-sign bytes requires a new instrument or parking.
 
 **Limits.** One integrator, no optional workers. Static read-only analysis, local proof arithmetic only. No codec execution, new trace collection, builds of the compressor, model training, windows, network acquisition or replay. CPU 0, 100% quota, 8,500 MiB, zero swap, 5 GB additional disk. At most 4/7/9/7/3 minutes for pins, model, bound, validation and decision. Keep commands and preflight in `build/joint-leaf-magnitude-floor/`. Git and mandatory closeout planning separate.
+
+## Proof components
+
+[Integer width bounds](../tools/magnitude_floor.py) · [Lean proof of the carry and termination count](joint-leaf-magnitude-floor-carry.md). The proof checks the length invariant, not the byte content or a deployed coder.
