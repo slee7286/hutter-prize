@@ -1,0 +1,60 @@
+{
+  "model": "gpt-6.3-astra",
+  "usage": {
+    "input": 13206,
+    "output": 1330,
+    "total": 14536,
+    "cache_read": 8409,
+    "cache_write": 0
+  },
+  "queries": [
+    {
+      "query": "Brainfreeze Hutter Prize github train export_np2.py model exporter",
+      "urls": [
+        "https://github.com/RileyLeff/cmix-neif-brainfreeze",
+        "https://github.com/lzhao03/hutterprize"
+      ]
+    },
+    {
+      "query": "\"cmix-neif-brainfreeze\" training weights repacking conversion legacy compressed format CHANGES",
+      "urls": [
+        "https://github.com/RileyLeff/cmix-neif-brainfreeze",
+        "https://github.com/RileyLeff/cmix-neif-brainfreeze/releases/tag/v1.0"
+      ]
+    }
+  ],
+  "proposal": {
+    "study": "brainfreeze-producer-provenance-audit",
+    "ranked": [
+      {
+        "title": "Review the pinned Brainfreeze sign-stream producer",
+        "why": "Unblock: Does the named exporter emit BFSGA002 directly or through a separate conversion? A targeted public-source audit could establish the missing writer and reopen causal transfer, or retire direct replication. CHANGES.md names FX2TFWP5 for training export, and the reader establishes context selection rather than an XOR residual. Net contribution unknown; provenance itself saves no bytes. Rank first because a specific new source can resolve the binding uncertainty in 25 minutes without codec execution."
+      },
+      {
+        "title": "Bound the recoverable cost of local sign coding",
+        "why": "Advance: Could replacing only local sign coding plausibly close the current award gap? A 15-minute accounting review could establish a necessary break-even condition from independently attributable charged bytes, or eliminate a sign-only route if its entire removable cost is insufficient. The local copies already beat two Brainfreeze copies by 641,140 B, and shared arithmetic coding may prevent attribution. Net contribution unknown. Rank second because a valid upper bound could redirect work, but the required isolated cost is not established and a generous bound cannot demonstrate transfer."
+      },
+      {
+        "title": "Diagnose the donor replacement requirement",
+        "why": "Challenge: Would an independent donor-replacement strategy be necessary instead of further model packing? A 10-minute charged-byte feasibility review could identify the maximum replacement payload compatible with retained local components under each comparator. The existing donor alone exceeds the pending challenger, but that challenger is not awarded and the current award does not force donor replacement. Net contribution unknown without a qualified replacement. Rank third because the conditional impossibility is already substantially established and arithmetic alone supplies no alternative codec."
+      }
+    ],
+    "lead": "https://github.com/RileyLeff/cmix-neif-brainfreeze",
+    "relevance": "The search snippet associates train/export_np2.py with src/tf1/weights_io_compressed.cpp. Check the pinned tree for the actual producer dispatch and any intervening packer, not merely references to the shipped weights. The separate release search result suggests a source package as a possible cross-check, not proof of writer availability or revision identity.",
+    "control": "Use Brainfreeze v1.0 at dd24b26ba10332d250e56eb5234a1ffb2b9bf900 and the previously frozen reader evidence as the matched reference. Hold format revision, model configuration, tensor order and coding options fixed. Compare the producer's serialized fields and coding events against the reader's consumption of those same fields and events. Local packed11 remains 100,298,070 B before options, with no full qualification. The 877,646 B current gap and 8,843,960 B conditional challenger gap are separate accounting scenarios, not estimates of transferable savings.",
+    "test": "1. Allocate 3 minutes to confirm permission for read-only public source retrieval and inspection at the pinned revision. Require immutable revision and file identity evidence; do not repeat local inventory. 2. Allocate 5 minutes to obtain the pinned exporter, TRAINING.md and only necessary producer dependencies. Record the selected export invocation, format dispatch and output magic. Hypothesis A: the named exporter has a reachable direct BFSGA002 writer. Hypothesis B: the selected exporter emits FX2TFWP5 and a distinct conversion is required. The cheapest discriminator is the exact eight-byte output magic on the selected write path, with the number of intervening conversion stages recorded separately. 3. Allocate 9 minutes to trace any reachable writer or converter from its input through header fields, parameter serialization, tensor traversal, reset boundaries, magnitude coding, zero handling, sign probability selection and emitted bit semantics. Record source locations, field widths in bits or bytes and event indices. Check whether every sign predictor input is available to the decoder before consumption. 4. Allocate 5 minutes to independently reconstruct the expected sequence from the frozen reader without relying on producer comments, then reconcile it with the forward trace. As sensitivity checks, distinguish alternative format branches and the first nonzero after a reset; as negative checks, reject magic strings in comments, reader-only branches, filename extensions and an assumed XOR transformation. Require the comparison to detect a deliberately misplaced sign event or swapped field in a paper trace. 5. Allocate 3 minutes to record the verdict and unresolved dependencies. Leave shipped weights, local tensors, donor payload, evaluation windows and codec binaries untouched. This is a static provenance review, not an empirical compression test. Use one CPU, at most 8500 MiB RAM, no swap and at most 5 GB scratch. No codec invocation, execution of retrieved code, full run, publication or contact.",
+    "budget": 25,
+    "pass": "Identify one authenticated, reachable BFSGA002 production path, direct or converted, with exact eight-byte magic agreement, zero unexplained serialization or coding-event mismatches, and zero unresolved decoder-state dependencies in the reviewed path. Record which hypothesis survives. Reopen a separate local causal-mapping study, not an implementation or savings claim.",
+    "fail": "If the authenticated selected exporter demonstrably emits FX2TFWP5 only, reject direct export. If a verified conversion supplies the complete matching writer, retain converted production instead. If the complete relevant producer chain demonstrably terminates in an incompatible format or contradicts the frozen reader, reject that chain as a transfer reference and redirect research toward an independently specified local mechanism.",
+    "stop": "Stop inconclusive if retrieval is unauthorized, revision identity cannot be authenticated, a necessary producer or conversion dependency is unavailable, dispatch remains ambiguous, source evidence cannot establish coding order or the resource or time ceiling is reached. Missing code is not evidence that no converter exists. After this second block on writer provenance, park direct replication until a specific authenticated producer source or new producer-side trace becomes available; do not repeat inventory or infer the writer from the reader."
+  },
+  "routing_version": 1,
+  "closed": "2026-12-25T17:09:18.289669+00:00",
+  "workers": [],
+  "planner_attempts": 1,
+  "evidence_bytes": 6327,
+  "result_sha256": "191d781000b250e6d21ed77d49bbb2f37012103e525b9cb454dd54dabe25cf3d",
+  "plan_sha256": "23af7bc6263f5e6c91dab9a14f0900f09cb44db93be4c626c62b0d78b2dd4368",
+  "context_sha256": "4acc8081a01b7dd8328a66689290123f0ea31f67dcbd9d03b7b78b3fa239ac32",
+  "sources_sha256": "6833454442c5e968577e50847ee3288c435040e6fc37502bac6c0916bae63388"
+}

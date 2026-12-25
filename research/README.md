@@ -2,16 +2,16 @@
 
 **[Current proposal](next.md)** · [Completed plans and search decisions](experiments/archive/README.md) · [How to finish a study](agent-lab.md#finish-the-active-study-not-just-its-last-command)
 
-Both public releases store [one complete transformer file in each program](experiments/transformer-container-verbatim-gate.md). [All four main paths](experiments/brainfreeze-model-dependency-gate.md) extract and load their own file before coding. The auxiliary bypass is not a way to omit a copy. Brainfreeze's two files shrank by 1,041,562 B while other bytes grew by 30,495 B. This is a source and storage comparison, not a runtime test or an attribution of the 1,011,067 B net change to a single intervention.
+[The sign-transfer study](experiments/packed11-causal-sign-transfer-gate.md) stopped before derivation. The Brainfreeze reader predicts a probability context for the sign bit, but we could not verify the matching writer offline. That leaves transfer to packed11 open. [Both programs need the model](experiments/brainfreeze-model-dependency-gate.md); the [1,041,562 B reduction](experiments/transformer-container-verbatim-gate.md) relative to the public parent is not a measurement of sign coding or a local saving.
 
 ## Decision context
 
 - Control: Local [packed11](experiments/packed11-release.json) 100,298,070 B before options, including 93,768,588 B reused donor payload. Only bounded checks, no full round trip or resource qualification.
 - Award: [Table](https://www.hutter1.net/prize/#prev) checked 21 Dec 2026: Ivanov 100,424,672 B. [Rule](https://www.hutter1.net/prize/hrules.htm) and table imply conservative target 99,420,424 B; local gap 877,646 B before options.
 - Challenger: [Mahoney, 19 Dec 2026](https://groups.google.com/g/hutter-prize/c/cgyR49zT6sk) reports Brainfreeze passed testing at 92,377,889 B, open for comment, not an award. [Donor alone exceeds it by 1,390,699 B](experiments/adaptive-ctw-discount-evidence-gate-evidence.md). If awarded, a 1% cut implies 91,454,110 B, gap 8,843,960 B before options.
-- Lead: Is there a [distinct encoding rule](experiments/brainfreeze-model-dependency-gate-evidence.md) that can shrink both packed11 model copies without changing any decoded tensor? Charge framing, side data and inverse code.
-- Blocker: Public sizes mix encoding with model changes. Need a reversible mapping on fixed local values before pricing transfer. Reopen [BITLSTM](experiments/brainfreeze-physical-weight-ledger.md) only with independent stream boundaries.
-- Counterevidence: Brainfreeze costs 6,447,696 B vs 5,806,556 B for the two local copies. [Static partitions](experiments/weight-headroom.md) miss the gap. The [previous-zero context](experiments/packed-eleven-causal-weight-context-screen.md) added 794 B per copy vs adaptive control.
+- Lead: Does the [named exporter](experiments/packed11-causal-sign-transfer-gate-evidence.md) produce the shipped BFSGA002 sign stream directly or via a separate conversion? Check pinned producer code, not the file extension.
+- Blocker: No authenticated BFSGA002 writer locally. Reopen transfer only with its dispatch, parameter serialization, order and sign coding. Do not repeat the offline inventory.
+- Counterevidence: The training notes in CHANGES.md name FX2TFWP5, not BFSGA002. Two Brainfreeze copies already cost 641,140 B more than packed11. The [previous-zero context](experiments/packed-eleven-causal-weight-context-screen.md) added 794 B per copy vs adaptive control.
 
 Routing check, 21 Dec: the first selection failed validation, not a scientific test. It copied long role descriptions instead of the literal `Advance:`, `Unblock:` and `Challenge:` prefixes in `why`. Its second title began with `Establish`, outside the allowed first words `Benchmark`, `Bound`, `Diagnose`, `Instrument`, `Review`, `Derive`, `Reproduce`, `Test`.
 

@@ -15,3 +15,11 @@
 ## Input check
 
 The [source comparison and cache inventory](packed11-causal-sign-transfer-gate-evidence.md) identify the available sign reader, distinguish two format names in the same release, and pin the absent writer leads by path, size and Git blob. The local source and Git object checks agree. No new upstream material was retrieved for this comparison.
+
+## Decision · blocked at step 1 (reader mechanism only)
+
+The pinned decoder uses a prediction to choose the probability context for an actual sign bit. This is not evidence that the producer writes a prediction error bit. The release record names BFSGA002 for the shipped stream and FX2TFWP5 for training export. A writer for the latter alone would not establish a writer for the former. The named export script was not in the authorized local evidence. No network retrieval was allowed in this trial.
+
+The forecast is untested, not refuted. Neither a future dependency nor a reversible mapping was demonstrated. Stopped before assessing local traversal in detail, deriving cases, testing controls or independently reversing the equations. Error and ambiguity counts, transmitted parameter cost, code cost and net savings are unknown. The local pair is unchanged. Reopen `brainfreeze-bfsga002-writer` only with a pinned producer trace through the actual BFSGA002 sign stream, including parameter serialization, traversal and any post-export conversion. A separate bounded source review could resolve this; do not repeat the offline inventory.
+
+**Routing pilot 5/6.** One prerequisite decision resolved; transfer remains open. No override or repeat block. Entry to stop 17:02:26–17:05:47 UTC (3.35 minutes), including at most 106 seconds from registration through the four-minute input gate. One initial inventory command failed on a stale third-party Git pointer; verified the absent target and completed the inventory with 17 usable stores. No scientific controls attempted. Source inspection on CPU 0 (100% quota, 8,500 MiB, swap disabled); peak RAM unknown, trial allocation sampled at 20,480 B by `du -sB1`, not a peak. No codec or training runs, optional workers or tensor reads. Parent model usage, billing and eventual net bytes unknown. Documentation, Git closeout and mandatory planner separate; planner usage in the archived decision.

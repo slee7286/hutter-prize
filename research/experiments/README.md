@@ -67,7 +67,7 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Transformer initialization paths](brainfreeze-model-dependency-gate.md) — **pass at source level**. [All four main entries](brainfreeze-model-dependency-gate-evidence.md) load their own embedded file before coding. The bypass serves auxiliary streams. Keep both copies in the budget; runtime behavior and local savings unmeasured.
 
-[Sign prediction on packed11](packed11-causal-sign-transfer-gate.md) — preregistered static check of decoder availability and exact inversion on unchanged local values.
+[Sign prediction on packed11](packed11-causal-sign-transfer-gate.md) — **blocked at writer identity**. [The reader selects a sign context](packed11-causal-sign-transfer-gate-evidence.md), but the offline evidence lacks a verified BFSGA002 producer. A training export labeled FX2TFWP5 is not enough. No transfer test or local savings measurement.
 
 ## What not to repeat without new evidence
 

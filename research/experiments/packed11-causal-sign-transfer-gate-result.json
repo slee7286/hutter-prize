@@ -1,0 +1,52 @@
+{
+  "study": "packed11-causal-sign-transfer-gate",
+  "plan_sha256": "23af7bc6263f5e6c91dab9a14f0900f09cb44db93be4c626c62b0d78b2dd4368",
+  "baseline": "7f18802f3d888eb0499f0ff851f3ba83bac7d6c4",
+  "trial": "build/packed11-causal-sign-transfer-gate",
+  "verdict": "blocked",
+  "evidence_level": "mechanism",
+  "blocked_on": "brainfreeze-bfsga002-writer",
+  "reopen": "An authenticated Brainfreeze v1.0 producer path to BFSGA002, including sign and magnitude coding, traversal, parameter serialization and any conversion from FX2TFWP5. A reader alone does not resolve this.",
+  "finding": "Stopped at the first input gate: the pinned Brainfreeze reader uses prediction to select a probability context for an actual sign bit. That is not evidence of an explicit XOR residual. The matching writer could not be verified offline. At dd24b26ba10332d250e56eb5234a1ffb2b9bf900 the README links train/export_np2.py, but CHANGES.md names BFSGA002 for the shipped file and FX2TFWP5 for the training export. These may be different stages. Neither the named script nor TRAINING.md was available in the authorized cache or local Git stores. The preceding plan prohibited fetching. No direct-transfer verdict, derived cases, tensor reads, codec runs or savings. Recommendation: use a separate bounded review with read-only public source retrieval at that revision, checking the pinned script, training notes and only necessary producer dependencies against the frozen tree identified in research/experiments/packed11-causal-sign-transfer-gate-evidence.md. Distinguish the code emitting BFSGA002 from a legacy exporter and any conversion. Do not rerun the inventory, assume the formats are interchangeable or infer a missing upstream implementation. If a verified writer cannot be obtained, park direct replication and consider a distinct local mechanism.",
+  "evidence": [
+    {
+      "path": "research/experiments/packed11-causal-sign-transfer-gate-evidence.md",
+      "bytes": 6279,
+      "sha256": "02ffc69336d1c8901a3d4d70ed810cf077a91a88ba07035996179c59fed5b06c"
+    }
+  ],
+  "rechecked_entrant_inventory_paths": 46,
+  "local_git_stores": 17,
+  "offline_exporter_blob_matches": 0,
+  "transfer_compatible": null,
+  "tested_boundary_cases": null,
+  "mismatched_reconstructed_bits": null,
+  "ambiguous_inverses": null,
+  "unresolved_decoder_dependencies": null,
+  "side_information_bits": null,
+  "measured_local_pair_saving_bytes": null,
+  "builds": 0,
+  "codec_runs": 0,
+  "parent_usage": null,
+  "optional_workers": 0,
+  "routing_pilot": {
+    "cycle": 5,
+    "override": false,
+    "decisions_resolved": 1,
+    "decision_scope": "Availability of the required writer, not sign transfer",
+    "repeated_block": false,
+    "verification_failures": 1,
+    "detail": "One initial Git inventory error: stale vendor submodule pointer, missing target confirmed. Completed with usable stores. No mapping controls run."
+  },
+  "resources": {
+    "entry_to_stop_s": 201,
+    "input_gate_elapsed_s_upper": 106,
+    "cpus": [
+      0
+    ],
+    "memory_limit_mib": 8500,
+    "swap_limit_bytes": 0,
+    "peak_rss_kib": null,
+    "sampled_trial_allocated_bytes": 20480
+  }
+}
