@@ -1,0 +1,124 @@
+--- /dev/null
++++ b/src/match-audit.h
+@@ -0,0 +1,59 @@
++#pragma once
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include "mixer/mixer-input.h"
++
++namespace match_audit {
++constexpr unsigned slot = 433, width = 461;
++inline unsigned long long offsets[16];
++inline unsigned draws, events, eligible, changes, first;
++inline FILE *grid, *audit;
++inline bool mute;
++
++inline void offset(unsigned long long value) {
++  if (draws >= 16) std::abort();
++  offsets[draws++] = value;
++}
++
++inline void start(bool candidate) {
++  mute = candidate;
++  grid = std::fopen("grid", "wb");
++  audit = std::fopen("audit", "wb");
++  if (!grid || !audit || draws != 16 ||
++      std::fwrite(offsets, sizeof offsets, 1, audit) != 1) std::abort();
++}
++
++inline void intervene(MixerInput& layer, unsigned n) {
++  const auto& v = layer.Inputs();
++  if (!audit || n != width || v.size() != width) std::abort();
++  float expected[width];
++  std::memcpy(expected, &v[0], sizeof expected);
++  const bool active = expected[slot] != 0.0f;
++  const bool capture = active && !eligible;
++  if (capture) {
++    first = events;
++    if (std::fwrite(expected, sizeof expected, 1, audit) != 1) std::abort();
++  }
++  if (active) ++eligible;
++  if (mute && active) {
++    layer.SetZero(slot);
++    expected[slot] = 0.0f;
++    ++changes;
++  }
++  if (std::memcmp(expected, &v[0], sizeof expected)) std::abort();
++  if (capture && std::fwrite(&v[0], sizeof expected, 1, audit) != 1) std::abort();
++  ++events;
++}
++
++inline void record(unsigned p) {
++  const unsigned short value = p;
++  if (!grid || !p || p != value || std::fwrite(&value, 2, 1, grid) != 1) std::abort();
++}
++
++inline void finish() {
++  FILE* stats = std::fopen("stats", "w");
++  if (!stats || std::fprintf(stats, "%u %u %u %u\n", events, first, eligible, changes) < 0 ||
++      std::fclose(stats) || std::fclose(grid) || std::fclose(audit)) std::abort();
++}
++}
+--- a/src/models/indirect.h
++++ b/src/models/indirect.h
+@@ -4,2 +4,3 @@
+ #include "model.h"
++#include "../match-audit.h"
+ #include "../states/state.h"
+@@ -40,2 +41,3 @@
+   map_offset_ = rand() % (map_.size() - 257);
++  match_audit::offset(map_offset_);
+   for (int i = 0; i < 256; ++i) {
+--- a/src/predictor.cpp
++++ b/src/predictor.cpp
+@@ -456,3 +456,5 @@
+   for (unsigned int i = 0; i < match_models_.size(); ++i) {
+     const std::valarray<float>& outputs = match_models_[i].Predict();
++    if (!i && (input_index != match_audit::slot || outputs.size() != 1))
++      std::abort();
+     for (unsigned int j = 0; j < outputs.size(); ++j) {
+@@ -485,2 +487,3 @@
+   layers_[0].SetInput(input_index++, byte_mixer_output);
++  match_audit::intervene(layers_[0], input_index);
+   auto byte_mixer_index = input_index - 1;
+--- a/src/coder/encoder.cpp
++++ b/src/coder/encoder.cpp
+@@ -14,3 +14,4 @@
+ void Encoder::Encode(int bit) {
+   const unsigned int p = Discretize(p_->Predict());
++  match_audit::record(p);
+   const unsigned int xmid = x1_ + ((x2_ - x1_) >> 16) * p +
+--- a/src/coder/decoder.cpp
++++ b/src/coder/decoder.cpp
+@@ -20,3 +20,4 @@
+ int Decoder::Decode() {
+   const unsigned int p = Discretize(p_->Predict());
++  match_audit::record(p);
+   const unsigned int xmid = x1_ + ((x2_ - x1_) >> 16) * p +
+--- a/src/runner.cpp
++++ b/src/runner.cpp
+@@ -946,3 +946,3 @@
+ // Diagnostic only: retain the donor state but stop at the fixture bound.
+-static int ReplayPrefix(bool encode) {
++static int ReplayPrefix(bool encode, bool mute) {
+   constexpr unsigned long long full = 586459020, limit = 65536;
+@@ -963,3 +963,4 @@
+   preprocessor::Pretrain(&predictor, dictionary);
+   fclose(dictionary);
++  match_audit::start(mute);
+   std::ofstream output(encode ? "body" : "restored", std::ios::binary);
+@@ -976,2 +977,3 @@
+   if (!output) Fail("output write failed");
++  match_audit::finish();
+   return 0;
+@@ -980,4 +982,7 @@
+ int main(int argc, char** argv) {
+-  if (argc == 2 && !strcmp(argv[1], "encode")) return ReplayPrefix(true);
+-  if (argc == 2 && !strcmp(argv[1], "decode")) return ReplayPrefix(false);
++  const bool mute = argc == 3 && !strcmp(argv[2], "mute");
++  if (argc == 2 || mute) {
++    if (!strcmp(argv[1], "encode")) return ReplayPrefix(true, mute);
++    if (!strcmp(argv[1], "decode")) return ReplayPrefix(false, mute);
++  }
+   ExtractionOptions extraction = ParseExtractionOptions(&argc, argv);
