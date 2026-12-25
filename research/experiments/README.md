@@ -67,6 +67,8 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Transformer initialization paths](brainfreeze-model-dependency-gate.md) — **pass at source level**. [All four main entries](brainfreeze-model-dependency-gate-evidence.md) load their own embedded file before coding. The bypass serves auxiliary streams. Keep both copies in the budget; runtime behavior and local savings unmeasured.
 
+[Sign prediction on packed11](packed11-causal-sign-transfer-gate.md) — preregistered static check of decoder availability and exact inversion on unchanged local values.
+
 ## What not to repeat without new evidence
 
 | Hypothesis | Outcome | What would change the decision? |
