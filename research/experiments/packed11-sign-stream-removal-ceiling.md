@@ -13,3 +13,7 @@
 **Decision.** Exclude standalone closure only below the gap even after expansion. At or above it require discriminating boundaries to advance, not merely a large enclosing object. Stop inconclusive for missing authority, pins, reader/writer correspondence, ownership, shared-stream ambiguity, failed verification or cap. Name the missing observable, not assumed fractional bytes. No new model, savings or qualification claim.
 
 **Budget.** One integrator, no optional workers. Offline static accounting only; no build, codec, model decoding, new windows, external contact or changes to inputs. `build/packed11-sign-stream-removal-ceiling/` for keyed preflight and scratch. CPU 0, quota 100%, memory 8,500 MiB, no swap, 5 GB additional disk. At most 4/8/7/6/5 minutes for identity, dependency trace, mapping, independent check and decision (30 minutes total). Git and mandatory post-grade planning separate.
+
+## Physical evidence
+
+[Writer and reader trace, interval maps and arithmetic](packed11-sign-stream-removal-ceiling-evidence.md). Both directions recover the same charged regions. No sign-specific boundary appears inside either range stream.
