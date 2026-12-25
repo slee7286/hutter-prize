@@ -1,0 +1,43 @@
+{
+  "study": "brainfreeze-model-dependency-gate",
+  "plan_sha256": "ce6ae245c9cdd41a18e0c7ab4c41fd99ba9a543da85b4cd4906ee79b2e420ffd",
+  "baseline": "a56c11110b794aefbbfec7beb22cf35dffaad215",
+  "trial": "build/brainfreeze-model-dependency-gate",
+  "verdict": "pass",
+  "evidence_level": "mechanism",
+  "finding": "At both pinned releases, the no-argument compressor and self-extractor each extract their own embedded .c5 and load it during predictor construction before main coding. Forward and reverse source traces agree in all four cases. The decoder needs no original text or encoder leftovers to initialize. The auxiliary bypass and uniform initial row do not provide a main-stream fallback. This is a source requirement for intact paired output, not an observation of binary reads, a proof of minimal size or a local saving. Keep both copies in the budget. Brainfreeze v1.0 stores 1,041,562 B less than cmix-neif-2.0 across both containers but 641,140 B more than packed11. Different tensors and different encodings could both contribute. Recommendation: assess whether a distinct reversible encoding transfers to fixed packed11 values. The pinned reader in research/experiments/brainfreeze-model-dependency-gate-sources.json separates magnitude, sign and parameter data in Brainfreeze. Distinguish a coding change from retraining or requantization; require a lossless mapping, include framing, side data and inverse costs, and avoid repeating static partitions, previous-zero contexts or copy deletion. The donor alone already exceeds the pending challenger.",
+  "evidence": [
+    {
+      "path": "research/experiments/brainfreeze-model-dependency-gate-evidence.md",
+      "bytes": 19481,
+      "sha256": "a8226bc980bd02c7fce8b88b265ace6fcce6ccbd0b255082d5cd2fb28e5f60eb"
+    },
+    {
+      "path": "research/experiments/brainfreeze-model-dependency-gate-sources.json",
+      "bytes": 12452,
+      "sha256": "b728b7739ad920f3f0fa7ee94c23217b1e910cdec59e6f71d20c68468bcc682f"
+    }
+  ],
+  "authenticated_source_files": 92,
+  "required_main_paths": ["p.comp", "p.arch", "e.comp", "e.arch"],
+  "unresolved_source_selections": 0,
+  "conflicting_extents": 0,
+  "reverse_anchors_per_release": 64,
+  "span_controls": {"intact_matches": 4, "shifts_rejected": 4, "truncations_rejected": 4, "other_blob_ids_rejected": 4},
+  "runtime_use": null,
+  "measured_local_pair_saving_bytes": null,
+  "codec_runs": 0,
+  "builds": 0,
+  "optional_workers": 0,
+  "parent_usage": null,
+  "routing_pilot": {"cycle": 4, "override": false, "decisions_resolved": 1, "repeated_block": false, "verification_failures": 0, "documentation_check_input_errors_corrected": 1},
+  "resources": {
+    "entry_to_classification_s": 641,
+    "phase_seconds_approx": {"source_lock": 197, "forward": 196, "controls": 59, "reverse": 68, "classification": 9},
+    "cpus": [0],
+    "memory_limit_mib": 8500,
+    "swap_limit_bytes": 0,
+    "peak_rss_kib": null,
+    "sampled_trial_allocated_bytes": 1519616
+  }
+}

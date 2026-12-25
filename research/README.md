@@ -1,17 +1,17 @@
-# Research handoff · 21 December 2026
+# Research handoff · 25 December 2026
 
 **[Current proposal](next.md)** · [Completed plans and search decisions](experiments/archive/README.md) · [How to finish a study](agent-lab.md#finish-the-active-study-not-just-its-last-command)
 
-Both public releases store [one complete transformer file in each program](experiments/transformer-container-verbatim-gate.md). Brainfreeze's two copies are 1,041,562 B smaller in total. Other bytes grew by 30,495 B, leaving a 1,011,067 B reduction. This does not establish how either program uses the file or resolve the [all-weight inventory](experiments/brainfreeze-physical-weight-ledger.md).
+Both public releases store [one complete transformer file in each program](experiments/transformer-container-verbatim-gate.md). [All four main paths](experiments/brainfreeze-model-dependency-gate.md) extract and load their own file before coding. The auxiliary bypass is not a way to omit a copy. Brainfreeze's two files shrank by 1,041,562 B while other bytes grew by 30,495 B. This is a source and storage comparison, not a runtime test or an attribution of the 1,011,067 B net change to a single intervention.
 
 ## Decision context
 
 - Control: Local [packed11](experiments/packed11-release.json) 100,298,070 B before options, including 93,768,588 B reused donor payload. Only bounded checks, no full round trip or resource qualification.
 - Award: [Table](https://www.hutter1.net/prize/#prev) checked 21 Dec 2026: Ivanov 100,424,672 B. [Rule](https://www.hutter1.net/prize/hrules.htm) and table imply conservative target 99,420,424 B; local gap 877,646 B before options.
 - Challenger: [Mahoney, 19 Dec 2026](https://groups.google.com/g/hutter-prize/c/cgyR49zT6sk) reports Brainfreeze passed testing at 92,377,889 B, open for comment, not an award. [Donor alone exceeds it by 1,390,699 B](experiments/adaptive-ctw-discount-evidence-gate-evidence.md). If awarded, a 1% cut implies 91,454,110 B, gap 8,843,960 B before options.
-- Lead: How do the standalone compressor and self-extractor in each release obtain the [embedded .c5](experiments/transformer-container-verbatim-gate-spans.json) before prediction? Check what could transfer, not whether a copy can simply be dropped.
-- Blocker: The [cached trees and wrappers](experiments/brainfreeze-physical-weight-ledger-evidence.md) do not establish use. Need release-pinned assembly, runner and model initialization source for both revisions. Only reopen BITLSTM with independent stream boundaries.
-- Counterevidence: The self-extractor suffix grew 50,125 B; its contents are not isolated. Brainfreeze's two containers cost 6,447,696 B against 5,806,556 B for both local model copies. A smaller public model than its parent does not imply a local saving.
+- Lead: Is there a [distinct encoding rule](experiments/brainfreeze-model-dependency-gate-evidence.md) that can shrink both packed11 model copies without changing any decoded tensor? Charge framing, side data and inverse code.
+- Blocker: Public sizes mix encoding with model changes. Need a reversible mapping on fixed local values before pricing transfer. Reopen [BITLSTM](experiments/brainfreeze-physical-weight-ledger.md) only with independent stream boundaries.
+- Counterevidence: Brainfreeze costs 6,447,696 B vs 5,806,556 B for the two local copies. [Static partitions](experiments/weight-headroom.md) miss the gap. The [previous-zero context](experiments/packed-eleven-causal-weight-context-screen.md) added 794 B per copy vs adaptive control.
 
 Routing check, 21 Dec: the first selection failed validation, not a scientific test. It copied long role descriptions instead of the literal `Advance:`, `Unblock:` and `Challenge:` prefixes in `why`. Its second title began with `Establish`, outside the allowed first words `Benchmark`, `Bound`, `Diagnose`, `Instrument`, `Review`, `Derive`, `Reproduce`, `Test`.
 

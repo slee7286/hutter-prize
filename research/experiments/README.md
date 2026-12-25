@@ -65,7 +65,7 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Transformer container duplication](transformer-container-verbatim-gate.md) — **pass**. [One complete matching file per program](transformer-container-verbatim-gate-spans.json). Brainfreeze saves 1,041,562 B across both copies but adds 30,495 B elsewhere. Static storage only; runtime use and local savings unknown.
 
-[Transformer initialization paths](brainfreeze-model-dependency-gate.md) — preregistered source review of whether each standalone program requires its own embedded file before prediction.
+[Transformer initialization paths](brainfreeze-model-dependency-gate.md) — **pass at source level**. [All four main entries](brainfreeze-model-dependency-gate-evidence.md) load their own embedded file before coding. The bypass serves auxiliary streams. Keep both copies in the budget; runtime behavior and local savings unmeasured.
 
 ## What not to repeat without new evidence
 
