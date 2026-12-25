@@ -1,0 +1,60 @@
+{
+  "model": "gpt-6.3-astra",
+  "usage": {
+    "input": 8666,
+    "output": 1366,
+    "total": 10032,
+    "cache_read": 3985,
+    "cache_write": 0
+  },
+  "queries": [
+    {
+      "query": "github fx2-cmix Hutter prize predictor mixer source cmix predictor.cpp",
+      "urls": [
+        "https://github.com/kaitz/fx2-cmix",
+        "https://github.com/kaitz/fx2-cmix/blob/main/README.md"
+      ]
+    },
+    {
+      "query": "Hutter prize Brainfreeze compression Mahoney model weights implementation sign coding",
+      "urls": [
+        "https://github.com/RileyLeff/cmix-neif-brainfreeze",
+        "https://pjfp.com/large-text-compression-benchmark-enwik9-hutter-prize/"
+      ]
+    }
+  ],
+  "proposal": {
+    "study": "surviving-match-neutralization-gate",
+    "ranked": [
+      {
+        "title": "Test neutralizing one surviving match predictor",
+        "why": "Advance: Does one active match prediction increase terminated stream length through mixture interference? Neutralize its mixer input without deleting its state or changing initialization. A shorter verified stream would justify independent validation; a longer one would reject this intervention on the fixture. Allow 30 minutes; net package contribution is unknown. The strongest contrary evidence is that all historically identified redundant keys are already absent. First because this distinguishes a remaining causal mechanism directly rather than attributing historical package savings."
+      },
+      {
+        "title": "Instrument incremental decoder packaging costs",
+        "why": "Unblock: Can the charged decoder and option delta of a predictor change be measured independently of the reused payload? A reproducible differential packaging measurement would establish the break-even cost; failure would block net savings claims. Allow 15 minutes; contribution is unknown and the measurement itself saves no bytes. The unchanged package total is already known, but no changed stream has demonstrated gross savings. Second because this missing comparator matters only if an intervention survives the stream test."
+      },
+      {
+        "title": "Review Brainfreeze against its named parent",
+        "why": "Challenge: Does an independently documented architecture change warrant abandoning incremental donor tuning? A matched parent comparison identifying a transferable mechanism would redirect research; an aggregate submission result would not. Allow 20 minutes; transferable net contribution is unknown. Retain this independent rival over the suggested pruning direction for architectural comparison because the pending challenger reportedly beats the donor payload alone by 1,390,699 B, while the historical pruning targets are absent. However, the challenger is neither awarded nor locally reproduced, and the sign-stream producer mismatch remains unresolved. Third because public attribution is less discriminating than a local paired measurement."
+      }
+    ],
+    "lead": "https://github.com/kaitz/fx2-cmix",
+    "relevance": "Check the implementation lead for surviving match registrations, prediction-to-mixer wiring, initialization order and symmetric coding paths. Require correspondence with the pinned local donor before selecting a target. The search hit does not establish that correspondence or any pruning benefit.",
+    "control": "Freeze packed11 at 100,298,070 B before options, including its 93,768,588 B donor. Use only the recorded 65,536-byte intermediate diagnostic prefix and its archived terminated 5,831-byte reference stream. Require identical preprocessing, assets, arithmetic, random initialization, update order, coder termination and input extent. Compare an unchanged freshly encoded arm with one freshly encoded neutralized arm. The prefix is previously used evidence, not a holdout. Keep all other input untouched. The current conservative gap is 877,646 B; the conditional challenger gap is 8,843,960 B, not an awarded target.",
+    "test": "1. In 4 minutes check explicit authorization for local modification and isolated execution, availability of the pinned source, archived reference bytes, prefix, build dependencies and resource enforcement. Do not start without permission. 2. In 5 minutes trace the first surviving outer match predictor in registration order with an independently addressable mixer input and a decoder-causal prediction. Freeze its identity before inspecting results. Verify the neutral representation from the actual mixer transform. Hypothesis A is that this input causes harmful interference; hypothesis B is that it supplies useful information or its removal only frees computation. 3. In 7 minutes prepare matched arms using the same build and a fixed arm selector known to both encoder and decoder. Replace only the selected prediction at mixer consumption with its neutral value in the candidate. Preserve registration, random draws, dimensions, predictor execution and update calls. Record initialization fingerprints, selected slot identity, nonneutral substitution count and first changed coding probability. Audit that the disabled selector leaves all inputs unchanged and that no unrelated slot changes at the first intervention. Do not require adaptive trajectories to remain identical afterward. 4. Reserve 12 minutes for four sequential isolated phases: fresh control encode, control decode, fresh candidate encode and candidate decode. Flush both streams identically. Independently compare control bytes with the archived reference and both decoded outputs with the pinned prefix using a separate byte comparator. Obtain terminated lengths in bytes from filesystem sizes independently of coder counters. Record candidate minus control length, elapsed seconds and peak MiB separately; record any required selector or decoder costs separately as unknown unless directly measured. 5. In 2 minutes check the result against the frozen rule. Sensitivity is one terminated byte on this fixture; require a nonzero intervention count and at least one changed coding probability. Do not extrapolate to untouched input or claim package savings. Enforce one CPU, 8500 MiB RAM, no swap, 5 GB scratch, offline isolation, 240 seconds maximum per codec phase and 30 minutes total including preparation and verification.",
+    "budget": 30,
+    "pass": "The unchanged stream matches the archived reference byte for byte, both independent inverse comparisons pass, initialization and negative checks pass, the intervention changes at least one coding probability, and the candidate terminates in at most 5,830 B. Retain this exact intervention for a separately authorized untouched-input comparison and charged-cost assessment. This is a diagnostic gain only.",
+    "fail": "With all validity and sensitivity checks satisfied, a candidate of at least 5,832 B falsifies the predicted saving on this fixture. Reject this neutralization rather than retuning it. Exactly 5,831 B establishes no resolved byte benefit at this extent; park it without inferring that the predictor is globally useful or redundant.",
+    "stop": "Block as inconclusive if permission, pinned artifacts, archived reference bytes, a qualifying active slot, neutral representation, independent comparison or enforceable isolation is unavailable. Stop for initialization drift, unintended first-event differences, zero effective perturbation, control mismatch, failed inverse, incomplete termination, resource breach or insufficient remaining time. An inverse failure disqualifies the implementation, not the interference hypothesis. Do not substitute settled bytes, copied payloads, estimated loss or a historical package delta. If the fixture cannot expose the intervention, require a new authorized activation trace before reopening."
+  },
+  "routing_version": 1,
+  "closed": "2026-12-25T18:50:03.685649+00:00",
+  "workers": [],
+  "planner_attempts": 1,
+  "evidence_bytes": 6231,
+  "result_sha256": "93d6973ebd8fffe23e116e484f7dc24291da678412b7b905cb11560bcfb8479a",
+  "plan_sha256": "358c4bdbbd2e34678e69cb1eb22ed12e779a866f10ba23dd69abe1bf153d8391",
+  "context_sha256": "77cc908cd9aa3ce8da98281dd7d5865567116dfaa26676e58a8a1605807372a2",
+  "sources_sha256": "b3a549846375fa92901f84720e6039190527c18f5652a677e05e4381b31f59cd"
+}

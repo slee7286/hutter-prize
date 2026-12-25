@@ -77,12 +77,13 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Matrix and magnitude sign bound](packed11-exchangeable-sign-cost-gate.md) — **fail**. [Best fixed probabilities](packed11-exchangeable-sign-cost-gate-evidence.md) still require 654,541 B per copy against 221,089 B available. The causal half-count estimator needs at least 655,153 B. Excludes closing the gap under the separate-tag contract, not history-dependent prediction.
 
-[Donor predictor pruning](donor-predictor-pruning-attribution.md) — **registered review**. Check the exact reported removals against the retained donor and require isolated, terminated payload lengths before crediting pruning.
+[Donor predictor pruning](donor-predictor-pruning-attribution.md) — **fail for transfer**. [Source comparison](donor-predictor-pruning-attribution-evidence.md) places the donor on the already-pruned side. The 1,785,194 B historical package difference includes other changes; the pruning-only effect is unknown. [Grade](donor-predictor-pruning-attribution-result.json).
 
 ## What not to repeat without new evidence
 
 | Hypothesis | Outcome | What would change the decision? |
 |---|---|---|
+| [Repeat fx2-cmix pruning](donor-predictor-pruning-attribution-evidence.md) | All six removed outer matches and seven dropped double-indirect keys are already absent | Show a target on the active donor path and isolate its effect with surviving state fixed; no count-based deletions |
 | [Direct sign-stream replication](brainfreeze-producer-provenance-audit.md) | The training export and release reader disagree on fields and coding events | An authenticated BFSGA002 writer or producer trace at the pinned revision, not another inventory or a decoder-derived guess |
 | [Final-mixer updates lost to rounding](persistent-mixer-rounding-witness.md) | The archive cannot distinguish a lost addition from a zero update | Synchronized old/new weight bits, attempted operands and update identities under known arithmetic; not another grid audit |
 | [Fixed continuation vote](postprefix-vote-residual-screen-scores.json) | Higher loss in all eight quarters; the vote was right on only 114 of 1,562 strict disagreements | A distinct causal signal supported by primary evidence and fresh evaluation, not a weight search on the same windows |

@@ -21,3 +21,11 @@
 ## Evidence
 
 [Pinned parent, child and donor comparison](donor-predictor-pruning-attribution-evidence.md) · matching registrations, causal paths, cross-checks, cost discrepancies and search boundaries.
+
+## Decision · fail for transfer
+
+The donor already lacks every one of the six removed outer matches and seven dropped double-indirect keys. Its registration blocks match fx2-cmix byte for byte. First-layer mixer count fell from 25 to 23 amid a rewrite, not a reproducible instruction to delete three more. That settles the registered local exclusion even without historical byte attribution. [Grade](donor-predictor-pruning-attribution-result.json): measured static correspondence only.
+
+As expected, the historical records bundle multiple changes. They do not separate reduced interference from compute freed for a stronger model. Neither the sign nor the size of the isolated effect is known; no local saving, cost delta or full-run feasibility was measured. Reopen transfer only on evidence of an actual missing correspondence, such as a reintroduced target on the active path. A proposed deletion of a different survivor needs its own rationale and paired terminated comparison, not this result.
+
+Review and evidence checks: 18:39:20–18:48:02 UTC (8 min 42 s), including two targeted queries. Stopped before any codec arm; no windows, optional workers, override or repeated block. Recovered a challenged forum page via a dated snapshot. Corrected a citation parser ambiguity and verified all eleven source entries against supporting excerpts. Peak review memory, scratch high-water mark, parent tokens and billing unknown. Closeout search and its usage are separate in the archived decision.

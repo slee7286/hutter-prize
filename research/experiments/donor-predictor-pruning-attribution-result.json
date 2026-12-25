@@ -1,0 +1,42 @@
+{
+  "study": "donor-predictor-pruning-attribution",
+  "plan_sha256": "358c4bdbbd2e34678e69cb1eb22ed12e779a866f10ba23dd69abe1bf153d8391",
+  "baseline": "c52ec5464413e6c65ba1684eb901b1d10bff8e1a",
+  "trial": "build/donor-predictor-pruning-attribution",
+  "verdict": "fail",
+  "evidence_level": "measured",
+  "finding": "Reject applying the reported fx-cmix to fx2-cmix pruning again. The retained transformer donor already lacks all six removed outer match keys and seven dropped double-indirect configurations. The registration blocks match fx2-cmix byte for byte. Mixer contexts were rewritten: 25 to 23 first-layer mixers, not a recipe to delete three more. Verified static correspondence only. The 1,785,194 B difference between the historical prize totals includes preprocessing, order, mixer and FXCM changes. No matched pruning-only terminated lengths were found. Reduced interference versus compute freed for replacement remains unresolved; no local byte effect measured. Reopen only for evidence a target is actually present. Recommendation: prioritize a distinct, still-active predictor and a bounded matched measurement that would distinguish its contribution. The unchanged 65,536-byte intermediate prefix already has two identical terminated 5,831-byte encodes and an exact inverse on record; this is a used diagnostic fixture, not fresh confirmation. A new paired instrument must add an observable, preserve survivor initialization (indirect map offsets draw from rand), check unchanged bytes and separately decode any changed stream. Compare against an independent mechanism with primary evidence. Do not retune the fixed vote, repeat the separate sign-tag bound or infer a BFSGA002 writer from a reader.",
+  "evidence": [
+    {
+      "path": "research/experiments/donor-predictor-pruning-attribution-evidence.md",
+      "bytes": 11785,
+      "sha256": "29a6ef2c8040d9484b53bc057633be48e763e3b909ed7870cff790ec29a3a768"
+    }
+  ],
+  "scope": "Static source correspondence; not a compression measurement",
+  "source_revisions": {
+    "fx-cmix": "2af9836d17c24134a6c8c8ea9b99d6c13c34b720",
+    "fx2-cmix": "f9a92da793ae4555396b5b43a6f998210269ac76",
+    "local": "83f2603f3f7751da5f429fd32669807eb8510494"
+  },
+  "local_patch_sha256": "218b44248dd03b0e58b48cf267755a97c20d42088bbf75407f9226b91403e4b9",
+  "removed_outer_matches_present": 0,
+  "dropped_double_indirect_keys_present": 0,
+  "first_layer_mixers": {
+    "parent": 25,
+    "child": 23,
+    "local": 23
+  },
+  "primary_inputs": {
+    "parent": 490,
+    "child": 461,
+    "local": 461
+  },
+  "historical_package_difference_bytes": 1785194,
+  "pruning_only_payload_saving_bytes": null,
+  "local_pair_saving_bytes": null,
+  "codec_runs": 0,
+  "review_seconds": 522,
+  "review_queries": 2,
+  "optional_workers": 0
+}
