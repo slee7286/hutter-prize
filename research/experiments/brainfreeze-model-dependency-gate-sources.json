@@ -1,0 +1,486 @@
+{
+  "study": "brainfreeze-model-dependency-gate",
+  "checked_utc": "2026-12-25",
+  "scope": "Release build, dispatch, model selection and first consumer only; not a build manifest. Keys p and e are parent and entrant. Use base_url + path. IDs refer to the local citation ledger, including dependency checks not cited in prose.",
+  "inputs": {
+    "p": {
+      "base_url": "https://raw.githubusercontent.com/marwoelk/cmix-neif-2.0/35d1957a5074db802fc134126afc77b76d931761/",
+      "revision": "35d1957a5074db802fc134126afc77b76d931761",
+      "cached_recursive_tree_sha256": "23adfc0c07180acd290500568151c71c5fa5a840b947512ecdea6bd830058516"
+    },
+    "e": {
+      "base_url": "https://raw.githubusercontent.com/RileyLeff/cmix-neif-brainfreeze/dd24b26ba10332d250e56eb5234a1ffb2b9bf900/",
+      "revision": "dd24b26ba10332d250e56eb5234a1ffb2b9bf900",
+      "cached_recursive_tree_sha256": "13d59ee8c31a104c3f5cc52bb6b17d63efee1792dc4fc86390dba6fbb5ec5279"
+    }
+  },
+  "checks": "Length and Git blob identity against frozen, non-truncated tree using both git hash-object --no-filters and SHA-1 of the Git blob header plus exact bytes. No program or download was executed.",
+  "cached_at_entry": [
+    "build.sh",
+    "README.md"
+  ],
+  "public_get_count": 88,
+  "unavailable": [],
+  "blobs": {
+    "build_and_construct_comp.sh": {
+      "p": {
+        "id": 1,
+        "git_blob": "aca19b8dd284cbbc9765f18b8171dea1af428b0e"
+      },
+      "e": {
+        "id": 2,
+        "git_blob": "aca19b8dd284cbbc9765f18b8171dea1af428b0e"
+      }
+    },
+    "src/runner.cpp": {
+      "p": {
+        "id": 3,
+        "git_blob": "4f9ee4adfeef37069eecf95bf8efb4c0d03cf09b"
+      },
+      "e": {
+        "id": 4,
+        "git_blob": "487d3503aa1cadc3ab53b9f061cfc2f9f6378c54"
+      }
+    },
+    "src/tf1/weights_io_compressed.cpp": {
+      "p": {
+        "id": 5,
+        "git_blob": "6dd8f7fed9cd516b8adf404257ce874a885a7138"
+      },
+      "e": {
+        "id": 6,
+        "git_blob": "a0828b4fcd9239189a9f2ab2ca1cb3a5558a364f"
+      }
+    },
+    "makefile": {
+      "p": {
+        "id": 7,
+        "git_blob": "af97da417c57a454ff087275be29872d9406136a"
+      },
+      "e": {
+        "id": 8,
+        "git_blob": "679f1bd5e8680c26d5d70b8567e7f9f397692f46"
+      }
+    },
+    "src/no_args.h": {
+      "p": {
+        "id": 9,
+        "git_blob": "4bfc8e1dcb8c7315caa63133684d5bf9a1b448a9"
+      },
+      "e": {
+        "id": 10,
+        "git_blob": "4bfc8e1dcb8c7315caa63133684d5bf9a1b448a9"
+      }
+    },
+    "src/predictor.cpp": {
+      "p": {
+        "id": 11,
+        "git_blob": "e2af0eda3ca400d8e27e49c4700c17b1018b585d"
+      },
+      "e": {
+        "id": 12,
+        "git_blob": "a288b2f640d072aea4828fdb6674ad77b037398b"
+      }
+    },
+    "src/tf1/tf1_engine.cpp": {
+      "p": {
+        "id": 13,
+        "git_blob": "00ae0389ff72bba7e920ad16bb5e1f52dfb2c82a"
+      },
+      "e": {
+        "id": 14,
+        "git_blob": "f1a56306edab5f0dd450a0764bb6a02052eeac7a"
+      }
+    },
+    "src/transformer.h": {
+      "p": {
+        "id": 15,
+        "git_blob": "149329bcb3ee69d5e4a77c518ea5ee4ead8ed33d"
+      },
+      "e": {
+        "id": 16,
+        "git_blob": "92d9b4c0f968c28f13b7c667c0b7762af5a79d78"
+      }
+    },
+    "src/tf1/weights_io.cpp": {
+      "p": {
+        "id": 17,
+        "git_blob": "61f1deccc328c7334b972e5fefebf723e1fd196f"
+      },
+      "e": {
+        "id": 18,
+        "git_blob": "61f1deccc328c7334b972e5fefebf723e1fd196f"
+      }
+    },
+    "src/tf1/tf1_config.h": {
+      "p": {
+        "id": 19,
+        "git_blob": "55a1e79963c09c8270962b6807b4da91ab809513"
+      },
+      "e": {
+        "id": 20,
+        "git_blob": "55a1e79963c09c8270962b6807b4da91ab809513"
+      }
+    },
+    "src/readalike_prepr/self_extract.h": {
+      "p": {
+        "id": 21,
+        "git_blob": "beb208a5f8dd8abfe0b5411dba14136106e87f01"
+      },
+      "e": {
+        "id": 22,
+        "git_blob": "beb208a5f8dd8abfe0b5411dba14136106e87f01"
+      }
+    },
+    "src/tf1/opt/model_opt.cpp": {
+      "p": {
+        "id": 23,
+        "git_blob": "45828fc7200b6df35c95acf10107a99cd6c81724"
+      },
+      "e": {
+        "id": 24,
+        "git_blob": "ea3c46be1400b3bff2cdf16db493a5ce8f93c5ce"
+      }
+    },
+    "src/readalike_prepr/misc.h": {
+      "p": {
+        "id": 25,
+        "git_blob": "d4f43e2f60678ef29d1f2d0c2d10ecfe9a734257"
+      },
+      "e": {
+        "id": 26,
+        "git_blob": "d4f43e2f60678ef29d1f2d0c2d10ecfe9a734257"
+      }
+    },
+    "encoder_split.lds": {
+      "p": {
+        "id": 27,
+        "git_blob": "279b16cebda4915ce71c46c8f3f14e47740277f7"
+      },
+      "e": {
+        "id": 28,
+        "git_blob": "279b16cebda4915ce71c46c8f3f14e47740277f7"
+      }
+    },
+    "tools_src/packer/build_packer.sh": {
+      "p": {
+        "id": 29,
+        "git_blob": "2237c4e27807c818d3052aa0c46104d2b4b0cc26"
+      },
+      "e": {
+        "id": 30,
+        "git_blob": "e76871dfa971e8f1a891cb1f9ef000dae3268543"
+      }
+    },
+    "src/selfx_clean.h": {
+      "p": {
+        "id": 31,
+        "git_blob": "0f2921d1342e0ce960baa74a4d298ebab51f035f"
+      },
+      "e": {
+        "id": 32,
+        "git_blob": "0f2921d1342e0ce960baa74a4d298ebab51f035f"
+      }
+    },
+    "src/tf1/weights_io.h": {
+      "p": {
+        "id": 33,
+        "git_blob": "a4110eb228b20b5fba4b4cdbbb7b4881ad46f049"
+      },
+      "e": {
+        "id": 34,
+        "git_blob": "ab5f9f354e71d1853092df30cbeba37286c5d270"
+      }
+    },
+    "src/tf1/opt/arena_build.cpp": {
+      "p": {
+        "id": 35,
+        "git_blob": "cf3dd6c408da278c35db7b7084a5f30cf71d1324"
+      },
+      "e": {
+        "id": 36,
+        "git_blob": "cf3dd6c408da278c35db7b7084a5f30cf71d1324"
+      }
+    },
+    "src/tf1/model.cpp": {
+      "p": {
+        "id": 37,
+        "git_blob": "17de63945a393be68d1fd78f2d61697d2c6dc20e"
+      },
+      "e": {
+        "id": 38,
+        "git_blob": "17de63945a393be68d1fd78f2d61697d2c6dc20e"
+      }
+    },
+    "tools_src/packer/stub.c": {
+      "p": {
+        "id": 39,
+        "git_blob": "1a37b58acd75c8e86f464496a2a7c7214208850f"
+      },
+      "e": {
+        "id": 40,
+        "git_blob": "1a37b58acd75c8e86f464496a2a7c7214208850f"
+      }
+    },
+    "tools_src/packer/stub_boot.c": {
+      "p": {
+        "id": 41,
+        "git_blob": "7589ac0dfb15194926e5bded09bb37e1e1608f89"
+      },
+      "e": {
+        "id": 42,
+        "git_blob": "7589ac0dfb15194926e5bded09bb37e1e1608f89"
+      }
+    },
+    "src/helper_process.h": {
+      "p": {
+        "id": 43,
+        "git_blob": "a956c4bef59e2248ba564c498a018b1f383131ca"
+      },
+      "e": {
+        "id": 44,
+        "git_blob": "a956c4bef59e2248ba564c498a018b1f383131ca"
+      }
+    },
+    "src/enc_only.h": {
+      "p": {
+        "id": 45,
+        "git_blob": "1b458cd7ab8dff168460d95527684f771f31dd1a"
+      },
+      "e": {
+        "id": 46,
+        "git_blob": "1b458cd7ab8dff168460d95527684f771f31dd1a"
+      }
+    },
+    "src/coder/encoder.cpp": {
+      "p": {
+        "id": 47,
+        "git_blob": "c7299664111582c04c5d1fee4a545505e46f10d0"
+      },
+      "e": {
+        "id": 48,
+        "git_blob": "ede7ed104f45e56aaaff2bf58e08c6ad6aed498e"
+      }
+    },
+    "src/coder/decoder.cpp": {
+      "p": {
+        "id": 49,
+        "git_blob": "58f5d01bb4520378968fc43f226486ea56ea9bc7"
+      },
+      "e": {
+        "id": 50,
+        "git_blob": "bb3c45c42d6473ec706d0bfb5e27e2000b155a9c"
+      }
+    },
+    "src/tf1/opt/glue.cpp": {
+      "p": {
+        "id": 51,
+        "git_blob": "26eafc3c63c0602a7a92641b4643d73b1e742e0d"
+      },
+      "e": {
+        "id": 52,
+        "git_blob": "1a2464e677c85a6d05cb860d62a0280889920a9a"
+      }
+    },
+    "src/vocab_frozen.h": {
+      "p": {
+        "id": 53,
+        "git_blob": "da5ffe84fb7e3d9a5061b43da5970f7c9f728e19"
+      },
+      "e": {
+        "id": 54,
+        "git_blob": "da5ffe84fb7e3d9a5061b43da5970f7c9f728e19"
+      }
+    },
+    "src/readalike_prepr/phda9_preprocess.h": {
+      "p": {
+        "id": 55,
+        "git_blob": "522c6dd53644432627a433fff62c194c453d54ba"
+      },
+      "e": {
+        "id": 56,
+        "git_blob": "522c6dd53644432627a433fff62c194c453d54ba"
+      }
+    },
+    "src/predictor.h": {
+      "p": {
+        "id": 57,
+        "git_blob": "4baa604db8622c18d3f7337c086a0126830fa6c9"
+      },
+      "e": {
+        "id": 58,
+        "git_blob": "a959e7b7fbdae5ab01130312c168f3c16c92e366"
+      }
+    },
+    "src/meld.h": {
+      "p": {
+        "id": 59,
+        "git_blob": "7b4a0162144488425f62b1f96bc28b75b014d53b"
+      },
+      "e": {
+        "id": 60,
+        "git_blob": "7b4a0162144488425f62b1f96bc28b75b014d53b"
+      }
+    },
+    "src/run_mode.h": {
+      "p": {
+        "id": 61,
+        "git_blob": "b03f7880399cc9b277fabedec09f8bee9e3da980"
+      },
+      "e": {
+        "id": 62,
+        "git_blob": "b03f7880399cc9b277fabedec09f8bee9e3da980"
+      }
+    },
+    "tools_src/packer/cut_dpath.py": {
+      "p": {
+        "id": 63,
+        "git_blob": "d0fac6ba537cbc8e4b2136690fba4fe6b7a510ef"
+      },
+      "e": {
+        "id": 64,
+        "git_blob": "d0fac6ba537cbc8e4b2136690fba4fe6b7a510ef"
+      }
+    },
+    "tools_src/packer/pack_tool.c": {
+      "p": {
+        "id": 65,
+        "git_blob": "aa303a3df2928d206992229054a3ce98a69614a7"
+      },
+      "e": {
+        "id": 66,
+        "git_blob": "aa303a3df2928d206992229054a3ce98a69614a7"
+      }
+    },
+    "src/invariants.h": {
+      "p": {
+        "id": 67,
+        "git_blob": "539dbf9760c734bc731b6ba3b73cc78453c997dc"
+      },
+      "e": {
+        "id": 68,
+        "git_blob": "539dbf9760c734bc731b6ba3b73cc78453c997dc"
+      }
+    },
+    "src/text_start_pack.h": {
+      "p": {
+        "id": 69,
+        "git_blob": "361655463ee5d6e02a005733f5a64748b65fb2fb"
+      },
+      "e": {
+        "id": 70,
+        "git_blob": "361655463ee5d6e02a005733f5a64748b65fb2fb"
+      }
+    },
+    "src/metablock.h": {
+      "p": {
+        "id": 71,
+        "git_blob": "f8583da8a09f76352358cea0b1c6b74d50fcb0ae"
+      },
+      "e": {
+        "id": 72,
+        "git_blob": "f8583da8a09f76352358cea0b1c6b74d50fcb0ae"
+      }
+    },
+    "src/tf1/tf1_engine.h": {
+      "p": {
+        "id": 73,
+        "git_blob": "7f91b2c72073791ff6317dd8faaa093f3884e821"
+      },
+      "e": {
+        "id": 74,
+        "git_blob": "57e42cd9fe3e1244979d82995caecd162210f5d7"
+      }
+    },
+    "src/ip_pack.h": {
+      "p": {
+        "id": 75,
+        "git_blob": "f83d42cb68045100a64957a524b9b646755e2f49"
+      },
+      "e": {
+        "id": 76,
+        "git_blob": "f83d42cb68045100a64957a524b9b646755e2f49"
+      }
+    },
+    "src/mixer/byte-mixer.h": {
+      "p": {
+        "id": 77,
+        "git_blob": "cfccd02b36c9fab51f543d3566f7d866e2949405"
+      },
+      "e": {
+        "id": 78,
+        "git_blob": "cfccd02b36c9fab51f543d3566f7d866e2949405"
+      }
+    },
+    "src/models/byte-model.h": {
+      "p": {
+        "id": 79,
+        "git_blob": "42b99ecb33cbb650901b7a57077b832a557f5a8c"
+      },
+      "e": {
+        "id": 80,
+        "git_blob": "42b99ecb33cbb650901b7a57077b832a557f5a8c"
+      }
+    },
+    "src/mixer/byte-mixer.cpp": {
+      "p": {
+        "id": 81,
+        "git_blob": "80a9069fe2c1c123fea05bf92caa2ebbf7ceff84"
+      },
+      "e": {
+        "id": 82,
+        "git_blob": "80a9069fe2c1c123fea05bf92caa2ebbf7ceff84"
+      }
+    },
+    "src/models/byte-model.cpp": {
+      "p": {
+        "id": 83,
+        "git_blob": "489261ee38576a4081bb636585357308c010d497"
+      },
+      "e": {
+        "id": 84,
+        "git_blob": "489261ee38576a4081bb636585357308c010d497"
+      }
+    },
+    "src/tf1/opt/model_opt.h": {
+      "p": {
+        "id": 85,
+        "git_blob": "a84db370328021166ab7b4b6ded4e2ca8560d877"
+      },
+      "e": {
+        "id": 86,
+        "git_blob": "10d43ad7ca09e4f3dbde91c4b1912d1096664ec2"
+      }
+    },
+    "src/tf1/opt/arena_build.h": {
+      "p": {
+        "id": 87,
+        "git_blob": "c31f759793c5e9eea4643cd025ab7eeb3b9d39f8"
+      },
+      "e": {
+        "id": 88,
+        "git_blob": "c31f759793c5e9eea4643cd025ab7eeb3b9d39f8"
+      }
+    },
+    "build.sh": {
+      "p": {
+        "id": 89,
+        "git_blob": "990e275c57c8e336f6fd950040d287fbaa8e3e71"
+      },
+      "e": {
+        "id": 91,
+        "git_blob": "990e275c57c8e336f6fd950040d287fbaa8e3e71"
+      }
+    },
+    "README.md": {
+      "p": {
+        "id": 90,
+        "git_blob": "3f9e925f455dc79bcbe60e317185176628e27ea8"
+      },
+      "e": {
+        "id": 92,
+        "git_blob": "d2a821abc3f2dd796837ef9448405189095a121f"
+      }
+    }
+  }
+}
