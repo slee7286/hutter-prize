@@ -17,3 +17,5 @@
 ## After measurement
 
 The [source trace, negative controls and file pins](brainfreeze-producer-provenance-audit-evidence.md) reject direct export. The caller requires the same FX2TFWP5 prefix the writer emits. A separate stage would be necessary, but no such producer was authenticated. The packaged reader expects extra lengths, different value precision and separate sign events. The documented packaging step only copies the file. The forecast was right about the mismatch, not proof of a conversion.
+
+**Routing pilot 6/6.** The [comparison with the preceding six decisions](brainfreeze-producer-provenance-audit-pilot.md) finds two full technical resolutions versus one, or a tie counting the previous priority decision. Keep the policy provisionally. Neither group establishes local net savings. This cycle resolved one narrower question (direct export), not the full producer chain. No priority override. Second block on the same writer; the public source was new evidence. No failed scientific checks. A retrospective role-count query used the wrong path expression and was corrected without changing any study.
