@@ -77,6 +77,8 @@ The on-disk difference from the first row is 104,104 B. This is not a saving aga
 
 [Matrix and magnitude sign bound](packed11-exchangeable-sign-cost-gate.md) — **fail**. [Best fixed probabilities](packed11-exchangeable-sign-cost-gate-evidence.md) still require 654,541 B per copy against 221,089 B available. The causal half-count estimator needs at least 655,153 B. Excludes closing the gap under the separate-tag contract, not history-dependent prediction.
 
+[Donor predictor pruning](donor-predictor-pruning-attribution.md) — **registered review**. Check the exact reported removals against the retained donor and require isolated, terminated payload lengths before crediting pruning.
+
 ## What not to repeat without new evidence
 
 | Hypothesis | Outcome | What would change the decision? |
